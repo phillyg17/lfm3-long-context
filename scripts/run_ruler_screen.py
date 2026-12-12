@@ -345,7 +345,7 @@ def main() -> None:
                     "opened_think": grade["thinking_opened"],
                     "closed_think": grade["thinking_closed"],
                     "spurious_think_tag": grade["spurious_think_tag"],
-                    "has_repetition": grade["repetition_detected"],
+                    "has_repetition": grade["repetition_flag"],
                     "think_chars": len(grade["reasoning_text"]),
                     "final_chars": len(grade["final_text"]),
                     "final_text_preview": grade["final_text"][:240],
