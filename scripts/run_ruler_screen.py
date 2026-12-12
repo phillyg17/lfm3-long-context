@@ -22,12 +22,13 @@ sys.path.insert(0, str(ROOT / "src"))
 from lfm3_lc.provenance import (  # noqa: E402
     checkpoint_manifest_hashes,
     sha256_file,
+    sha256_json,
     sha256_text,
-    validate_responses_against_manifest,
+    validate_response_rows,
 )
 from lfm3_lc.ruler_adapter import load_ruler_dataset  # noqa: E402
 from lfm3_lc.runner import Lfm3LocalRunner, global_logit_scale_intervention  # noqa: E402
-from lfm3_lc.scoring import score_ruler_item  # noqa: E402
+from lfm3_lc.scoring import score_response  # noqa: E402
 
 
 def git_head_sha() -> str:
@@ -202,6 +203,7 @@ def main() -> None:
         selected_item_ids=[it["item_id"] for it in selected_items],
         args=args,
     )
+    binding_hash = sha256_json(binding)
 
     raw_dir = out_dir / "raw"
     manifest_path = out_dir / "run_manifest.json"
@@ -308,12 +310,15 @@ def main() -> None:
                     out = runner.generate_one(rendered, **gen_kwargs)
                     hook_calls = None
 
-                grade = score_ruler_item(
-                    raw_generation=out["raw_generation"],
+                grade = score_response(
+                    out["raw_generation"],
+                    task=it["task"],
                     references=it["references"],
-                    metric=it["metric"],
-                    prompt_opened_think=prompt_opened_think,
+                    thinking_requested=bool(args.enable_thinking),
+                    template_opened_think=prompt_opened_think,
                     hit_cap=out["hit_cap"],
+                    stop_reason=out["stop_reason"],
+                    track="ruler",
                 )
 
                 resp_row = {
@@ -322,6 +327,8 @@ def main() -> None:
                     "family": it["family"],
                     "partition": it["partition"],
                     "prompt_sha256": it["prompt_sha256"],
+                    "provenance_binding_sha256": binding_hash,
+                    "infrastructure_error": None,
                     "seed_used": item_seed,
                     "hook_call_counts": hook_calls,
                     **out,
@@ -332,14 +339,15 @@ def main() -> None:
                     "family": it["family"],
                     "metric": it["metric"],
                     "references": it["references"],
-                    "official_score": grade["official_score"],
+                    "scoring_policy_id": grade["scoring_policy_id"],
+                    "official_score": grade["grader_score"],
                     "strict_completion_score": grade["strict_completion_score"],
-                    "opened_think": grade["opened_think"],
-                    "closed_think": grade["closed_think"],
+                    "opened_think": grade["thinking_opened"],
+                    "closed_think": grade["thinking_closed"],
                     "spurious_think_tag": grade["spurious_think_tag"],
-                    "has_repetition": grade["has_repetition"],
-                    "think_chars": grade["think_chars"],
-                    "final_chars": grade["final_chars"],
+                    "has_repetition": grade["repetition_detected"],
+                    "think_chars": len(grade["reasoning_text"]),
+                    "final_chars": len(grade["final_text"]),
                     "final_text_preview": grade["final_text"][:240],
                 }
 
@@ -358,8 +366,8 @@ def main() -> None:
                 eta_min = (avg_per_item * (len(selected_items) - done_total)) / 60.0
                 print(
                     f"[{done_total:3d}/{len(selected_items)}] {it['task']:15s} #{it['index']:02d} | "
-                    f"off={grade['official_score']:.2f} str={grade['strict_completion_score']:.2f} "
-                    f"closed={int(grade['closed_think'])} cap={int(out['hit_cap'])} "
+                    f"off={grade_row['official_score']:.2f} str={grade_row['strict_completion_score']:.2f} "
+                    f"closed={int(grade_row['closed_think'])} cap={int(out['hit_cap'])} "
                     f"in={out['input_tokens']} out={out['output_tokens']:4d} "
                     f"pre={out['prefill_seconds']:5.1f}s dec={out['decode_tok_per_s']:4.1f}t/s "
                     f"eta={eta_min:5.1f}m",
@@ -367,16 +375,16 @@ def main() -> None:
                 )
 
     # Final strict provenance validation before writing summary.json
-    validate_responses_against_manifest(
-        manifest_items=selected_items,
-        responses=existing_responses,
-        expected_binding=binding,
-        actual_binding=binding,
+    validate_response_rows(
+        rows=existing_responses,
+        expected_item_ids=[it["item_id"] for it in selected_items],
+        expected_binding_hash=binding_hash,
     )
     responses_by_id = {r["item_id"]: r for r in existing_responses}
     graded_by_id = {g["item_id"]: g for g in existing_graded}
     summary = summarize_graded(selected_items, responses_by_id, graded_by_id)
     summary["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    summary["binding_sha256"] = binding_hash
     summary["binding"] = binding
     summary["responses_jsonl_sha256"] = sha256_file(responses_path)
     summary["graded_jsonl_sha256"] = sha256_file(graded_path)
