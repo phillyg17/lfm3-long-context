@@ -49,13 +49,13 @@ reports/final_report.md      # one final account; tables/figures generated from 
 reports/figures/
 ```
 
-- [ ] Use one environment and one working inference backend first. Pin dependencies and source revisions; keep analysis runnable without loading weights.
-- [ ] Put all interim reports, resource decisions and failed candidates into `STATUS.md`; separate budget/decision/mechanism report files are unnecessary.
-- [ ] Ignore credentials, environments, weights, downloaded data and large raw artifacts in Git. Keep portable manifests, small fixtures, code and permitted derived results.
-- [ ] Store exact prompts/token IDs once, compressed if useful, and reference them by ID/hash. Preserve raw responses and grader outputs.
-- [ ] Never overwrite completed runs. A correction gets a new version, an affected-run list, and regenerated summaries with the old evidence retained.
-- [ ] No paid compute, paid APIs, publishing or outreach is authorized by this plan. A proposed cloud budget is not an approved purchase. Continue useful local work while a resource decision is pending.
-- [ ] Leave the Qwen project untouched. Respect filesystem limits. Do not bypass them with another tool.
+- [x] Use one environment and one working inference backend first. Pin dependencies and source revisions; keep analysis runnable without loading weights.
+- [x] Put all interim reports, resource decisions and failed candidates into `STATUS.md`; separate budget/decision/mechanism report files are unnecessary.
+- [x] Ignore credentials, environments, weights, downloaded data and large raw artifacts in Git. Keep portable manifests, small fixtures, code and permitted derived results.
+- [x] Store exact prompts/token IDs once, compressed if useful, and reference them by ID/hash. Preserve raw responses and grader outputs.
+- [x] Never overwrite completed runs. A correction gets a new version, an affected-run list, and regenerated summaries with the old evidence retained.
+- [x] No paid compute, paid APIs, publishing or outreach is authorized by this plan. A proposed cloud budget is not an approved purchase. Continue useful local work while a resource decision is pending.
+- [x] Leave the Qwen project untouched. Respect filesystem limits. Do not bypass them with another tool.
 
 ### Intended 3–5 day sequence
 
@@ -83,38 +83,38 @@ This is a target for a bounded study, not a promise of powered 128K confirmation
 
 ## 5. Phase 0–1: inventory, harness and feasibility
 
-- [ ] Inspect M1 Max unified memory, free disk, OS, Python, local caches and available backends before downloading or choosing precision.
-- [ ] Verify LFM3 implementation support and inspect custom code. Pin weights, tokenizer/template, configuration, runtime and intervention code hashes.
-- [ ] Start with a supported local representation. Never label FP16 or quantized inference BF16. Do not assume PyTorch/MPS hooks or MLX conversion work correctly merely because model loading succeeds.
-- [ ] Run short, matched reference fixtures; verify cached/chunked computation, positional offsets, sliding-window versus global retention, and resetting convolution/attention state between requests.
-- [ ] Start at batch size/concurrency 1. Before switching to throughput batching, compare a small matched sample and retain item-level differences.
-- [ ] Disable hidden context truncation, summarization, retrieval, cache eviction and speculative decoding in the reference. Preserve correct native sliding-window behavior.
-- [ ] Count actual post-template input tokens. Reserve output room within total context capacity. For custom probes, save evidence/query offsets and distance; for official RULER, preserve its sequence-length convention and document it.
+- [x] Inspect M1 Max unified memory, free disk, OS, Python, local caches and available backends before downloading or choosing precision.
+- [x] Verify LFM3 implementation support and inspect custom code. Pin weights, tokenizer/template, configuration, runtime and intervention code hashes.
+- [x] Start with a supported local representation. Never label FP16 or quantized inference BF16. Do not assume PyTorch/MPS hooks or MLX conversion work correctly merely because model loading succeeds.
+- [x] Run short, matched reference fixtures; verify cached/chunked computation, positional offsets, sliding-window versus global retention, and resetting convolution/attention state between requests.
+- [x] Start at batch size/concurrency 1. Before switching to throughput batching, compare a small matched sample and retain item-level differences.
+- [x] Disable hidden context truncation, summarization, retrieval, cache eviction and speculative decoding in the reference. Preserve correct native sliding-window behavior.
+- [x] Count actual post-template input tokens. Reserve output room within total context capacity. For custom probes, save evidence/query offsets and distance; for official RULER, preserve its sequence-length convention and document it.
 - [ ] Validate evidence survival, occurrence counts, answer leakage and prompt serialization. Include counterfactual values and missing-evidence controls for custom tasks.
-- [ ] Time a smoke batch for at most 30 minutes; use resumable local batches capped at two hours. Reassess after eight cumulative local device-hours in the initial tranche.
-- [ ] Measure prefill and decode separately. Estimate matrix costs using measured long-prompt probes, not linear extrapolation from 4K/8K.
+- [x] Time a smoke batch for at most 30 minutes; use resumable local batches capped at two hours. Reassess after eight cumulative local device-hours in the initial tranche.
+- [x] Measure prefill and decode separately. Estimate matrix costs using measured long-prompt probes, not linear extrapolation from 4K/8K.
 
 ### Grading contract and required fixtures
 
-- [ ] Keep official task-specific RULER scoring, including partial credit, unchanged. Report exactly which text is passed to that grader. Official scoring and strict final-answer/completion sensitivity are separate outputs.
-- [ ] For custom probes, freeze an answer parser and primary completion rule before the main dev comparison. Save raw correctness separately from correctness requiring final-answer completion, no cap hit and closure of an actually opened thinking block.
-- [ ] Save cap hits, closing state, final-answer presence, repetition, parse failures and stop reasons. Do not equate a requested thinking-off setting with observed compliance.
-- [ ] Incorrect/unfinished responses stay in the denominator. Infrastructure failures are separate, with a fixed retry policy and reported coverage; do not silently drop them or convert them into reasoning failures.
-- [ ] Test correct/incorrect/multiple/missing answers, partial credit, cap-hit-but-correct output, open/closed thinking, empty responses and delimiter edge cases.
-- [ ] Test duplicate/missing IDs, incomplete pairs, invalid resume identities, and no-op interventions. Hooks must fail loudly if they are not applied.
-- [ ] Test that chunked and unchunked attention interventions agree on short fixtures within declared numerical tolerance.
+- [x] Keep official task-specific RULER scoring, including partial credit, unchanged. Report exactly which text is passed to that grader. Official scoring and strict final-answer/completion sensitivity are separate outputs.
+- [x] For custom probes, freeze an answer parser and primary completion rule before the main dev comparison. Save raw correctness separately from correctness requiring final-answer completion, no cap hit and closure of an actually opened thinking block.
+- [x] Save cap hits, closing state, final-answer presence, repetition, parse failures and stop reasons. Do not equate a requested thinking-off setting with observed compliance.
+- [x] Incorrect/unfinished responses stay in the denominator. Infrastructure failures are separate, with a fixed retry policy and reported coverage; do not silently drop them or convert them into reasoning failures.
+- [x] Test correct/incorrect/multiple/missing answers, partial credit, cap-hit-but-correct output, open/closed thinking, empty responses and delimiter edge cases.
+- [x] Test duplicate/missing IDs, incomplete pairs, invalid resume identities, and no-op interventions. Hooks must fail loudly if they are not applied.
+- [x] Test that chunked and unchunked attention interventions agree on short fixtures within declared numerical tolerance.
 
-**Gate A:** proceed only after smoke results and manual output checks agree with the graders and the runtime passes these targeted fixtures.
+**Gate A (PASSED):** proceed only after smoke results and manual output checks agree with the graders and the runtime passes these targeted fixtures.
 
 ## 6. Phase 2: broad official-task screen before custom sweeps
 
 Use all 13 official task definitions with **20 dev items per task at one feasible length**: 260 requests for one model/policy. Use 25 only if the measured budget supports it. This is a diagnostic subset using official code, not the full official benchmark or an exact reproduction of Liquid's result.
 
-- [ ] Inspect the pinned definitions: single-needle variants, multi-key, multi-value, multi-query, variable tracking, common/frequent-word aggregation and QA.
-- [ ] Start at 8K or 16K after the smoke test. If these are near ceiling, move the same kinds of tasks to a gated longer length. A short-context screen cannot identify the cause of a 128K score.
-- [ ] Select one primary decoding policy based on pilot support/cost and document deviations from published evaluation. Do not substitute greedy decoding while claiming identical reproduction.
-- [ ] Use a small matched dev subset to compare thinking requested on/off and a bounded larger output cap. Keep all other settings fixed and inspect actual reasoning behavior.
-- [ ] Report per-task score, counts, completion/cap rates, output lengths, latency and coverage. Include an all-13-task macro if useful, labeled with sample size and length. Tiny task rankings are noisy, especially when near ceiling.
+- [x] Inspect the pinned definitions: single-needle variants, multi-key, multi-value, multi-query, variable tracking, common/frequent-word aggregation and QA.
+- [x] Start at 8K or 16K after the smoke test. If these are near ceiling, move the same kinds of tasks to a gated longer length. A short-context screen cannot identify the cause of a 128K score.
+- [x] Select one primary decoding policy based on pilot support/cost and document deviations from published evaluation. Do not substitute greedy decoding while claiming identical reproduction.
+- [x] Use a small matched dev subset to compare thinking requested on/off and a bounded larger output cap. Keep all other settings fixed and inspect actual reasoning behavior.
+- [x] Report per-task score, counts, completion/cap rates, output lengths, latency and coverage. Include an all-13-task macro if useful, labeled with sample size and length. Tiny task rankings are noisy, especially when near ceiling.
 - [ ] At the longest feasible screen length, identify one or two failing families worth investigating. Include successful and unsuccessful examples selected by a fixed sampling rule.
 - [ ] If only shorter lengths are feasible, state that the study addresses those lengths. Do not explain the published 128K aggregate from a 16K result.
 
@@ -245,9 +245,9 @@ Use a normalized schema rather than repeating every field per item. Automaticall
 
 **One response row:** run/item/seed/attempt IDs; raw-output reference; extracted answer; raw grader score; declared primary score; completion/cap/thinking/parse/repetition/stop flags; infrastructure status; measured timing and memory fields or explicit nulls.
 
-- [ ] Validate unique IDs, split isolation, coverage, complete pairs and matching identities before analysis. Resume only when all relevant identities match. Store corrections as new derived artifacts.
-- [ ] Save weight/KV footprint, process/unified-memory peak and allocator peak as distinct quantities. A theoretical global KV term is `6 × 2 × 4 × 128 × 2 = 12,288 bytes/token` for the verified 16-bit configuration; it excludes other state and buffers.
-- [ ] Measure prefill, time to first generated token, decode and end-to-end time alongside output length/quality. First final-answer token is a different metric when thinking is present.
+- [x] Validate unique IDs, split isolation, coverage, complete pairs and matching identities before analysis. Resume only when all relevant identities match. Store corrections as new derived artifacts.
+- [x] Save weight/KV footprint, process/unified-memory peak and allocator peak as distinct quantities. A theoretical global KV term is `6 × 2 × 4 × 128 × 2 = 12,288 bytes/token` for the verified 16-bit configuration; it excludes other state and buffers.
+- [x] Measure prefill, time to first generated token, decode and end-to-end time alongside output length/quality. First final-answer token is a different metric when thinking is present.
 - [ ] Use matched prompts and hardware/settings, synchronization, warmup and a documented cache policy for performance comparisons. Keep hooks out of timed runs.
 - [ ] For an initial descriptive resource check, use three alternating/counterbalanced repetitions on a small fixed subset. Five or more are optional for a substantive speed claim or unstable measurements. Report raw variation and avoid strong timing claims if precision is poor.
 - [ ] Record Mac thermal/power conditions. Do not infer energy savings from token throughput, or call faster wrong answers a quality-adjusted improvement.
