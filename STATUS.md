@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-12  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **Phase 2 16K Exploratory Screen Done (matched-cap think=off & larger-cap check still pending) — Phase 3–4 Tooling Audited & Hardened; Ready for Gate B Resource/Scope Decision & Gate C Behavioral Contrasts**
+**Current Gate:** **Phase 2 16K Screen + Matched-Cap `think=off` Control Done (bounded `>2048` larger-cap check still pending) — Phase 3 `vt_multihop` Behavioral Eval Completed (Gate C NOT YET PASSED due to `512`-cap truncation on short controls; see §4D)**
 
 ---
 
@@ -20,14 +20,14 @@
 - **`16K` Dev Split (`data/ruler/dev_16k`):** `13 tasks × 20 = 260` items (`items_manifest_sha256 = f1c5bcbe...`, `prompts_gz_sha256 = 8492fd80...`, QA `pre_samples = 100` disjoint from `pilot`/`confirm`).
 
 ## 3. Gate A Summary & Post-Review Tooling Hardening
-- **`25/25` unit tests OK** (`tests/test_harness.py`, `tests/test_intervention_math.py`, `tests/test_ruler_adapter.py`, `tests/test_probes_and_mechanistic.py`), including hermetic tiny-`Lfm3ForCausalLM` end-to-end verification of full-vocab hook parity, exact multi-token teacher-forced likelihood (`sum_logp`) with preserved patched caches, multi-hop chain decomposition, frozen custom grader v2 edge cases, factorial background isolation, early-diverging VT counterfactuals, and hash-verified dataset loading.
-- Thinking ON/OFF delimiters, cross-request state reset, chunked vs. unchunked prefill parity, logit-scale hook verification (`noop=0.0`, `c0=0.0`, `c0.2=6.53125`, loud fail), and `4K → 64K` BF16 MPS memory/latency profiling passed (`results/pilot/smoke_v1`, `results/pilot/policy_64k_v1`).
+- **`31/31` unit tests OK** (`tests/test_harness.py`, `tests/test_intervention_math.py`, `tests/test_ruler_adapter.py`, `tests/test_probes_and_mechanistic.py`), including hermetic tiny-`Lfm3ForCausalLM` end-to-end verification of full-vocab hook parity, exact multi-token teacher-forced likelihood (`sum_logp`) with preserved patched caches, multi-hop chain decomposition, frozen custom grader v2 edge cases, factorial background isolation, early-diverging VT counterfactuals, and hash-verified dataset loading.
+- Thinking ON/OFF delimiters, cross-request state reset, recorded chunked/unchunked differences (numerical parity not yet validated), logit-scale hook verification (`noop=0.0`, `c0=0.0`, `c0.2=6.53125`, loud fail), and `4K → 64K` BF16 MPS memory/latency profiling completed (`results/pilot/smoke_v1`, `results/pilot/policy_64k_v1`).
 
 ## 4. Phase 2 Exploratory Results — Official 13-Task RULER `16K` Dev Subset
 > **Scope note:** Small exploratory diagnostic subset (`16K` only, `n=20` per task, single seed `42`, local MPS BF16). This does **not** reproduce Liquid AI's published `128K` vLLM aggregate (`65.56`) or explain `128K` behavior.
 
 ### 4A. `16K` `think=on` Screen (`260` items, `max_new=2048`, `temp=0.6`, `top_p=0.95`, `seed=42`)
-- **Artifacts:** `results/dev/ruler_16k_think_on_v1/{run_manifest.json,summary.json,summary_v2.json}` (`3.11 hrs` local MPS BF16, `38.5 tok/s`, peak MPS alloc `3520.7 MB`, driver `8288.6 MB`, RSS `793.0 MB`; note `summary_v2.json` regenerates the memory fields from immutable `raw/responses.jsonl` without altering `summary.json`).
+- **Artifacts:** `results/dev/ruler_16k_think_on_v1/{run_manifest.json,summary.json,summary_v2.json}` (`3.11 hrs` local MPS BF16, `38.5 tok/s`, maximum sampled MPS allocation `3520.7 MB`, driver `8288.6 MB`, RSS `793.0 MB`; note `summary_v2.json` regenerates the memory fields from immutable `raw/responses.jsonl` without altering `summary.json`).
 - **Overall (`16K`, `n=260`):** **Macro Official RULER = `65.67%`** | **Macro Strict Completion = `65.29%`**
 
 | Task (`n=20`) | Official RULER | Strict | Closed & OK | Closed & Wrong / Part | Unclosed (`hit_any` / `hit_all` in `<think>`) | Unclosed (Miss) | Repetition | Mean Out |
@@ -46,23 +46,43 @@
 | `qa_1` | `70.0%` | `65.0%` | 14 (1 hit cap) | 4 wrong | 2 (`2/2`) | 0 | 50% | 1,161 |
 | `qa_2` | `65.0%` | `65.0%` | 13 | 4 wrong | 2 (`2/2`) | 1 | 40% | 919 |
 
-### 4B. Exploratory `16K` `think=off` Check (`6 tasks × 10 = 60` paired items, **`max_new=512`** — **cap-confounded**)
-- **Artifacts:** `results/dev/ruler_16k_think_off_ctrl_v1/{run_manifest.json,summary.json,summary_v2.json}` (`0.33 hrs` local MPS BF16, peak MPS alloc `3504.4 MB`, driver `8288.6 MB`, RSS `794.2 MB`).
-- **Explicit Confound Disclosure:** This run reduced `max_new_tokens` from `2048` (`think=on`) to `512` (`think=off`) simultaneously, which caused high cap-hit rates on `cwe` (`80%`, collapsing strict score to `4.0%`), `qa_2` (`30%`), and `fwe` (`10%`). A strictly matched-cap (`max_new=2048`) `think=off` control and a bounded larger-cap (`>2048`) `think=on` sensitivity have **not** yet been run (item unchecked in `todo.md` §6).
+### 4B. `16K` `think=off` Controls — Confounded (`max_new=512`) vs. Matched-Cap (`max_new=2048`) (`6 tasks × 10 = 60` paired items)
+- **Confounded run (`max_new=512`):** `results/dev/ruler_16k_think_off_ctrl_v1/{run_manifest.json,summary.json,summary_v2.json,summary_v3.json}` (`0.33 hrs`).
+- **Matched-cap run (`max_new=2048`):** `results/dev/ruler_16k_think_off_matched_cap_v1/{run_manifest.json,summary.json}` (`0.45 hrs` local MPS BF16, `38.3 tok/s`, max sampled MPS alloc `3520.7 MB`, driver `8288.6 MB`, process peak RSS `791.3 MB`).
+- **Remaining Phase 2 item:** A bounded larger-cap (`>2048`) `think=on` sensitivity has not yet been run (`todo.md` §6 line 116 remains unchecked).
 
-| Task (Paired `n=10`, seed=42) | `think=on` (`max=2048`) | `think=off` (`max=512`) | Delta (confounded by cap) | `think=on` Mean Out | `think=off` Mean Out | `think=off` Cap / Spur `<think>` |
+| Task (Paired `n=10`, seed=42) | `think=on` (`2048`) | `think=off` (`512`) | `think=off` (`2048`, matched) | Matched Delta (Off − On) | `think=off` (`2048`) Mean Out | `think=off` (`2048`) Cap / Spur `<think>` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `niah_single_3` | `70.0%` | `100.0%` | `+30.0 pp` | `996 tok` | `25 tok` | `0%` / `0%` |
-| `niah_multivalue` | `20.0%` | `100.0%` | `+80.0 pp` | `1,937 tok` | `42 tok` | `0%` / `0%` |
-| `vt` (4-hop chain) | `70.0%` | `50.0%` | `-20.0 pp` | `1,642 tok` | `115 tok` | `0%` / `0%` |
-| `cwe` | `0.0%` | `49.0%` (`4.0%` strict) | `+49.0 pp` | `2,048 tok` | `450 tok` | **`80%`** / `0%` |
-| `fwe` | `0.0%` | `60.0%` (`50.0%` strict) | `+60.0 pp` | `2,048 tok` | `95 tok` | **`10%`** / `10%` |
-| `qa_2` (HotpotQA) | `60.0%` | `70.0%` (`60.0%` strict) | `+10.0 pp` | `1,112 tok` | `213 tok` | **`30%`** / **`40%`** |
+| `niah_single_3` | `70.0%` | `100.0%` | **`100.0%`** (`100.0%` str) | `+30.0 pp` | `25 tok` | `0%` / `0%` |
+| `niah_multivalue` | `20.0%` | `100.0%` | **`100.0%`** (`100.0%` str) | `+80.0 pp` | `42 tok` | `0%` / `0%` |
+| `vt` (4-hop chain) | `70.0%` | `50.0%` | **`50.0%`** (`50.0%` str) | `-20.0 pp` | `115 tok` | `0%` / `0%` |
+| `cwe` | `0.0%` | `49.0%` (`4.0%` str) | **`50.0%`** (`16.0%` str) | `+50.0 pp` | `1,576 tok` | **`60%`** / `0%` |
+| `fwe` | `0.0%` | `60.0%` (`50.0%` str) | **`60.0%`** (`50.0%` str) | `+60.0 pp` | `248 tok` | **`10%`** / `10%` |
+| `qa_2` (HotpotQA) | `60.0%` | `70.0%` (`60.0%` str) | **`70.0%`** (`70.0%` str) | `+10.0 pp` | `439 tok` | **`0%`** / **`40%`** |
 
 ### 4C. Bounded Exploratory Observations at `16K` (Hypotheses for Phase 3–4, NOT Confirmed Root Causes)
-1. **Unclosed `<think>` / repetition loops strongly depress `16K` `think=on` scores on several tasks:** On the `n=10` `16K` subset, disabling thinking raised `niah_single_3` (`70% -> 100%`) and `niah_multivalue` (`20% -> 100%`) with `0%` cap hits, and lifted `cwe`/`fwe` from `0%` to `49%`/`60%` official score (even under the tighter `512` cap). Note that in the full `n=20` `niah_single_3` run, 1/20 remained an unclosed miss, and `n=10` at `16K` does not rule out retrieval failures at longer lengths (`32K–128K`).
-2. **Multi-hop pointer tracking (`vt`) degraded under `think=off` on this `n=10` subset (`70% -> 50%`):** Under `think=off`, `6/10` items scored `0.20` (retrieving only the anchor variable without completing the 4 pointer hops) and `0/10` hit the 512 cap. This motivates testing `vt_multihop` with explicit root vs. downstream-hop decomposition (and matched caps).
-3. **Aggregation (`cwe = 49%`, `fwe = 60%`) and multi-hop QA (`qa_2 = 65–70%`, `qa_1 = 70%`) remain well below ceiling even at `16K`:** `cwe`/`fwe` performance under `think=off` is confounded by the `512` cap; `qa_2` also exhibited `40%` spurious `<think>` tags when thinking was requested off.
+1. **Unclosed `<think>` / repetition loops strongly depress `16K` `think=on` scores on several tasks:** Under matched `max_new=2048`, disabling thinking raised `niah_single_3` (`70% -> 100%`) and `niah_multivalue` (`20% -> 100%`) with `0%` cap hits, resolved ALL `qa_2` cap hits (`30% -> 0%`, strict `60% -> 70%`), and lifted `cwe`/`fwe` official scores to `50%`/`60%` (though `60%` of `cwe` items still rambled into the `2048` cap even with thinking off).
+2. **Multi-hop pointer tracking (`vt`) degraded under matched-cap `think=off` (`70% -> 50%`, `0%` cap hits):** `6/10` items scored `0.20` (retrieving only the anchor variable without completing the 4 pointer hops).
+
+### 4D. Phase 3 Custom Probe Behavioral Eval — `vt_multihop` (`4K` vs. `16K`, `10` groups × `8` variants = `80` items)
+- **Dataset:** `data/probes/dev_vt_multihop_4k_16k` (`custom_probes_v2`, `items_manifest_sha256 = f8fdcbbf...`).
+- **Artifacts:** `results/dev/vt_multihop_behav_think_off_v1/{run_manifest.json,summary.json}` (`0.25 hrs` local MPS BF16, `think=off`, `max_new=512`, `temp=0.6`, `top_p=0.95`, `seed=42`, grader `custom_strict_completion_v2`).
+- **Key Findings:**
+  - **100% root retrieval vs. sharp downstream-hop collapse:** Across ALL `60` factorial items (`L4096` & `L16384`, `h1/h2/h4`), `root_accuracy = 100.0%` (`60/60`), while `downstream_hop_recall` drops with hop depth (`L16384`: `60.0% -> 45.0% -> 42.5%`; `L4096`: `40.0% -> 45.0% -> 20.0%`) and `exact_set_match` falls to **`0.0%`** at `h2` and `h4` at both lengths. Manual output inspection reveals three distinct failure modes: (a) terse root-only stops (`VAR PIROG` in `5` tokens), (b) cross-chain contamination (retrieving the gold root then hopping onto the decoy chain), and (c) dumping both chains mixed together.
+  - **Short evidence-only control (`177` tokens, zero haystack) was truncated by `max_new=512` (`0/10` primary strict pass, `100%` cap hit, `30%` spurious `<think>`):** Inspecting raw outputs shows the `7/10` non-spurious items were genuinely tracing the 4-hop chain step-by-step correctly (`root=100%`, `hops=100%`) and got cut off mid-final-list at token `512`! Similarly, `L4096` had `20–30%` cap hits (verbose tracing) vs. `0–10%` at `L16384` (terse root-only stopping).
+  - **Missing-evidence control (`L4096`, `n=10`) abstained on `60.0%` (`6/10`):** `3/10` genuinely hallucinated decoy variables; `1/10` (`g02`) correctly concluded `"Therefore, the answer is NOT_FOUND."` after quoting the queried absent value (`541674`) in a negation—exposing a minor false-rejection edge case in `custom_strict_completion_v2` (left untouched on the completed run; requires a versioned `v3` parser update if re-graded).
+  - **Gate C status:** **NOT YET PASSED for a clean length-driven contrast** because `max_new=512` truncated `10/10` `short_evidence_control` items and `20–30%` of `L4096` items. Before Phase 4 mechanistic attribution, re-run `vt_multihop` behavioral evaluation at `max_new=2048` (both `think=off` and `think=on` on `short_evidence_control` + `4K`/`16K`) to verify whether short controls reach ceiling when un-truncated!
+
+| `vt_multihop` Cell (`n=10`, `think=off`, `max=512`) | Raw F1 | Primary Strict | Exact Set | Root Acc | Downstream Hop Recall | Cap Hit | Mean Out |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `short_evidence_control` (`177 tok`, `h4`) | `46.67%` | `0.00%` | `0.0%` | `100.0%` (`7/7`) | `100.0%` (`7/7`) | **`100.0%`** | `512.0` |
+| `L4096_h1` | `73.33%` | `56.67%` | `20.0%` | `100.0%` | `40.0%` | `20.0%` | `125.3` |
+| `L4096_h2` | `59.00%` | `39.67%` | `0.0%` | `100.0%` | `45.0%` | `30.0%` | `194.8` |
+| `L4096_h4` | `41.67%` | `28.33%` | `0.0%` | `100.0%` | `20.0%` | `20.0%` | `122.2` |
+| `L16384_h1` | `75.67%` | `75.67%` | `40.0%` | `100.0%` | `60.0%` | `0.0%` | `18.3` |
+| `L16384_h2` | `64.02%` | `57.36%` | `0.0%` | `100.0%` | `45.0%` | `10.0%` | `67.5` |
+| `L16384_h4` | `49.98%` | `49.98%` | `0.0%` | `100.0%` | `42.5%` | `0.0%` | `48.6` |
+| `L4096_missing_ctrl` | `60.00%` | `60.00%` | `60.0%` | — | — | `0.0%` | `65.7` |
 
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
@@ -73,14 +93,14 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
   1. Implemented true teacher-forced multi-token likelihood (`sum_logp`, `token_logps`, `mean_logp`) with deep-copied preserved patched caches (`mechanistic.py`).
   2. Implemented true multi-hop endpoints (`", ".join(references)` with separate `root_sum_logp` vs. `downstream_hops_sum_logp` and per-hop breakdowns) plus safe `expect_missing` handling (`mechanistic.py`, `run_mechanistic_probe.py`).
   3. Added Phase 3 resumable, provenance-bound behavioral evaluation runner (`scripts/run_custom_probe_eval.py`) covering `factorial`, `short_evidence_control`, and `missing_evidence_control` with separate `short_control_success_subset` and Gate C contrast reporting.
-  4. Fixed custom probe factorial isolation (`custom_probes.py`): shared per-group `background_start_idx`, nested distractor/hop slots with token-length-matched neutral fillers, exact fast-tokenizer `offset_mapping` spans, explicit `design_controls` confound disclosure, and early-diverging `vt_multihop` counterfactuals (swapping root values at fixed query instead of changing only the final query).
+  4. Fixed custom probe factorial isolation (`custom_probes.py`): shared per-group `background_start_idx`, nested distractor/hop slots with fixed neutral fillers (not token-length matched), exact fast-tokenizer `offset_mapping` spans, explicit `design_controls` confound disclosure, and early-diverging `vt_multihop` counterfactuals (swapping root values at fixed query instead of changing only the final query).
   5. Hardened provenance & immutability: `load_custom_probe_dataset` and `load_ruler_dataset` validate file-level & row-level SHA256 hashes; `run_mechanistic_probe.py` refuses to overwrite existing artifacts and writes a complete `run_manifest.json`.
   6. Strengthened mechanistic controls: full-vocab hook logit parity (`verify_hook_full_logit_parity`), non-overlapping post-divergence irrelevant-position selector (`select_irrelevant_position` + clean/corrupt L2 divergence guard), and leakage-free frozen head selection across semantic groups (`frozen_from_search_groups` default).
   7. Fixed custom exact-retrieval & multi-hop grader (`scoring.py`, `custom_strict_completion_v2`): explicit `Answer:`/`\boxed{}`/last-line extraction, strict alphanumeric boundary matching, multiple-conflicting-guess rejection, missing-evidence fabrication rejection, and multi-hop set precision/recall/F1 + root vs. downstream-hop breakdown.
 
 ## 6. Budget & Compute Used So Far
 - **Paid compute / APIs spent:** **`$0.00`**
-- **Local M1 Max compute used:** **`3.55` device-hours** (`0.08h` Gate A + `3.11h` 16K `think=on` + `0.33h` 16K `think=off` + `0.03h` pilot smokes `mech_smoke_v1` & `bounded_think_smoke_v1`; **`4.45` hrs remaining** in initial 8-hour local tranche).
+- **Local M1 Max compute used:** **`4.25` device-hours** (`0.08h` Gate A + `3.11h` 16K `think=on` + `0.33h` 16K `think=off` 512-cap + `0.45h` 16K `think=off` 2048-cap + `0.25h` Phase 3 `vt_multihop` behavioral eval + `0.03h` pilot smokes; **`3.75` hrs remaining** in initial 8-hour local tranche).
 
 ## 7. Next Steps & Gate B Options (Awaiting Owner Direction)
 Before Phase 4 attribution or Phase 5 intervention:
@@ -95,3 +115,12 @@ Before Phase 4 attribution or Phase 5 intervention:
 - **2026-12-12 (Phase 2 speed):** Added exact on-device top-k/top-p sampling in `runner.py`, improving `temp=0.6` decode speed by `+29%` (`30 -> 38.5 tok/s`).
 - **2026-12-12 (Phase 2 exploratory screen):** Completed `16K` 13-task dev subset (`260` items) + cap-confounded `think=off` check (`60` items, `max_new=512`).
 - **2026-12-12 (Review audit & hardening):** Validated all 6 reviewer comments plus custom-grader v1 bug, memory-summary key bug, and overstated `STATUS.md` claims; implemented all code/grader/probe/runner/provenance fixes, regenerated derived `summary_v2.json` for affected Phase 2 runs without overwriting existing evidence, and verified `25/25` tests.
+
+## 9. Follow-up safeguards (December 12, 2026)
+
+- Both behavioral runners now reject completed runs even with `--resume`; summary creation is exclusive. New run bindings hash the entrypoint and all project source modules, plus device/host/runtime identities. Old incomplete runs without these identities are intentionally not resumable under this implementation; retain their artifacts and use a new run version. The already-running matched-cap process was not interrupted or modified.
+- Imported frozen-head files must declare nonempty, unique search groups disjoint from evaluation groups. Unknown provenance or overlap now fails before model loading. The default within-run search/evaluation split remains available.
+- Neutral fillers preserve sentence slots, not exact token counts. Residual length/distance differences remain recorded and disclosed; no isolated distance-only claim is supported.
+- New summaries use `max_sampled_mps_allocated_mb`, `max_sampled_mps_driver_mb`, and `process_lifetime_peak_rss_mb`; unavailable metrics are null. MPS within-request peaks remain unmeasured. The two original 16K development runs now have separately derived `summary_v3.json` files with source hashes; original summaries and raw files are retained. Reproduce with `scripts/rederive_ruler_summary.py` and a new output filename.
+- The smoke runner now enforces finite chunk-parity tolerance (strict default `1e-4`), top-1 agreement for baseline/scaling, and baseline generated-text agreement. It records the threshold in passing results. The historical BF16 differences (`0.3125`, `0.47656`) do not pass this default; Gate A numerical parity remains pending. Any different tolerance needs a documented numerical justification before a fresh versioned smoke, not adjustment merely to pass.
+- Validation: 31 tests passed, including source/device binding changes, frozen-group overlap, immutable summaries, honest memory labels, and parity rejection. No full-checkpoint inference was launched for this follow-up.

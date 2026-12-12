@@ -101,3 +101,75 @@ def validate_paired_runs(
     ref_map = {str(r["item_id"]): r for r in ref_rows}
     cand_map = {str(r["item_id"]): r for r in cand_rows}
     return [ref_map[i] for i in expected_item_ids], [cand_map[i] for i in expected_item_ids]
+
+
+def execution_identity(root: Path, entrypoint: Path, device: str) -> dict:
+    """Bind resumptions to source contents, runtime versions, and execution host/device."""
+    import importlib.metadata
+    import platform
+    import sys
+
+    files = sorted((root / 'src' / 'lfm3_lc').glob('*.py')) + [entrypoint]
+    versions = {}
+    for package in ('torch', 'transformers', 'numpy', 'safetensors'):
+        try:
+            versions[package] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            versions[package] = None
+    return {
+        'source_sha256': {str(p.relative_to(root)): sha256_file(p) for p in files},
+        'device': str(device),
+        'host': platform.node(),
+        'machine': platform.machine(),
+        'platform': platform.platform(),
+        'python': sys.version,
+        'packages': versions,
+    }
+
+
+def require_incomplete_run(out_dir: Path) -> None:
+    """A completed run is immutable, including when --resume is requested."""
+    if (out_dir / 'summary.json').exists():
+        raise FileExistsError(f'Completed run is immutable: {out_dir}. Use a new run directory.')
+
+
+def write_new_json(path: Path, payload: Any) -> None:
+    """Exclusive creation also prevents accidentally replacing an existing artifact."""
+    with path.open('x', encoding='utf-8') as stream:
+        stream.write(json.dumps(payload, indent=2) + '\n')
+
+
+def validate_frozen_head_groups(payload: dict, eval_groups: list[str]) -> list[str]:
+    """Imported selections must declare their search groups and exclude evaluation groups."""
+    groups = payload.get('search_groups')
+    if not isinstance(groups, list) or not groups or any(not isinstance(g, str) or not g for g in groups):
+        raise ValueError('Frozen head selection must declare nonempty search_groups; isolation is unknown.')
+    if len(set(groups)) != len(groups):
+        raise ValueError('Duplicate search_groups in frozen head selection')
+    overlap = set(groups) & set(eval_groups)
+    if overlap:
+        raise ValueError(f'Frozen head search/evaluation group overlap: {sorted(overlap)}')
+    return groups
+
+
+def summarize_memory_samples(rows: list[dict]) -> dict:
+    """MPS endpoints are sampled allocations; RSS is the process-lifetime high-water mark."""
+    def maximum(field):
+        values = [r.get('memory_measurements', {}).get(field) for r in rows]
+        present = [float(v) for v in values if v is not None]
+        return round(max(present), 1) if present else None
+    return {
+        'max_sampled_mps_allocated_mb': maximum('mps_current_allocated_mb'),
+        'max_sampled_mps_driver_mb': maximum('mps_driver_allocated_mb'),
+        'process_lifetime_peak_rss_mb': maximum('process_peak_rss_mb'),
+        'memory_measurement_note': 'MPS sampled after each request; within-request MPS peaks unmeasured. RSS is process-lifetime peak.',
+    }
+
+
+def validate_chunk_parity(max_abs_diff: float, top1_match: bool, *, atol: float, text_match: bool = True) -> None:
+    """Fail closed on nonfinite values, tolerance violation, or behavioral disagreement."""
+    import math
+    if not math.isfinite(atol) or atol < 0:
+        raise ValueError('Chunk parity tolerance must be finite and nonnegative')
+    if not math.isfinite(max_abs_diff) or max_abs_diff > atol or not top1_match or not text_match:
+        raise RuntimeError(f'Chunk parity failed: max_abs_diff={max_abs_diff}, atol={atol}, top1_match={top1_match}, text_match={text_match}')

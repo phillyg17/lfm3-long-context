@@ -102,9 +102,9 @@ This is a target for a bounded study, not a promise of powered 128K confirmation
 - [x] Incorrect/unfinished responses stay in the denominator. Infrastructure failures are separate, with a fixed retry policy and reported coverage; do not silently drop them or convert them into reasoning failures.
 - [x] Test correct/incorrect/multiple/missing answers, partial credit, cap-hit-but-correct output, open/closed thinking, empty responses and delimiter edge cases.
 - [x] Test duplicate/missing IDs, incomplete pairs, invalid resume identities, and no-op interventions. Hooks must fail loudly if they are not applied.
-- [x] Test that chunked and unchunked attention interventions agree on short fixtures within declared numerical tolerance.
+- [ ] Test that chunked and unchunked attention interventions agree on short fixtures within declared numerical tolerance. Enforced in code; historical BF16 differences do not pass the strict default. See STATUS.md §9.
 
-**Gate A (PASSED):** proceed only after smoke results and manual output checks agree with the graders and the runtime passes these targeted fixtures.
+**Gate A (numerical parity pending; earlier pass designation superseded):** proceed only after smoke results and manual output checks agree with the graders and the runtime passes these targeted fixtures.
 
 ## 6. Phase 2: broad official-task screen before custom sweeps
 
@@ -246,7 +246,7 @@ Use a normalized schema rather than repeating every field per item. Automaticall
 **One response row:** run/item/seed/attempt IDs; raw-output reference; extracted answer; raw grader score; declared primary score; completion/cap/thinking/parse/repetition/stop flags; infrastructure status; measured timing and memory fields or explicit nulls.
 
 - [x] Validate unique IDs, split isolation, coverage, complete pairs and matching identities before analysis. Resume only when all relevant identities match. Store corrections as new derived artifacts.
-- [x] Save weight/KV footprint, process/unified-memory peak and allocator peak as distinct quantities. A theoretical global KV term is `6 × 2 × 4 × 128 × 2 = 12,288 bytes/token` for the verified 16-bit configuration; it excludes other state and buffers.
+- [ ] Save weight/KV footprint, process/unified-memory peak and allocator peak as distinct quantities. MPS endpoint samples and process-lifetime RSS are recorded; within-request MPS peaks remain unmeasured. A theoretical global KV term is `6 × 2 × 4 × 128 × 2 = 12,288 bytes/token` for the verified 16-bit configuration; it excludes other state and buffers.
 - [x] Measure prefill, time to first generated token, decode and end-to-end time alongside output length/quality. First final-answer token is a different metric when thinking is present.
 - [ ] Use matched prompts and hardware/settings, synchronization, warmup and a documented cache policy for performance comparisons. Keep hooks out of timed runs.
 - [ ] For an initial descriptive resource check, use three alternating/counterbalanced repetitions on a small fixed subset. Five or more are optional for a substantive speed claim or unstable measurements. Report raw variation and avoid strong timing claims if precision is poor.

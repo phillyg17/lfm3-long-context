@@ -27,6 +27,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from lfm3_lc.custom_probes import load_custom_probe_dataset  # noqa: E402
 from lfm3_lc.provenance import (  # noqa: E402
     checkpoint_manifest_hashes,
+    execution_identity,
+    require_incomplete_run,
+    write_new_json,
+    summarize_memory_samples,
     sha256_file,
     sha256_json,
     sha256_text,
@@ -71,6 +75,7 @@ def build_binding(
     args: argparse.Namespace,
 ) -> dict[str, Any]:
     b = {
+        "execution_identity": execution_identity(ROOT, Path(__file__).resolve(), args.device),
         "schema_version": "custom_probe_eval_v1",
         "checkpoint_fingerprint": checkpoint_fp,
         "dataset_items_manifest_sha256": dataset_meta["items_manifest_sha256"],
@@ -88,7 +93,7 @@ def build_binding(
         "intervention_mode": args.intervention_mode,
         "logit_scale_c": float(args.logit_scale_c),
         "logit_scale_l0": int(args.logit_scale_l0),
-        "scoring_policy_id": "custom_strict_completion_v2",
+        "scoring_policy_id": "custom_strict_completion_v3",
     }
     if args.think_budget_tokens is not None:
         b["think_budget_tokens"] = int(args.think_budget_tokens)
@@ -116,9 +121,6 @@ def summarize_custom_probe_results(
         prefill_s = [float(x["prefill_seconds"]) for x in rows]
         decode_tps = [float(x["decode_tok_per_s"]) for x in rows if x["output_tokens"] > 0]
         total_s = [float(x["total_seconds"]) for x in rows]
-        mps_alloc = [float(x["memory_measurements"].get("mps_current_allocated_mb", 0.0)) for x in rows]
-        mps_drv = [float(x["memory_measurements"].get("mps_driver_allocated_mb", 0.0)) for x in rows]
-        rss_mb = [float(x["memory_measurements"].get("process_peak_rss_mb", 0.0)) for x in rows]
 
         mh_rows = [x for x in rows if x.get("root_correct") is not None]
         miss_rows = [x for x in rows if x.get("expect_missing")]
@@ -142,9 +144,7 @@ def summarize_custom_probe_results(
             "mean_prefill_seconds": round(sum(prefill_s) / n, 2),
             "mean_decode_tok_per_s": round(sum(decode_tps) / max(len(decode_tps), 1), 2),
             "total_seconds": round(sum(total_s), 1),
-            "peak_mps_allocated_mb": round(max(mps_alloc) if mps_alloc else 0.0, 1),
-            "peak_mps_driver_mb": round(max(mps_drv) if mps_drv else 0.0, 1),
-            "peak_rss_mb": round(max(rss_mb) if rss_mb else 0.0, 1),
+            **summarize_memory_samples(rows),
         }
         if mh_rows:
             nm = len(mh_rows)
@@ -275,6 +275,7 @@ def main() -> None:
     if not selected_items:
         raise ValueError("No custom probe items matched the requested filters.")
 
+    require_incomplete_run(out_dir)
     ckpt_info = checkpoint_manifest_hashes(model_dir)
     binding = build_binding(
         checkpoint_fp=ckpt_info["checkpoint_fingerprint"],
@@ -290,7 +291,7 @@ def main() -> None:
     responses_path = raw_dir / "responses.jsonl"
     graded_path = raw_dir / "graded.jsonl"
 
-    if summary_path.exists() and not args.resume:
+    if summary_path.exists():
         raise FileExistsError(f"Refusing to overwrite completed run directory: {out_dir}")
     if manifest_path.exists() and not args.resume:
         raise FileExistsError(f"Run manifest already exists (pass --resume to continue): {manifest_path}")
@@ -476,7 +477,7 @@ def main() -> None:
     summary["binding"] = binding
     summary["responses_jsonl_sha256"] = sha256_file(responses_path)
     summary["graded_jsonl_sha256"] = sha256_file(graded_path)
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    write_new_json(summary_path, summary)
 
     print("\n=== CUSTOM PROBE BEHAVIORAL SUMMARY ===", flush=True)
     print(json.dumps(summary["gate_c_behavioral_contrasts"], indent=2), flush=True)

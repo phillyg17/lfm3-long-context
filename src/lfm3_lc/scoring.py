@@ -155,7 +155,11 @@ def ruler_item_score(prediction: str, references: list[str], metric: str) -> flo
 
 
 _ANSWER_MARKER_RE = re.compile(
-    r"(?:final\s+answer|answer)\s*[:\-]\s*(.+)",
+    r"(?:final\s+answer|the\s+answer|answer)\s*(?:is\s*:?|[:\-])\s*(.+)",
+    re.IGNORECASE,
+)
+_CONCLUSION_HEADER_RE = re.compile(
+    r"(?:^|\n)\s*(?:therefore|thus|in\s+conclusion|final\s+answer|answer|so,?\s+the\s+variable|the\s+variable\s+names?\s+assigned|the\s+variables?\s+assigned)\b[^\n]*",
     re.IGNORECASE,
 )
 _BOXED_RE = re.compile(r"\\boxed\{([^{}]+)\}")
@@ -186,26 +190,52 @@ _COMMON_UPPER_NON_VARS = {
 }
 
 
-def _extract_custom_answer_span(final_text: str) -> str:
+def _extract_custom_answer_span(final_text: str) -> tuple[str, bool]:
     """
-    Extract the canonical answer span from `final_text`:
+    Extract `(canonical_span, has_explicit_marker)` from `final_text`:
       1. Last explicit `\\boxed{...}` if present.
-      2. Last explicit `Answer:` / `Final answer:` clause if present.
+      2. Last explicit `Answer:` / `Final answer:` / `The answer is ...` clause if present.
       3. Otherwise the last non-empty line (or full text if single-line).
     Strips markdown emphasis (`*`, `_`, `` ` ``) without altering alphanumeric tokens.
     """
     text = (final_text or "").strip()
     if not text:
-        return ""
+        return "", False
     boxed = _BOXED_RE.findall(text)
     if boxed:
-        return _CLEAN_MD_RE.sub("", boxed[-1]).strip()
+        return _CLEAN_MD_RE.sub("", boxed[-1]).strip(), True
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    for ln in reversed(lines):
-        m = _ANSWER_MARKER_RE.search(_CLEAN_MD_RE.sub("", ln))
+    for idx in range(len(lines) - 1, -1, -1):
+        clean_ln = _CLEAN_MD_RE.sub("", lines[idx])
+        m = _ANSWER_MARKER_RE.search(clean_ln)
         if m and m.group(1).strip():
-            return m.group(1).strip()
-    return _CLEAN_MD_RE.sub("", lines[-1]).strip() if lines else ""
+            return m.group(1).strip(), True
+        # Handle `Answer:` followed by answer on subsequent line(s)
+        if re.search(r"(?:final\s+answer|answer)\s*:\s*$", clean_ln, re.IGNORECASE) and idx + 1 < len(lines):
+            tail = "\n".join(_CLEAN_MD_RE.sub("", x) for x in lines[idx + 1 :]).strip()
+            if tail:
+                return tail, True
+    return (_CLEAN_MD_RE.sub("", lines[-1]).strip() if lines else ""), False
+
+
+def _extract_multivalue_answer_region(final_text: str, span: str, has_explicit_marker: bool) -> str:
+    """
+    For multi-value / multi-hop items, avoid penalizing decoy variables explicitly rejected
+    during step-by-step prose by extracting from:
+      1. Explicit `\\boxed{}` / `Answer:` span if present.
+      2. Text starting at the last conclusion header (e.g. `Therefore, ...`, `The variables assigned ... are:`)
+         if that tail contains candidate tokens.
+      3. Otherwise the full cleaned `final_text`.
+    """
+    if has_explicit_marker:
+        return span
+    cleaned = _CLEAN_MD_RE.sub("", final_text or "").strip()
+    matches = list(_CONCLUSION_HEADER_RE.finditer(cleaned))
+    if matches:
+        tail = cleaned[matches[-1].start() :].strip()
+        if tail:
+            return tail
+    return cleaned
 
 
 def _boundary_contains(text: str, value: str) -> bool:
@@ -223,17 +253,18 @@ def custom_exact_retrieval_score(
     forbidden_values: list[str] | None = None,
 ) -> dict:
     """
-    Frozen parser (`custom_strict_completion_v2`) for custom exact-retrieval, multi-hop variable
+    Frozen parser (`custom_strict_completion_v3`) for custom exact-retrieval, multi-hop variable
     tracking, counterfactual, and missing-evidence probes.
 
     Guarantees:
-      - Extracts explicit `\\boxed{...}` / `Answer:` / last non-empty line.
+      - Extracts explicit `\\boxed{...}` / `Answer:` / `The answer is ...` / last non-empty line.
       - Uses strict alphanumeric boundary matching (never raw substring matches).
       - Missing-evidence controls require `NOT_FOUND` AND penalize fabricated candidate values.
       - Single-value items reject multiple conflicting candidate guesses of the same type.
-      - Multi-value / multi-hop items compute precision, recall, F1, exact set match, and
-        separate root (`expected_values[0]`) vs. downstream-hop (`expected_values[1:]`) accuracy,
-        using set F1 as `score` so dumping decoys/extras cannot earn 1.0.
+      - Multi-value / multi-hop items extract from explicit answer/conclusion regions when present,
+        and compute precision, recall, F1, exact set match, and separate root (`expected_values[0]`)
+        vs. downstream-hop (`expected_values[1:]`) accuracy, using set F1 as `score` so dumping
+        decoys/extras in the answer cannot earn 1.0.
     """
     text = (final_text or "").strip()
     if not text:
@@ -244,7 +275,7 @@ def custom_exact_retrieval_score(
             "parse_error": "empty_final_text",
         }
 
-    span = _extract_custom_answer_span(text)
+    span, has_explicit_marker = _extract_custom_answer_span(text)
     if not span:
         return {
             "score": 0.0,
@@ -318,28 +349,32 @@ def custom_exact_retrieval_score(
     # Multi-value / multi-hop set retrieval (e.g., vt_multihop)
     all_five_upper = all(bool(re.fullmatch(r"[A-Z]{5}", str(v))) for v in expected_values)
     all_digits = all(str(v).isdigit() for v in expected_values)
+    use_text = _extract_multivalue_answer_region(text, span, has_explicit_marker)
 
     if all_five_upper:
-        # Extract from full final_text if span is only a trailing line without all vars? No:
-        # for multi-line bullet lists of variables, extract across the full cleaned final_text
-        # (unless an explicit Answer: / boxed marker was used).
-        use_text = span if (_BOXED_RE.search(text) or _ANSWER_MARKER_RE.search(text)) else _CLEAN_MD_RE.sub("", text)
         pred_tokens = list(
             dict.fromkeys(w for w in _FIVE_LETTER_VAR_RE.findall(use_text) if w not in _COMMON_UPPER_NON_VARS)
         )
+        # If the conclusion line had no variable tokens (e.g. generic closing remark), fall back to full text
+        if not pred_tokens and use_text != _CLEAN_MD_RE.sub("", text):
+            pred_tokens = list(
+                dict.fromkeys(
+                    w for w in _FIVE_LETTER_VAR_RE.findall(_CLEAN_MD_RE.sub("", text)) if w not in _COMMON_UPPER_NON_VARS
+                )
+            )
         expected_set = set(expected_values)
         pred_set = set(pred_tokens)
         hits = [v for v in expected_values if v in pred_set]
         extras = [v for v in pred_tokens if v not in expected_set]
     elif all_digits:
-        use_text = span if (_BOXED_RE.search(text) or _ANSWER_MARKER_RE.search(text)) else _CLEAN_MD_RE.sub("", text)
         pred_tokens = list(dict.fromkeys(_ANY_INT_RE.findall(use_text)))
+        if not pred_tokens and use_text != _CLEAN_MD_RE.sub("", text):
+            pred_tokens = list(dict.fromkeys(_ANY_INT_RE.findall(_CLEAN_MD_RE.sub("", text))))
         expected_set = set(expected_values)
         pred_set = set(pred_tokens)
         hits = [v for v in expected_values if v in pred_set]
         extras = [v for v in pred_tokens if v not in expected_set]
     else:
-        use_text = span if (_BOXED_RE.search(text) or _ANSWER_MARKER_RE.search(text)) else _CLEAN_MD_RE.sub("", text)
         hits = [v for v in expected_values if _boundary_contains(use_text, v)]
         extras = [v for v in (forbidden_values or []) if _boundary_contains(use_text, v)]
         pred_tokens = list(dict.fromkeys(hits + extras))
@@ -432,7 +467,7 @@ def score_response(
         parse_error = c_res["parse_error"]
         strict_ok = (not hit_cap) and (parsed.thinking_closed if parsed.thinking_opened else True) and parsed.has_final_answer
         strict_score = g_score if strict_ok else 0.0
-        pol_id = scoring_policy_id or "custom_strict_completion_v2"
+        pol_id = scoring_policy_id or "custom_strict_completion_v3"
         primary_score = strict_score
     else:
         raise ValueError(f"Unknown track: {track!r}")

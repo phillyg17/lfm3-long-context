@@ -21,6 +21,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from lfm3_lc.provenance import (  # noqa: E402
     checkpoint_manifest_hashes,
+    execution_identity,
+    require_incomplete_run,
+    write_new_json,
+    summarize_memory_samples,
     sha256_file,
     sha256_json,
     sha256_text,
@@ -58,6 +62,7 @@ def build_binding(
     args: argparse.Namespace,
 ) -> dict[str, Any]:
     b = {
+        "execution_identity": execution_identity(ROOT, Path(__file__).resolve(), args.device),
         "checkpoint_fingerprint": checkpoint_fp,
         "dataset_items_manifest_sha256": dataset_meta["items_manifest_sha256"],
         "dataset_prompts_gz_sha256": dataset_meta["prompts_gz_sha256"],
@@ -115,9 +120,6 @@ def summarize_graded(
         prefill_s = [float(x["prefill_seconds"]) for x in rows]
         decode_tps = [float(x["decode_tok_per_s"]) for x in rows if x["output_tokens"] > 0]
         total_s = [float(x["total_seconds"]) for x in rows]
-        mps_alloc = [float(x["memory_measurements"].get("mps_current_allocated_mb", 0.0)) for x in rows]
-        mps_drv = [float(x["memory_measurements"].get("mps_driver_allocated_mb", 0.0)) for x in rows]
-        rss_mb = [float(x["memory_measurements"].get("process_peak_rss_mb", 0.0)) for x in rows]
         return {
             "n": n,
             "official_score_pct": round(100.0 * sum(x["official_score"] for x in rows) / n, 2),
@@ -136,9 +138,7 @@ def summarize_graded(
             "mean_prefill_seconds": round(sum(prefill_s) / n, 2),
             "mean_decode_tok_per_s": round(sum(decode_tps) / max(len(decode_tps), 1), 2),
             "total_seconds": round(sum(total_s), 1),
-            "peak_mps_allocated_mb": round(max(mps_alloc) if mps_alloc else 0.0, 1),
-            "peak_mps_driver_mb": round(max(mps_drv) if mps_drv else 0.0, 1),
-            "peak_rss_mb": round(max(rss_mb) if rss_mb else 0.0, 1),
+            **summarize_memory_samples(rows),
         }
 
     per_task = {t: _agg(rows) for t, rows in by_task.items()}
@@ -203,6 +203,7 @@ def main() -> None:
     if not selected_items:
         raise ValueError("No items matched the requested --tasks / --limit-per-task filters.")
 
+    require_incomplete_run(out_dir)
     ckpt_info = checkpoint_manifest_hashes(model_dir)
     binding = build_binding(
         checkpoint_fp=ckpt_info["checkpoint_fingerprint"],
@@ -218,7 +219,7 @@ def main() -> None:
     responses_path = raw_dir / "responses.jsonl"
     graded_path = raw_dir / "graded.jsonl"
 
-    if summary_path.exists() and not args.resume:
+    if summary_path.exists():
         raise FileExistsError(f"Refusing to overwrite completed run directory: {out_dir}")
     if manifest_path.exists() and not args.resume:
         raise FileExistsError(f"Run manifest already exists (pass --resume to continue): {manifest_path}")
@@ -397,7 +398,7 @@ def main() -> None:
     summary["binding"] = binding
     summary["responses_jsonl_sha256"] = sha256_file(responses_path)
     summary["graded_jsonl_sha256"] = sha256_file(graded_path)
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    write_new_json(summary_path, summary)
 
     print("\n=== SCREEN SUMMARY ===", flush=True)
     print(

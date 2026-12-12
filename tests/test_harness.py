@@ -133,7 +133,23 @@ class ScoringFixtureTests(unittest.TestCase):
             expect_missing=True,
         )
         self.assertEqual(r_nf["primary_score"], 1.0)
-        self.assertEqual(r_nf["scoring_policy_id"], "custom_strict_completion_v2")
+        self.assertEqual(r_nf["scoring_policy_id"], "custom_strict_completion_v3")
+
+        # Natural prose quoting queried absent number before "the answer is NOT_FOUND." MUST pass
+        r_nf_prose = score_response(
+            "After reviewing the text, I do not find any variable assigned the value 541674. Therefore, the answer is NOT_FOUND.",
+            task="vt_multihop",
+            references=[],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+            expect_missing=True,
+            forbidden_values=["KQHTE", "KSGNN"],
+        )
+        self.assertEqual(r_nf_prose["primary_score"], 1.0)
+        self.assertIsNone(r_nf_prose["parse_error"])
 
         # Missing-evidence control must reject fabricated candidate alongside NOT_FOUND
         r_fab = score_response(
@@ -242,6 +258,21 @@ class ScoringFixtureTests(unittest.TestCase):
         self.assertEqual(r_exact["grader_output"]["exact_set_match"], 1.0)
         self.assertEqual(r_exact["grader_output"]["root_correct"], 1.0)
         self.assertEqual(r_exact["grader_output"]["downstream_hop_exact"], 1.0)
+
+        # Step-by-step prose rejecting a decoy before a final conclusion list MUST NOT penalize the rejected decoy
+        r_prose_conc = score_response(
+            "1. VAR ABCDE = 500000.\n2. VAR ZZZZZ = 400000 (not 500000).\n3. VAR FGHIJ = VAR ABCDE.\n\nTherefore, the variables assigned 500000 are:\n- ABCDE\n- FGHIJ",
+            task="vt_multihop",
+            references=["ABCDE", "FGHIJ"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_prose_conc["grader_score"], 1.0)
+        self.assertEqual(r_prose_conc["grader_output"]["exact_set_match"], 1.0)
+        self.assertEqual(r_prose_conc["grader_output"]["extra_values"], [])
 
     def test_repetition_detector(self):
         loop = ("the magic number might be somewhere else so let us keep checking again " * 6)

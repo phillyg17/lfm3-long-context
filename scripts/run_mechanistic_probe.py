@@ -46,6 +46,8 @@ from lfm3_lc.mechanistic import (  # noqa: E402
 )
 from lfm3_lc.provenance import (  # noqa: E402
     checkpoint_manifest_hashes,
+    execution_identity,
+    validate_frozen_head_groups,
     sha256_file,
     sha256_json,
     sha256_text,
@@ -201,8 +203,8 @@ def main() -> None:
         frozen_top_map = {int(k): [int(h) for h in v] for k, v in fh_data["top_k_layer_heads"].items()}
         frozen_bot_map = {int(k): [int(h) for h in v] for k, v in fh_data["bottom_k_layer_heads"].items()}
         frozen_heads_sha = sha256_file(fh_path)
-        search_groups: list[str] = []
         eval_groups = list(unique_groups)
+        search_groups = validate_frozen_head_groups(fh_data, eval_groups)
         leakage_free = True
     elif args.selection_mode == "frozen_from_search_groups":
         if len(unique_groups) < 2 and args.run_patching:
@@ -228,6 +230,7 @@ def main() -> None:
     git_info = git_status_info()
 
     binding = {
+        "execution_identity": execution_identity(ROOT, Path(__file__).resolve(), args.device),
         "schema_version": "mechanistic_probe_v2",
         "checkpoint_fingerprint": ckpt["checkpoint_fingerprint"],
         "dataset_items_manifest_sha256": ds_meta["items_manifest_sha256"],

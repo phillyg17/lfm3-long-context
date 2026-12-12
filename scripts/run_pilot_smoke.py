@@ -26,7 +26,7 @@ import torch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from lfm3_lc.provenance import checkpoint_manifest_hashes, sha256_json, sha256_text
+from lfm3_lc.provenance import checkpoint_manifest_hashes, sha256_json, sha256_text, validate_chunk_parity
 from lfm3_lc.runner import GLOBAL_LAYERS, Lfm3LocalRunner, causal_logit_scale, global_logit_scale_intervention
 from lfm3_lc.scoring import score_response
 
@@ -74,7 +74,10 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--prefill-chunk", type=int, default=4096)
     ap.add_argument("--out-dir", default=str(ROOT / "results" / "pilot" / "smoke_v1"))
+    ap.add_argument("--chunk-parity-atol", type=float, default=1e-4,
+                    help="Predeclared max absolute logit difference; strict default, not calibrated to historical BF16 results.")
     args = ap.parse_args()
+    validate_chunk_parity(0.0, True, atol=args.chunk_parity_atol)
 
     out_dir = Path(args.out_dir)
     if out_dir.exists() and any(out_dir.iterdir()):
@@ -156,7 +159,11 @@ def main():
     top1_match = int(logits_full.argmax().item()) == int(logits_chunk.argmax().item())
     gen_full = runner.generate_one(rp_short, max_new_tokens=64, do_sample=False, prefill_chunk_size=None)
     gen_chunk = runner.generate_one(rp_short, max_new_tokens=64, do_sample=False, prefill_chunk_size=128)
+    validate_chunk_parity(max_abs_diff, top1_match, atol=args.chunk_parity_atol,
+                          text_match=gen_full["raw_generation"] == gen_chunk["raw_generation"])
     checks["chunk_parity"] = {
+        "tolerance": args.chunk_parity_atol,
+        "passed": True,
         "input_tokens": int(enc.shape[1]),
         "max_abs_logit_diff": round(max_abs_diff, 5),
         "top1_logit_match": top1_match,
@@ -196,6 +203,8 @@ def main():
                 pkv_s = out_c.past_key_values
                 logits_c2_chunk = out_c.logits[:, -1, :].float()
         c2_chunk_diff = float((logits_c2 - logits_c2_chunk).abs().max().item())
+        c2_top1_match = int(logits_c2.argmax().item()) == int(logits_c2_chunk.argmax().item())
+        validate_chunk_parity(c2_chunk_diff, c2_top1_match, atol=args.chunk_parity_atol)
 
         # Loud failure if hook never fires
         loud_failed = False
@@ -211,6 +220,8 @@ def main():
         "c0_scale_max_abs_diff": round(c0_diff, 6),
         "c02_realized_max_abs_diff": round(c2_diff, 5),
         "c02_chunk128_parity_diff": round(c2_chunk_diff, 5),
+        "c02_chunk128_top1_match": c2_top1_match,
+        "chunk_parity_tolerance": args.chunk_parity_atol,
         "loud_failure_verified": loud_failed,
     }
     print(f"  hooks PASSED: noop={noop_diff:.6f}, c0={c0_diff:.6f}, c0.2_delta={c2_diff:.4f}, c0.2_chunk_parity={c2_chunk_diff:.5f}", flush=True)

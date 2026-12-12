@@ -325,8 +325,8 @@ def _compute_vt_chain_slots(n_sents: int, max_hops: int) -> tuple[list[int], lis
     return gold_slots, decoy_slots
 
 
-# Token-length-matched neutral slot fillers so toggling distractor/hop slots keeps
-# both total prompt length and evidence-to-query token distance tightly matched!
+# Fixed neutral fillers preserve sentence slots, not token lengths.
+# Total token count and evidence distance can vary; record and disclose both.
 _MK_NEUTRAL_SLOT_TEMPLATES = (
     "A routine archive ledger entry for sector {slot_tag} recorded calm coastal winds today.",
     "The municipal weather office for district {slot_tag} logged steady barometric readings.",
@@ -1004,8 +1004,8 @@ def describe_design_controls(family: str) -> dict[str, Any]:
                 "nested distractor sentence slots and key-value identities",
             ],
             "residual_variation_across_distractors": (
-                "Replacing essay sentences with distractor needles changes total token count slightly "
-                "(typically <3%) where needle token length differs from the replaced essay sentence; "
+                "Replacing fixed neutral fillers with distractor needles changes total token count "
+                "and evidence distance because the replacements are not token-length matched; "
                 "exact post_template_tokens and evidence_distance_tokens are logged per item."
             ),
             "confounds_across_lengths": (
@@ -1021,7 +1021,8 @@ def describe_design_controls(family: str) -> dict[str, Any]:
         ],
         "variation_across_hops": (
             "Increasing hop depth adds downstream gold and decoy assignment statements at later slots, "
-            "increasing total target variables and bringing the terminal hop closer to the query; "
+            "increasing total target variables and bringing the terminal hop closer to the query. "
+            "Neutral fillers are not token-length matched, so total tokens and distances also vary; "
             "exact hop_distances_to_query are logged per item."
         ),
         "confounds_across_lengths": (
