@@ -1,0 +1,32 @@
+{
+  "created_at_utc": "2026-12-12T20:37:27.828569+00:00",
+  "elapsed_seconds": 32.63,
+  "checkpoint_fingerprint": "877972c76376710f377f06b5",
+  "dataset_meta": {
+    "created_at_utc": "2026-12-12T20:36:17.275845+00:00",
+    "total_items": 16,
+    "items_manifest_sha256": "cbeef3a59812cd66fc1e1368157d56cfd279af854e698edbb26e1ce678e71aef",
+    "prompts_gz_sha256": "fa180b2bb574f7065e65e794c8df8829ebe1f54fd7f8afdbbb1d7f053c989f2f",
+    "family": "mk_interference",
+    "partition": "pilot",
+    "role": "primary",
+    "num_groups": 2,
+    "lengths": [
+      2048,
+      4096
+    ]
+  },
+  "parity_check_diff": 4.039537227763503e-07,
+  "n_items": 2,
+  "n_patched": 2,
+  "patching_aggregate": {
+    "mean_clean_corrupt_gap": 35.2812,
+    "max_abs_identity_ctrl_delta": 0.0,
+    "mean_rescue_delta": 32.3438,
+    "mean_disrupt_delta": -32.8125,
+    "mean_irrel_pos_ctrl_delta": 0.0312,
+    "mean_unrel_head_ctrl_delta": -0.125,
+    "mean_gate_only_delta": 2.0312,
+    "mean_gate_force_one_clean_delta": -0.5
+  }
+}

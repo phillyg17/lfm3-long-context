@@ -26,6 +26,13 @@ import torch
 GLOBAL_LAYERS = (2, 6, 10, 14, 18, 22)
 
 
+def get_global_attention_layer_indices(cfg: Any) -> list[int]:
+    idxs = [i for i, lt in enumerate(cfg.layer_types) if lt == "full_attention"]
+    if tuple(idxs) != GLOBAL_LAYERS:
+        raise RuntimeError(f"Expected global layers {GLOBAL_LAYERS}, found {tuple(idxs)}")
+    return idxs
+
+
 def sync_device(device: torch.device) -> None:
     if device.type == "mps":
         torch.mps.synchronize()
@@ -206,6 +213,8 @@ class Lfm3LocalRunner:
             self.eos_ids = set(self.eos_id)
         else:
             self.eos_ids = {int(self.eos_id)}
+        self.end_think_id = int(self.tokenizer.convert_tokens_to_ids("</think>"))
+        self.close_think_seq = [int(t) for t in self.tokenizer.encode("\n</think>\n", add_special_tokens=False)]
 
     def render_prompt(self, user_prompt: str, *, enable_thinking: bool = True, system_prompt: str | None = None) -> tuple[str, bool]:
         msgs = []
@@ -234,6 +243,10 @@ class Lfm3LocalRunner:
         top_p: float = 0.95,
         seed: int = 42,
         prefill_chunk_size: int | None = None,
+        think_budget_tokens: int | None = None,
+        close_think_on_repeat: bool = False,
+        repeat_ngram: int = 16,
+        repeat_thresh: int = 3,
     ) -> dict[str, Any]:
         """
         Single-request generation with explicit fresh state reset, separate prefill/TTFT/decode
@@ -310,12 +323,43 @@ class Lfm3LocalRunner:
         next_tok = _pick_next(logits)
         t_first_tok = time.perf_counter()
 
+        in_think = rendered_prompt.endswith("<think>")
+        forced_close_reason: str | None = None
+        forced_close_step: int | None = None
+        forced_queue: list[int] = []
+        ngram_counts: dict[tuple[int, ...], int] = {}
+
         cur_pos = input_len
         for step in range(max_new_tokens):
-            if next_tok in self.eos_ids:
+            if forced_queue:
+                next_tok = forced_queue.pop(0)
+            elif next_tok in self.eos_ids:
                 stop_reason = "eos"
                 break
+
             generated_ids.append(next_tok)
+            if in_think and next_tok == self.end_think_id:
+                in_think = False
+
+            # Optional bounded-thinking / repetition-loop termination inside <think>
+            if in_think and not forced_queue and forced_close_reason is None:
+                if close_think_on_repeat and len(generated_ids) >= repeat_ngram:
+                    ng = tuple(generated_ids[-repeat_ngram:])
+                    cnt = ngram_counts.get(ng, 0) + 1
+                    ngram_counts[ng] = cnt
+                    if cnt >= repeat_thresh:
+                        forced_close_reason = "repeat_loop"
+                        forced_close_step = len(generated_ids)
+                        forced_queue = list(self.close_think_seq)
+                if (
+                    forced_close_reason is None
+                    and think_budget_tokens is not None
+                    and len(generated_ids) >= int(think_budget_tokens)
+                ):
+                    forced_close_reason = "budget"
+                    forced_close_step = len(generated_ids)
+                    forced_queue = list(self.close_think_seq)
+
             if len(generated_ids) >= max_new_tokens:
                 stop_reason = "length"
                 break
@@ -329,7 +373,8 @@ class Lfm3LocalRunner:
             )
             past_key_values = out.past_key_values
             logits = out.logits[:, -1, :]
-            next_tok = _pick_next(logits)
+            if not forced_queue:
+                next_tok = _pick_next(logits)
             cur_pos += 1
 
         sync_device(self.device)
@@ -352,6 +397,8 @@ class Lfm3LocalRunner:
             "raw_generation": raw_text,
             "stop_reason": stop_reason,
             "hit_cap": stop_reason == "length",
+            "forced_think_close_reason": forced_close_reason,
+            "forced_think_close_step": forced_close_step,
             "prefill_seconds": round(prefill_s, 4),
             "ttft_seconds": round(t_first_tok - t_start, 4),
             "decode_seconds": round(decode_s, 4),

@@ -57,7 +57,7 @@ def build_binding(
     selected_item_ids: list[str],
     args: argparse.Namespace,
 ) -> dict[str, Any]:
-    return {
+    b = {
         "checkpoint_fingerprint": checkpoint_fp,
         "dataset_items_manifest_sha256": dataset_meta["items_manifest_sha256"],
         "dataset_prompts_gz_sha256": dataset_meta["prompts_gz_sha256"],
@@ -75,6 +75,11 @@ def build_binding(
         "logit_scale_c": float(args.logit_scale_c),
         "logit_scale_l0": int(args.logit_scale_l0),
     }
+    if getattr(args, "think_budget_tokens", None) is not None:
+        b["think_budget_tokens"] = int(args.think_budget_tokens)
+    if getattr(args, "close_think_on_repeat", False):
+        b["close_think_on_repeat"] = True
+    return b
 
 
 def load_existing_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -172,6 +177,8 @@ def main() -> None:
     p.add_argument("--intervention-mode", choices=["none", "global_logit_scale"], default="none")
     p.add_argument("--logit-scale-c", type=float, default=0.0)
     p.add_argument("--logit-scale-l0", type=int, default=8192)
+    p.add_argument("--think-budget-tokens", type=int, default=None)
+    p.add_argument("--close-think-on-repeat", action="store_true")
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
 
@@ -296,6 +303,8 @@ def main() -> None:
                     "top_p": float(args.top_p),
                     "seed": item_seed,
                     "prefill_chunk_size": args.prefill_chunk,
+                    "think_budget_tokens": args.think_budget_tokens,
+                    "close_think_on_repeat": bool(args.close_think_on_repeat),
                 }
                 if args.intervention_mode == "global_logit_scale":
                     with global_logit_scale_intervention(
