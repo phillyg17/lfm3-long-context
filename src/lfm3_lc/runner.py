@@ -26,10 +26,16 @@ import torch
 GLOBAL_LAYERS = (2, 6, 10, 14, 18, 22)
 
 
-def get_global_attention_layer_indices(cfg: Any) -> list[int]:
+def get_global_attention_layer_indices(
+    cfg: Any,
+    *,
+    expected_layers: tuple[int, ...] | None = GLOBAL_LAYERS,
+) -> list[int]:
     idxs = [i for i, lt in enumerate(cfg.layer_types) if lt == "full_attention"]
-    if tuple(idxs) != GLOBAL_LAYERS:
-        raise RuntimeError(f"Expected global layers {GLOBAL_LAYERS}, found {tuple(idxs)}")
+    if expected_layers is not None and tuple(idxs) != expected_layers:
+        raise RuntimeError(f"Expected global layers {expected_layers}, found {tuple(idxs)}")
+    if not idxs:
+        raise RuntimeError("No full_attention layers found in model config")
     return idxs
 
 

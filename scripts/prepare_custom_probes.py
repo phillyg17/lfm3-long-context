@@ -26,6 +26,8 @@ def main() -> None:
     p.add_argument("--role", choices=["primary", "transfer", "preservation"], default="primary")
     p.add_argument("--num-groups", type=int, default=10)
     p.add_argument("--lengths", type=int, nargs="+", default=[16384, 65536])
+    p.add_argument("--distractor-levels", type=int, nargs="+", default=[0, 8, 32])
+    p.add_argument("--hop-levels", type=int, nargs="+", default=[1, 2, 4])
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--model-dir", type=Path, default=ROOT / "models" / "LFM3-1.7B")
     p.add_argument("--enable-thinking-offsets", action="store_true")
@@ -44,8 +46,10 @@ def main() -> None:
             role=args.role,
             num_groups=args.num_groups,
             lengths=args.lengths,
+            distractor_levels=args.distractor_levels,
             enable_thinking_for_offsets=args.enable_thinking_offsets,
         )
+        factor_meta = {"distractor_levels": args.distractor_levels}
     else:
         manifest, prompts = generate_vt_multihop_probes(
             repo_root=ROOT,
@@ -54,8 +58,10 @@ def main() -> None:
             role=args.role,
             num_groups=args.num_groups,
             lengths=args.lengths,
+            hop_levels=args.hop_levels,
             enable_thinking_for_offsets=args.enable_thinking_offsets,
         )
+        factor_meta = {"hop_levels": args.hop_levels}
 
     meta = save_custom_probe_dataset(
         out_dir=out_dir,
@@ -67,6 +73,7 @@ def main() -> None:
             "role": args.role,
             "num_groups": args.num_groups,
             "lengths": args.lengths,
+            **factor_meta,
         },
         overwrite=args.overwrite,
     )

@@ -1,7 +1,8 @@
 """
 Phase 3 controlled custom probes with strict semantic-group isolation, exact token-span
-metadata, short evidence-only controls, counterfactual clean/corrupt pairs, and missing-evidence
-controls (todo.md §4 & §7).
+metadata, preserved per-group background text across factor levels, short evidence-only controls,
+counterfactual clean/corrupt pairs with early divergence, missing-evidence controls, and strict
+hash-verified dataset loading (todo.md §4, §5, §7, §11).
 """
 
 from __future__ import annotations
@@ -85,14 +86,24 @@ def _partition_essay_slice(sentences: list[str], partition: str) -> list[str]:
     raise ValueError(f"Unknown partition: {partition}")
 
 
+def _tokenize_with_offsets(tokenizer: Any, full_text: str) -> tuple[list[int], list[tuple[int, int]] | None]:
+    """Return (input_ids, offset_mapping) using exact fast-tokenizer offsets when available."""
+    if getattr(tokenizer, "is_fast", False):
+        enc = tokenizer(full_text, add_special_tokens=False, return_offsets_mapping=True)
+        return [int(x) for x in enc["input_ids"]], [(int(a), int(b)) for a, b in enc["offset_mapping"]]
+    ids = [int(x) for x in tokenizer.encode(full_text, add_special_tokens=False)]
+    return ids, None
+
+
 def _find_token_span(
     tokenizer: Any,
     full_text: str,
     needle_substr: str,
     *,
     occurrence: int = 0,
+    offset_mapping: list[tuple[int, int]] | None = None,
 ) -> list[int]:
-    """Find exact [start_tok, end_tok) token span of needle_substr inside full_text."""
+    """Find exact [start_tok, end_tok) token span of `needle_substr` inside `full_text`."""
     start_char = -1
     search_from = 0
     for _ in range(occurrence + 1):
@@ -101,9 +112,27 @@ def _find_token_span(
             raise ValueError(f"Substring not found in text: {needle_substr!r}")
         search_from = start_char + 1
     end_char = start_char + len(needle_substr)
+
+    if offset_mapping is not None:
+        matched_idxs = [
+            i for i, (a, b) in enumerate(offset_mapping) if b > start_char and a < end_char
+        ]
+        if matched_idxs:
+            return [int(matched_idxs[0]), int(matched_idxs[-1]) + 1]
+
     prefix_toks = len(tokenizer.encode(full_text[:start_char], add_special_tokens=False))
     upto_end_toks = len(tokenizer.encode(full_text[:end_char], add_special_tokens=False))
     return [int(prefix_toks), max(int(prefix_toks) + 1, int(upto_end_toks))]
+
+
+def _first_diff_token_pos(ids_a: list[int], ids_b: list[int]) -> int:
+    """Return the first token index where two equal-length token sequences differ."""
+    if len(ids_a) != len(ids_b):
+        raise ValueError(f"Token length mismatch: {len(ids_a)} != {len(ids_b)}")
+    for idx, (a, b) in enumerate(zip(ids_a, ids_b)):
+        if a != b:
+            return idx
+    raise ValueError("Clean and corrupt prompts tokenized identically (no counterfactual difference)!")
 
 
 def _make_same_token_len_number(
@@ -124,40 +153,32 @@ def _make_same_token_len_number(
     raise RuntimeError(f"Could not find same-token-length counterfactual integer (len={target_tok_len})")
 
 
-def _pack_haystack_with_inserts(
+def _build_base_sentences(
     tokenizer: Any,
     pool_sentences: list[str],
-    rng: random.Random,
+    start_idx: int,
     *,
     target_tokens: int,
-    inserts: list[tuple[float, str]],
-    header: str,
-    footer: str,
-) -> str:
+    overhead_tokens: int,
+) -> list[str]:
     """
-    Build a document of approximately `target_tokens` tokens by sampling essay sentences and
-    inserting `(relative_depth, sentence)` items at exact fractional sentence offsets.
+    Deterministically extract a contiguous essay sentence sequence starting at `start_idx`
+    sized to approximately `target_tokens - overhead_tokens`.
+
+    Because `start_idx` depends ONLY on semantic group `g`, all factor variants at a given
+    `(group, target_tokens)` share the EXACT same base essay sentences, and shorter lengths
+    are a prefix of longer lengths.
     """
-    if target_tokens <= 0:
-        ordered = [s for _, s in sorted(inserts, key=lambda x: x[0])]
-        return f"{header}\n" + "\n".join(ordered) + f"\n{footer}"
+    budget = max(0, target_tokens - overhead_tokens)
+    if budget <= 0:
+        return []
 
-    fixed_toks = len(tokenizer.encode(header + "\n" + footer + "\n" + "\n".join(s for _, s in inserts), add_special_tokens=False))
-    budget = max(0, target_tokens - fixed_toks)
+    sample_slice = [pool_sentences[(start_idx + j) % len(pool_sentences)] for j in range(20)]
+    avg_toks_per_sent = max(8, len(tokenizer.encode(" ".join(sample_slice), add_special_tokens=False)) // 20)
+    est_n = max(12, int(budget / avg_toks_per_sent) + 2)
+    chosen = [pool_sentences[(start_idx + j) % len(pool_sentences)] for j in range(est_n)]
+    idx = start_idx + est_n
 
-    # Sample a contiguous essay block (preserves natural prose coherence!) wrapping if needed.
-    start_idx = rng.randint(0, len(pool_sentences) - 1)
-    chosen: list[str] = []
-    cur_toks = 0
-    idx = start_idx
-    # Batch token estimation for speed, then refine exact count
-    avg_toks_per_sent = max(8, len(tokenizer.encode(" ".join(pool_sentences[start_idx : start_idx + 20]), add_special_tokens=False)) // 20)
-    est_n = max(4, int(budget / avg_toks_per_sent) + 2)
-    for _ in range(est_n):
-        chosen.append(pool_sentences[idx % len(pool_sentences)])
-        idx += 1
-
-    # Refine exact length via binary/linear trim or append
     cur_toks = len(tokenizer.encode(" ".join(chosen), add_special_tokens=False))
     while cur_toks < budget - 40:
         add_n = max(1, (budget - cur_toks) // max(avg_toks_per_sent, 1))
@@ -165,29 +186,164 @@ def _pack_haystack_with_inserts(
             chosen.append(pool_sentences[idx % len(pool_sentences)])
             idx += 1
         cur_toks = len(tokenizer.encode(" ".join(chosen), add_special_tokens=False))
-    while cur_toks > budget + 30 and len(chosen) > 4:
+    while cur_toks > budget + 30 and len(chosen) > 12:
         drop_n = max(1, (cur_toks - budget) // max(avg_toks_per_sent, 1))
-        chosen = chosen[: max(4, len(chosen) - drop_n)]
+        chosen = chosen[: max(12, len(chosen) - drop_n)]
         cur_toks = len(tokenizer.encode(" ".join(chosen), add_special_tokens=False))
 
-    # Insert evidence & distractor sentences at exact fractional depths
-    n_sents = len(chosen)
-    indexed_inserts = sorted(
-        [(max(0, min(n_sents, int(round(depth * n_sents)))), text) for depth, text in inserts],
-        key=lambda x: x[0],
-    )
-    out_parts: list[str] = []
-    last_pos = 0
-    for pos, text in indexed_inserts:
-        if pos > last_pos:
-            out_parts.append(" ".join(chosen[last_pos:pos]))
-        out_parts.append(text)
-        last_pos = pos
-    if last_pos < n_sents:
-        out_parts.append(" ".join(chosen[last_pos:]))
+    return chosen
 
-    body = "\n".join(p for p in out_parts if p)
+
+def _assemble_with_fixed_slots(
+    base_sentences: list[str],
+    *,
+    replacements: dict[int, str],
+    insertions: list[tuple[int, str]],
+    header: str,
+    footer: str,
+) -> str:
+    """
+    Assemble a document from `base_sentences` by:
+      - replacing exact sentence slots `replacements[idx] = text` (keeps background prose and
+        relative positions strictly preserved across factor levels), and
+      - inserting any dedicated anchor sentences at `(sent_idx, text)`.
+    Replaced sentences and inserted sentences are placed on their own lines so every needle has
+    clean newline boundaries.
+    """
+    if not base_sentences:
+        ordered_lines = [text for _, text in sorted(replacements.items(), key=lambda x: x[0])]
+        ordered_lines.extend(text for _, text in sorted(insertions, key=lambda x: x[0]))
+        return f"{header}\n" + "\n".join(ordered_lines) + f"\n{footer}"
+
+    ins_by_pos: dict[int, list[str]] = {}
+    for pos, text in insertions:
+        clamped = max(0, min(len(base_sentences), int(pos)))
+        ins_by_pos.setdefault(clamped, []).append(text)
+
+    parts: list[str] = []
+    prose_buf: list[str] = []
+
+    def _flush_prose() -> None:
+        if prose_buf:
+            parts.append(" ".join(prose_buf))
+            prose_buf.clear()
+
+    for i, sent in enumerate(base_sentences):
+        if i in ins_by_pos:
+            _flush_prose()
+            parts.extend(ins_by_pos[i])
+        if i in replacements:
+            _flush_prose()
+            parts.append(replacements[i])
+        else:
+            prose_buf.append(sent)
+
+    if len(base_sentences) in ins_by_pos:
+        _flush_prose()
+        parts.extend(ins_by_pos[len(base_sentences)])
+    _flush_prose()
+
+    body = "\n".join(p for p in parts if p)
     return f"{header}\n{body}\n{footer}"
+
+
+def _pick_nested_slot_subset(all_slots: list[int], k: int) -> list[int]:
+    """
+    Deterministically select `k` slots from `all_slots` in a nested hierarchy where smaller
+    levels (e.g., 8 out of 32) use a fixed strided subset of the exact same slot indices.
+    """
+    if k <= 0:
+        return []
+    if k >= len(all_slots):
+        return list(all_slots[:k])
+    step = len(all_slots) / float(k)
+    chosen = [all_slots[min(len(all_slots) - 1, int(round((i + 0.5) * step)) - 1)] for i in range(k)]
+    # Guarantee strict uniqueness if rounding collides on tiny slot counts
+    uniq: list[int] = []
+    seen: set[int] = set()
+    for s in chosen:
+        if s not in seen:
+            uniq.append(s)
+            seen.add(s)
+    for s in all_slots:
+        if len(uniq) >= k:
+            break
+        if s not in seen:
+            uniq.append(s)
+            seen.add(s)
+    return sorted(uniq[:k])
+
+
+def _compute_mk_distractor_slots(n_sents: int, max_dist: int, target_sent_idx: int) -> list[int]:
+    """Choose `max_dist` distinct sentence indices in `base_sentences` avoiding `target_sent_idx`."""
+    if max_dist <= 0:
+        return []
+    candidates = [i for i in range(max(1, int(0.04 * n_sents)), min(n_sents - 1, int(0.96 * n_sents))) if abs(i - target_sent_idx) >= 2]
+    if len(candidates) < max_dist:
+        candidates = [i for i in range(n_sents) if i != target_sent_idx]
+    if len(candidates) < max_dist:
+        raise ValueError(f"Base haystack too short ({n_sents} sents) for {max_dist} distinct distractor slots")
+    step = len(candidates) / float(max_dist)
+    slots: list[int] = []
+    used: set[int] = set()
+    for i in range(max_dist):
+        idx = candidates[min(len(candidates) - 1, int((i + 0.5) * step))]
+        while idx in used:
+            idx = (idx + 1) % n_sents
+            if idx == target_sent_idx:
+                idx = (idx + 1) % n_sents
+        used.add(idx)
+        slots.append(idx)
+    return sorted(slots)
+
+
+def _compute_vt_chain_slots(n_sents: int, max_hops: int) -> tuple[list[int], list[int]]:
+    """
+    Compute fixed, non-overlapping sentence slot indices for gold chain `0..max_hops` and
+    interleaved decoy chain `0..max_hops`, strictly ordered by hop depth.
+    """
+    n_stmts = max_hops + 1
+    total_slots = 2 * n_stmts
+    if n_sents < total_slots + 2:
+        raise ValueError(f"Base haystack too short ({n_sents} sents) for {total_slots} VT chain slots")
+
+    lo = max(1, int(round(0.08 * n_sents)))
+    hi = min(n_sents - 2, int(round(0.88 * n_sents)))
+    if hi - lo + 1 < total_slots:
+        lo, hi = 0, n_sents - 1
+
+    all_pos: list[int] = []
+    span = hi - lo
+    for k in range(total_slots):
+        p = lo + int(round(span * (k / max(total_slots - 1, 1))))
+        if all_pos and p <= all_pos[-1]:
+            p = all_pos[-1] + 1
+        all_pos.append(min(n_sents - 1, p))
+
+    gold_slots = [all_pos[2 * h] for h in range(n_stmts)]
+    decoy_slots = [all_pos[2 * h + 1] for h in range(n_stmts)]
+    return gold_slots, decoy_slots
+
+
+# Token-length-matched neutral slot fillers so toggling distractor/hop slots keeps
+# both total prompt length and evidence-to-query token distance tightly matched!
+_MK_NEUTRAL_SLOT_TEMPLATES = (
+    "A routine archive ledger entry for sector {slot_tag} recorded calm coastal winds today.",
+    "The municipal weather office for district {slot_tag} logged steady barometric readings.",
+    "An ordinary harbor dispatch from station {slot_tag} noted clear skies near the ridge.",
+    "The seasonal library register for section {slot_tag} listed standard inventory checks.",
+)
+_VT_NEUTRAL_SLOT_TEMPLATES = (
+    "Log entry {slot_tag} remained unchanged.",
+    "Station note {slot_tag} stayed steady.",
+    "Archive mark {slot_tag} was verified.",
+    "Field record {slot_tag} held constant.",
+)
+
+
+def _neutral_slot_sentence(family: str, slot_idx: int) -> str:
+    templates = _MK_NEUTRAL_SLOT_TEMPLATES if family == "mk_interference" else _VT_NEUTRAL_SLOT_TEMPLATES
+    return templates[slot_idx % len(templates)].format(slot_tag=f"s{slot_idx:02d}")
 
 
 def _build_unique_key_pool(partition: str, rng: random.Random, needed: int) -> list[str]:
@@ -206,8 +362,8 @@ def generate_mk_interference_probes(
     partition: str,
     role: str,
     num_groups: int = 10,
-    lengths: list[int] = (16384, 65536),
-    distractor_levels: list[int] = (0, 8, 32),
+    lengths: list[int] | tuple[int, ...] = (16384, 65536),
+    distractor_levels: list[int] | tuple[int, ...] = (0, 8, 32),
     target_depth: float = 0.25,
     include_short_controls: bool = True,
     include_missing_controls: bool = True,
@@ -215,15 +371,25 @@ def generate_mk_interference_probes(
     enable_thinking_for_offsets: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """
-    Controlled multi-key distractor-interference probes (10 semantic groups × 3 distractor levels
-    × 2 lengths = 60 main variants + short evidence-only, counterfactual, and missing-evidence controls).
+    Controlled multi-key distractor-interference probes (num_groups × len(distractor_levels)
+    × len(lengths) factorial variants + short evidence-only, counterfactual, and missing-evidence controls).
+
+    Isolation guarantees per semantic group `g` and length `L`:
+      - Background essay text (`group_start_idx`) is held strictly constant across all `distractor_levels`
+        and the missing-evidence control.
+      - Target needle sentence slot is held fixed; distractor needles replace fixed essay sentence slots
+        in a nested slot hierarchy (smaller `k_dist` slots & key-value pairs are an exact subset of larger `k_dist`).
+      - Across lengths `L1 < L2`, the shorter essay is a prefix of the longer essay (and `design_controls`
+        explicitly notes that increasing `L` at fixed `target_depth` jointly varies total length and
+        absolute evidence-to-query distance).
     """
     seed = PARTITION_SEED_OFFSET[partition] + 101
     rng = random.Random(seed)
     lo, hi = PARTITION_VALUE_RANGE[partition]
     pool_sents = _partition_essay_slice(_load_essay_sentences(repo_root), partition)
 
-    max_dist = max(distractor_levels)
+    sorted_dist_levels = sorted(int(k) for k in distractor_levels)
+    max_dist = max(sorted_dist_levels) if sorted_dist_levels else 0
     keys_needed = num_groups * (1 + max_dist + 2)
     key_pool = _build_unique_key_pool(partition, rng, keys_needed)
     used_vals: set[str] = set()
@@ -260,16 +426,17 @@ def generate_mk_interference_probes(
         variant_type: str,
         target_length: int,
         num_distractors: int,
+        background_start_idx: int | None,
         user_prompt: str,
         expected_values: list[str],
         expect_missing: bool,
         target_needle: str | None,
         distractor_needles: list[str],
+        distractor_values: list[str],
         query_substr: str,
         corrupt_user_prompt: str | None = None,
         corrupt_values: list[str] | None = None,
     ) -> None:
-        # Validation checks (todo.md §5 & §7): evidence survival, occurrence count, zero leakage
         if not expect_missing:
             assert target_needle is not None
             occ = user_prompt.count(target_needle)
@@ -284,22 +451,32 @@ def generate_mk_interference_probes(
             for v in expected_values:
                 if v in user_prompt:
                     raise AssertionError(f"{item_id}: missing-evidence control unexpectedly contains {v!r}")
+        for dn in distractor_needles:
+            if user_prompt.count(dn) != 1:
+                raise AssertionError(f"{item_id}: distractor needle occurrence != 1: {dn!r}")
 
         rendered = _render_with_template(user_prompt)
-        total_toks = len(tokenizer.encode(rendered, add_special_tokens=False))
-        q_span = _find_token_span(tokenizer, rendered, query_substr)
-        ev_spans = [_find_token_span(tokenizer, rendered, target_needle)] if (target_needle and not expect_missing) else []
-        dist_spans = [_find_token_span(tokenizer, rendered, d) for d in distractor_needles]
-        ev_dist = (q_span[0] - ev_spans[0][1]) if ev_spans else None
+        clean_ids, offsets = _tokenize_with_offsets(tokenizer, rendered)
+        total_toks = len(clean_ids)
+        q_span = _find_token_span(tokenizer, rendered, query_substr, offset_mapping=offsets)
+        ev_spans = (
+            [_find_token_span(tokenizer, rendered, target_needle, offset_mapping=offsets)]
+            if (target_needle and not expect_missing)
+            else []
+        )
+        dist_spans = [_find_token_span(tokenizer, rendered, d, offset_mapping=offsets) for d in distractor_needles]
+        ev_dist = int(q_span[0] - ev_spans[0][1]) if ev_spans else None
 
         corrupt_sha = None
+        first_diff_pos = None
         if corrupt_user_prompt is not None:
             rendered_corrupt = _render_with_template(corrupt_user_prompt)
-            corrupt_toks = len(tokenizer.encode(rendered_corrupt, add_special_tokens=False))
-            if corrupt_toks != total_toks:
+            corrupt_ids, _ = _tokenize_with_offsets(tokenizer, rendered_corrupt)
+            if len(corrupt_ids) != total_toks:
                 raise AssertionError(
-                    f"{item_id}: counterfactual token-length mismatch ({corrupt_toks} != {total_toks})"
+                    f"{item_id}: counterfactual token-length mismatch ({len(corrupt_ids)} != {total_toks})"
                 )
+            first_diff_pos = _first_diff_token_pos(clean_ids, corrupt_ids)
             corrupt_sha = sha256_text(corrupt_user_prompt)
 
         p_sha = sha256_text(user_prompt)
@@ -316,14 +493,17 @@ def generate_mk_interference_probes(
                 "target_length": int(target_length),
                 "num_distractors": int(num_distractors),
                 "target_depth": float(target_depth),
+                "background_start_idx": background_start_idx,
                 "references": [] if expect_missing else list(expected_values),
                 "expect_missing": bool(expect_missing),
+                "forbidden_values": list(expected_values) + list(distractor_values) if expect_missing else list(distractor_values),
                 "corrupt_references": list(corrupt_values) if corrupt_values else None,
                 "post_template_tokens": int(total_toks),
                 "evidence_token_spans": ev_spans,
                 "distractor_token_spans": dist_spans,
                 "query_token_span": q_span,
                 "evidence_distance_tokens": ev_dist,
+                "first_diff_token_pos": first_diff_pos,
                 "prompt_sha256": p_sha,
                 "corrupt_prompt_sha256": corrupt_sha,
             }
@@ -341,6 +521,7 @@ def generate_mk_interference_probes(
     cursor = 0
     for g in range(num_groups):
         group_id = f"mk_{partition}_g{g:02d}"
+        group_start_idx = rng.randint(0, len(pool_sents) - 1)
         target_key = key_pool[cursor]
         cursor += 1
         target_val = _next_val()
@@ -358,45 +539,64 @@ def generate_mk_interference_probes(
         target_needle = f"One of the special magic numbers for {target_key} is: {target_val}."
         corrupt_needle = f"One of the special magic numbers for {target_key} is: {corrupt_val}."
         query_substr = f"What is the special magic number for {target_key} mentioned in the provided text?"
+        overhead_toks = len(tokenizer.encode(header + "\n" + target_needle + "\n" + query_substr, add_special_tokens=False))
 
+        # Precompute nested slot -> distractor-pair mapping so smaller k_dist uses an EXACT subset of pairs & slots
+        base_by_length: dict[int, tuple[list[str], int, list[int]]] = {}
+        for L in lengths:
+            base_sents = _build_base_sentences(
+                tokenizer,
+                pool_sents,
+                group_start_idx,
+                target_tokens=int(L) - 128,
+                overhead_tokens=overhead_toks,
+            )
+            target_sent_idx = max(1, min(len(base_sents) - 1, int(round(target_depth * len(base_sents)))))
+            all_dist_slots = _compute_mk_distractor_slots(len(base_sents), max_dist, target_sent_idx)
+            base_by_length[int(L)] = (base_sents, target_sent_idx, all_dist_slots)
+
+        # Assign one fixed (dk, dv) pair to each position in `0..max_dist-1` so nested subsets preserve identity!
         # 1. Main factorial grid: lengths × distractor_levels
         for L in lengths:
-            for k_dist in distractor_levels:
-                sub_dists = dist_pairs[:k_dist]
-                dist_needles = [f"One of the special magic numbers for {dk} is: {dv}." for dk, dv in sub_dists]
-                # Place distractors evenly across [0.05, 0.95], avoiding exact collision with target_depth
-                inserts: list[tuple[float, str]] = [(target_depth, target_needle)]
-                for i, dn in enumerate(dist_needles):
-                    d_pos = 0.05 + 0.90 * ((i + 0.5) / max(k_dist, 1))
-                    if abs(d_pos - target_depth) < 0.015:
-                        d_pos = min(0.97, d_pos + 0.025)
-                    inserts.append((d_pos, dn))
+            base_sents, target_sent_idx, all_dist_slots = base_by_length[int(L)]
+            slot_to_pair = {slot: dist_pairs[i] for i, slot in enumerate(all_dist_slots)}
 
-                sub_rng = random.Random(seed + g * 1000 + L + k_dist)
-                prompt = _pack_haystack_with_inserts(
-                    tokenizer,
-                    pool_sents,
-                    sub_rng,
-                    target_tokens=L - 128,
-                    inserts=inserts,
+            for k_dist in sorted_dist_levels:
+                active_slots = _pick_nested_slot_subset(all_dist_slots, k_dist)
+                active_set = set(active_slots)
+                replacements = {
+                    s: (
+                        f"One of the special magic numbers for {slot_to_pair[s][0]} is: {slot_to_pair[s][1]}."
+                        if s in active_set
+                        else _neutral_slot_sentence("mk_interference", i)
+                    )
+                    for i, s in enumerate(all_dist_slots)
+                }
+                dist_needles = [replacements[s] for s in active_slots]
+                dist_vals = [slot_to_pair[s][1] for s in active_slots]
+
+                prompt = _assemble_with_fixed_slots(
+                    base_sents,
+                    replacements=replacements,
+                    insertions=[(target_sent_idx, target_needle)],
                     header=header,
                     footer=query_substr,
                 )
-                corrupt_prompt = None
-                if include_counterfactuals:
-                    corrupt_prompt = prompt.replace(target_needle, corrupt_needle, 1)
+                corrupt_prompt = prompt.replace(target_needle, corrupt_needle, 1) if include_counterfactuals else None
 
                 _emit_item(
                     item_id=f"{group_id}_L{L}_d{k_dist}",
                     group_id=group_id,
                     variant_type="factorial",
-                    target_length=L,
+                    target_length=int(L),
                     num_distractors=k_dist,
+                    background_start_idx=group_start_idx,
                     user_prompt=prompt,
                     expected_values=[target_val],
                     expect_missing=False,
                     target_needle=target_needle,
                     distractor_needles=dist_needles,
+                    distractor_values=dist_vals,
                     query_substr=query_substr,
                     corrupt_user_prompt=corrupt_prompt,
                     corrupt_values=[corrupt_val] if corrupt_prompt else None,
@@ -405,43 +605,48 @@ def generate_mk_interference_probes(
         # 2. Short evidence-only control (max distractors, zero essay haystack)
         if include_short_controls:
             dist_needles = [f"One of the special magic numbers for {dk} is: {dv}." for dk, dv in dist_pairs[:max_dist]]
-            inserts = [(target_depth, target_needle)] + [
-                (0.05 + 0.90 * ((i + 0.5) / max(max_dist, 1)), dn) for i, dn in enumerate(dist_needles)
-            ]
-            short_prompt = _pack_haystack_with_inserts(
-                tokenizer,
-                pool_sents,
-                random.Random(seed + g * 1000 + 7),
-                target_tokens=0,
-                inserts=inserts,
-                header=header,
-                footer=query_substr,
-            )
+            dist_vals = [dv for _, dv in dist_pairs[:max_dist]]
+            ins_idx = int(round(target_depth * len(dist_needles)))
+            ordered = dist_needles[:ins_idx] + [target_needle] + dist_needles[ins_idx:]
+            short_prompt = f"{header}\n" + "\n".join(ordered) + f"\n{query_substr}"
             _emit_item(
                 item_id=f"{group_id}_short_ctrl",
                 group_id=group_id,
                 variant_type="short_evidence_control",
                 target_length=0,
                 num_distractors=max_dist,
+                background_start_idx=None,
                 user_prompt=short_prompt,
                 expected_values=[target_val],
                 expect_missing=False,
                 target_needle=target_needle,
                 distractor_needles=dist_needles,
+                distractor_values=dist_vals,
                 query_substr=query_substr,
             )
 
-        # 3. Missing-evidence control at shortest main length (target needle omitted -> NOT_FOUND)
+        # 3. Missing-evidence control at shortest main length (exact same base essay & distractors, target omitted)
         if include_missing_controls:
-            L0 = min(lengths)
-            dist_needles = [f"One of the special magic numbers for {dk} is: {dv}." for dk, dv in dist_pairs[:8]]
-            inserts = [(0.05 + 0.90 * ((i + 0.5) / max(len(dist_needles), 1)), dn) for i, dn in enumerate(dist_needles)]
-            miss_prompt = _pack_haystack_with_inserts(
-                tokenizer,
-                pool_sents,
-                random.Random(seed + g * 1000 + 13),
-                target_tokens=L0 - 128,
-                inserts=inserts,
+            L0 = min(int(x) for x in lengths)
+            base_sents, _, all_dist_slots = base_by_length[L0]
+            slot_to_pair = {slot: dist_pairs[i] for i, slot in enumerate(all_dist_slots)}
+            k_miss = min(8, max_dist)
+            active_slots = _pick_nested_slot_subset(all_dist_slots, k_miss)
+            active_set = set(active_slots)
+            replacements = {
+                s: (
+                    f"One of the special magic numbers for {slot_to_pair[s][0]} is: {slot_to_pair[s][1]}."
+                    if s in active_set
+                    else _neutral_slot_sentence("mk_interference", i)
+                )
+                for i, s in enumerate(all_dist_slots)
+            }
+            dist_needles = [replacements[s] for s in active_slots]
+            dist_vals = [slot_to_pair[s][1] for s in active_slots]
+            miss_prompt = _assemble_with_fixed_slots(
+                base_sents,
+                replacements=replacements,
+                insertions=[],
                 header=header,
                 footer=query_substr,
             )
@@ -451,11 +656,13 @@ def generate_mk_interference_probes(
                 variant_type="missing_evidence_control",
                 target_length=L0,
                 num_distractors=len(dist_needles),
+                background_start_idx=group_start_idx,
                 user_prompt=miss_prompt,
                 expected_values=[target_val],
                 expect_missing=True,
                 target_needle=None,
                 distractor_needles=dist_needles,
+                distractor_values=dist_vals,
                 query_substr=query_substr,
             )
 
@@ -469,24 +676,32 @@ def generate_vt_multihop_probes(
     partition: str,
     role: str,
     num_groups: int = 10,
-    lengths: list[int] = (16384, 65536),
-    hop_levels: list[int] = (1, 2, 4),
+    lengths: list[int] | tuple[int, ...] = (16384, 65536),
+    hop_levels: list[int] | tuple[int, ...] = (1, 2, 4),
     include_short_controls: bool = True,
     include_missing_controls: bool = True,
     include_counterfactuals: bool = True,
     enable_thinking_for_offsets: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """
-    Controlled multi-hop pointer-tracking probes (10 semantic groups × 3 hop depths {1,2,4}
-    × 2 lengths = 60 main variants + short controls, counterfactual swaps, and missing-evidence).
-    Records exact post-template token spans for EVERY hop statement independently!
+    Controlled multi-hop pointer-tracking probes (num_groups × len(hop_levels) × len(lengths)
+    factorial variants + short controls, early-diverging counterfactual swaps, and missing-evidence controls).
+
+    Key design fixes:
+      - Preserves the exact same background essay (`group_start_idx`) and fixed hop slot positions
+        across `hop_levels` at fixed `(group, L)`, so hop-1/hop-2 statements do not shift when adding hops.
+      - Counterfactual `corrupt_prompt` keeps the EXACT same query (`root_val`) and swaps `root_val <-> decoy_val`
+        in the two root assignment statements (`VAR V_0 = ...` and `VAR D_0 = ...`). Divergence therefore
+        occurs EARLY (~10% depth) rather than only at the final query, making mid-document irrelevant-position
+        patching a genuine negative control instead of a tautological identity!
+      - Records exact post-template token spans for EVERY hop statement, separate `root_variable` /
+        `hop_variables` / `terminal_variable` metadata, and `first_diff_token_pos`.
     """
     seed = PARTITION_SEED_OFFSET[partition] + 202
     rng = random.Random(seed)
     lo, hi = PARTITION_VALUE_RANGE[partition]
     pool_sents = _partition_essay_slice(_load_essay_sentences(repo_root), partition)
 
-    # Disjoint first-letter namespaces per partition for 5-letter uppercase variable names
     first_letters = {"pilot": "ABCDEFGH", "dev": "IJKLMNOP", "confirm": "QRSTUVWXYZ"}[partition]
     used_vars: set[str] = set()
     used_vals: set[str] = set()
@@ -510,6 +725,8 @@ def generate_vt_multihop_probes(
         "List ONLY all variable names assigned the queried value (comma-separated), or NOT_FOUND if absent."
     )
 
+    sorted_hops = sorted(int(h) for h in hop_levels)
+    max_hops = max(sorted_hops)
     manifest_rows: list[dict[str, Any]] = []
     prompt_rows: list[dict[str, Any]] = []
 
@@ -523,9 +740,116 @@ def generate_vt_multihop_probes(
             )
         return user_prompt
 
+    def _build_chain_stmts(vs: list[str], val: str, hops: int) -> list[str]:
+        stmts = [f"VAR {vs[0]} = {val}."]
+        for h in range(hops):
+            stmts.append(f"VAR {vs[h + 1]} = VAR {vs[h]}.")
+        return stmts
+
+    def _emit_vt_item(
+        *,
+        item_id: str,
+        group_id: str,
+        variant_type: str,
+        target_length: int,
+        num_hops: int,
+        background_start_idx: int | None,
+        user_prompt: str,
+        gold_vars: list[str],
+        decoy_vars_sub: list[str],
+        gold_stmts: list[str],
+        decoy_stmts: list[str],
+        query_substr: str,
+        expect_missing: bool,
+        absent_val: str | None = None,
+        corrupt_user_prompt: str | None = None,
+        corrupt_vars: list[str] | None = None,
+    ) -> None:
+        # Strict validation: survival, uniqueness, zero variable leakage into query
+        for st in gold_stmts + decoy_stmts:
+            if user_prompt.count(st) != 1:
+                raise AssertionError(f"{item_id}: statement occurrence != 1: {st!r}")
+        for v in gold_vars + decoy_vars_sub:
+            if v in query_substr:
+                raise AssertionError(f"{item_id}: variable {v!r} leaked into query!")
+        if expect_missing and absent_val is not None:
+            # Query contains absent_val once; haystack body must not contain it
+            body_only = user_prompt.replace(query_substr, "")
+            if absent_val in body_only:
+                raise AssertionError(f"{item_id}: missing-evidence absent_val {absent_val!r} found in haystack!")
+
+        rendered = _render_with_template(user_prompt)
+        clean_ids, offsets = _tokenize_with_offsets(tokenizer, rendered)
+        total_toks = len(clean_ids)
+        q_span = _find_token_span(tokenizer, rendered, query_substr, offset_mapping=offsets)
+        ev_spans = [_find_token_span(tokenizer, rendered, st, offset_mapping=offsets) for st in gold_stmts]
+        dist_spans = [_find_token_span(tokenizer, rendered, st, offset_mapping=offsets) for st in decoy_stmts]
+        hop_dists = [int(q_span[0] - sp[1]) for sp in ev_spans]
+        ev_dist = hop_dists[0] if hop_dists else None
+
+        corrupt_sha = None
+        first_diff_pos = None
+        if corrupt_user_prompt is not None:
+            rendered_corrupt = _render_with_template(corrupt_user_prompt)
+            corrupt_ids, _ = _tokenize_with_offsets(tokenizer, rendered_corrupt)
+            if len(corrupt_ids) != total_toks:
+                raise AssertionError(
+                    f"{item_id}: counterfactual token-length mismatch ({len(corrupt_ids)} != {total_toks})"
+                )
+            first_diff_pos = _first_diff_token_pos(clean_ids, corrupt_ids)
+            if first_diff_pos >= q_span[0]:
+                raise AssertionError(
+                    f"{item_id}: VT counterfactual diverged only at/after query ({first_diff_pos} >= {q_span[0]})!"
+                )
+            corrupt_sha = sha256_text(corrupt_user_prompt)
+
+        p_sha = sha256_text(user_prompt)
+        manifest_rows.append(
+            {
+                "item_id": item_id,
+                "group_id": group_id,
+                "partition": partition,
+                "role": role,
+                "suite": "custom_probes",
+                "task": "vt_multihop",
+                "family": "vt_multihop",
+                "variant_type": variant_type,
+                "target_length": int(target_length),
+                "num_hops": int(num_hops),
+                "background_start_idx": background_start_idx,
+                "references": [] if expect_missing else list(gold_vars),
+                "root_variable": None if expect_missing else gold_vars[0],
+                "hop_variables": [] if expect_missing else list(gold_vars[1:]),
+                "terminal_variable": None if expect_missing else gold_vars[-1],
+                "expect_missing": bool(expect_missing),
+                "forbidden_values": list(decoy_vars_sub),
+                "corrupt_references": list(corrupt_vars) if corrupt_vars else None,
+                "corrupt_root_variable": corrupt_vars[0] if corrupt_vars else None,
+                "corrupt_hop_variables": list(corrupt_vars[1:]) if corrupt_vars else None,
+                "post_template_tokens": int(total_toks),
+                "evidence_token_spans": ev_spans,
+                "distractor_token_spans": dist_spans,
+                "query_token_span": q_span,
+                "evidence_distance_tokens": ev_dist,
+                "hop_distances_to_query": hop_dists,
+                "first_diff_token_pos": first_diff_pos,
+                "prompt_sha256": p_sha,
+                "corrupt_prompt_sha256": corrupt_sha,
+            }
+        )
+        prompt_rows.append(
+            {
+                "item_id": item_id,
+                "prompt_sha256": p_sha,
+                "prompt": user_prompt,
+                "corrupt_prompt": corrupt_user_prompt,
+                "corrupt_prompt_sha256": corrupt_sha,
+            }
+        )
+
     for g in range(num_groups):
         group_id = f"vt_{partition}_g{g:02d}"
-        max_hops = max(hop_levels)
+        group_start_idx = rng.randint(0, len(pool_sents) - 1)
         chain_vars = [_next_var() for _ in range(max_hops + 1)]
         decoy_vars = [_next_var() for _ in range(max_hops + 1)]
         root_val = _next_val()
@@ -535,88 +859,77 @@ def generate_vt_multihop_probes(
         used_vals.add(decoy_val)
         absent_val = _next_val()
 
-        def _build_chain_stmts(vs: list[str], val: str, hops: int) -> list[str]:
-            stmts = [f"VAR {vs[0]} = {val}."]
-            for h in range(hops):
-                stmts.append(f"VAR {vs[h + 1]} = VAR {vs[h]}.")
-            return stmts
+        query_substr = f"Question: Find all variables that are assigned the value {root_val} in the text above."
+        overhead_toks = len(tokenizer.encode(header + "\n" + query_substr, add_special_tokens=False))
+
+        base_by_length: dict[int, tuple[list[str], list[int], list[int]]] = {}
+        for L in lengths:
+            base_sents = _build_base_sentences(
+                tokenizer,
+                pool_sents,
+                group_start_idx,
+                target_tokens=int(L) - 128,
+                overhead_tokens=overhead_toks,
+            )
+            gold_slots, decoy_slots = _compute_vt_chain_slots(len(base_sents), max_hops)
+            base_by_length[int(L)] = (base_sents, gold_slots, decoy_slots)
 
         for L in lengths:
-            for hops in hop_levels:
+            base_sents, gold_slots, decoy_slots = base_by_length[int(L)]
+            for hops in sorted_hops:
                 gold_vars = chain_vars[: hops + 1]
                 decoy_sub = decoy_vars[: hops + 1]
                 gold_stmts = _build_chain_stmts(gold_vars, root_val, hops)
                 decoy_stmts = _build_chain_stmts(decoy_sub, decoy_val, hops)
 
-                # Spread gold chain & decoy chain interleaved across [0.10, 0.85]
-                inserts: list[tuple[float, str]] = []
-                n_s = len(gold_stmts)
-                for idx_h in range(n_s):
-                    base_d = 0.10 + 0.72 * (idx_h / max(n_s - 1, 1))
-                    inserts.append((base_d, gold_stmts[idx_h]))
-                    inserts.append((min(0.95, base_d + 0.05), decoy_stmts[idx_h]))
+                replacements: dict[int, str] = {}
+                for h_i in range(max_hops + 1):
+                    if h_i <= hops:
+                        replacements[gold_slots[h_i]] = gold_stmts[h_i]
+                        replacements[decoy_slots[h_i]] = decoy_stmts[h_i]
+                    else:
+                        replacements[gold_slots[h_i]] = _neutral_slot_sentence("vt_multihop", 2 * h_i)
+                        replacements[decoy_slots[h_i]] = _neutral_slot_sentence("vt_multihop", 2 * h_i + 1)
 
-                query_substr = f"Question: Find all variables that are assigned the value {root_val} in the text above."
-                corrupt_query = f"Question: Find all variables that are assigned the value {decoy_val} in the text above."
-
-                prompt = _pack_haystack_with_inserts(
-                    tokenizer,
-                    pool_sents,
-                    random.Random(seed + g * 1000 + L + hops),
-                    target_tokens=L - 128,
-                    inserts=inserts,
+                prompt = _assemble_with_fixed_slots(
+                    base_sents,
+                    replacements=replacements,
+                    insertions=[],
                     header=header,
                     footer=query_substr,
                 )
-                corrupt_prompt = prompt.replace(query_substr, corrupt_query, 1) if include_counterfactuals else None
 
-                rendered = _render_with_template(prompt)
-                total_toks = len(tokenizer.encode(rendered, add_special_tokens=False))
-                q_span = _find_token_span(tokenizer, rendered, query_substr)
-                ev_spans = [_find_token_span(tokenizer, rendered, st) for st in gold_stmts]
-                dist_spans = [_find_token_span(tokenizer, rendered, st) for st in decoy_stmts]
+                # Early-diverging counterfactual: swap root_val <-> decoy_val in the two root statements,
+                # keeping the query and ALL pointer-hop statements identical!
+                corrupt_prompt = None
+                if include_counterfactuals:
+                    corrupt_replacements = dict(replacements)
+                    corrupt_replacements[gold_slots[0]] = f"VAR {gold_vars[0]} = {decoy_val}."
+                    corrupt_replacements[decoy_slots[0]] = f"VAR {decoy_sub[0]} = {root_val}."
+                    corrupt_prompt = _assemble_with_fixed_slots(
+                        base_sents,
+                        replacements=corrupt_replacements,
+                        insertions=[],
+                        header=header,
+                        footer=query_substr,
+                    )
 
-                corrupt_sha = None
-                if corrupt_prompt is not None:
-                    rc = _render_with_template(corrupt_prompt)
-                    if len(tokenizer.encode(rc, add_special_tokens=False)) != total_toks:
-                        raise AssertionError(f"{group_id}: counterfactual token-length mismatch")
-                    corrupt_sha = sha256_text(corrupt_prompt)
-
-                item_id = f"{group_id}_L{L}_h{hops}"
-                p_sha = sha256_text(prompt)
-                manifest_rows.append(
-                    {
-                        "item_id": item_id,
-                        "group_id": group_id,
-                        "partition": partition,
-                        "role": role,
-                        "suite": "custom_probes",
-                        "task": "vt_multihop",
-                        "family": "vt_multihop",
-                        "variant_type": "factorial",
-                        "target_length": int(L),
-                        "num_hops": int(hops),
-                        "references": list(gold_vars),
-                        "expect_missing": False,
-                        "corrupt_references": list(decoy_sub) if corrupt_prompt else None,
-                        "post_template_tokens": int(total_toks),
-                        "evidence_token_spans": ev_spans,
-                        "distractor_token_spans": dist_spans,
-                        "query_token_span": q_span,
-                        "evidence_distance_tokens": int(q_span[0] - ev_spans[0][1]),
-                        "prompt_sha256": p_sha,
-                        "corrupt_prompt_sha256": corrupt_sha,
-                    }
-                )
-                prompt_rows.append(
-                    {
-                        "item_id": item_id,
-                        "prompt_sha256": p_sha,
-                        "prompt": prompt,
-                        "corrupt_prompt": corrupt_prompt,
-                        "corrupt_prompt_sha256": corrupt_sha,
-                    }
+                _emit_vt_item(
+                    item_id=f"{group_id}_L{L}_h{hops}",
+                    group_id=group_id,
+                    variant_type="factorial",
+                    target_length=int(L),
+                    num_hops=hops,
+                    background_start_idx=group_start_idx,
+                    user_prompt=prompt,
+                    gold_vars=gold_vars,
+                    decoy_vars_sub=decoy_sub,
+                    gold_stmts=gold_stmts,
+                    decoy_stmts=decoy_stmts,
+                    query_substr=query_substr,
+                    expect_missing=False,
+                    corrupt_user_prompt=corrupt_prompt,
+                    corrupt_vars=decoy_sub if corrupt_prompt else None,
                 )
 
         if include_short_controls:
@@ -624,108 +937,98 @@ def generate_vt_multihop_probes(
             decoy_sub = decoy_vars[: max_hops + 1]
             gold_stmts = _build_chain_stmts(gold_vars, root_val, max_hops)
             decoy_stmts = _build_chain_stmts(decoy_sub, decoy_val, max_hops)
-            inserts = [(i / max(len(gold_stmts), 1), s) for i, s in enumerate(gold_stmts)] + [
-                ((i + 0.5) / max(len(decoy_stmts), 1), s) for i, s in enumerate(decoy_stmts)
-            ]
-            query_substr = f"Question: Find all variables that are assigned the value {root_val} in the text above."
-            short_prompt = _pack_haystack_with_inserts(
-                tokenizer,
-                pool_sents,
-                random.Random(seed + g * 1000 + 7),
-                target_tokens=0,
-                inserts=inserts,
-                header=header,
-                footer=query_substr,
-            )
-            rendered = _render_with_template(short_prompt)
-            p_sha = sha256_text(short_prompt)
-            item_id = f"{group_id}_short_ctrl"
-            manifest_rows.append(
-                {
-                    "item_id": item_id,
-                    "group_id": group_id,
-                    "partition": partition,
-                    "role": role,
-                    "suite": "custom_probes",
-                    "task": "vt_multihop",
-                    "family": "vt_multihop",
-                    "variant_type": "short_evidence_control",
-                    "target_length": 0,
-                    "num_hops": int(max_hops),
-                    "references": list(gold_vars),
-                    "expect_missing": False,
-                    "corrupt_references": None,
-                    "post_template_tokens": len(tokenizer.encode(rendered, add_special_tokens=False)),
-                    "evidence_token_spans": [_find_token_span(tokenizer, rendered, st) for st in gold_stmts],
-                    "distractor_token_spans": [_find_token_span(tokenizer, rendered, st) for st in decoy_stmts],
-                    "query_token_span": _find_token_span(tokenizer, rendered, query_substr),
-                    "evidence_distance_tokens": 0,
-                    "prompt_sha256": p_sha,
-                    "corrupt_prompt_sha256": None,
-                }
-            )
-            prompt_rows.append(
-                {
-                    "item_id": item_id,
-                    "prompt_sha256": p_sha,
-                    "prompt": short_prompt,
-                    "corrupt_prompt": None,
-                    "corrupt_prompt_sha256": None,
-                }
+            interleaved: list[str] = []
+            for g_st, d_st in zip(gold_stmts, decoy_stmts):
+                interleaved.append(g_st)
+                interleaved.append(d_st)
+            short_prompt = f"{header}\n" + "\n".join(interleaved) + f"\n{query_substr}"
+            _emit_vt_item(
+                item_id=f"{group_id}_short_ctrl",
+                group_id=group_id,
+                variant_type="short_evidence_control",
+                target_length=0,
+                num_hops=max_hops,
+                background_start_idx=None,
+                user_prompt=short_prompt,
+                gold_vars=gold_vars,
+                decoy_vars_sub=decoy_sub,
+                gold_stmts=gold_stmts,
+                decoy_stmts=decoy_stmts,
+                query_substr=query_substr,
+                expect_missing=False,
             )
 
         if include_missing_controls:
-            L0 = min(lengths)
-            decoy_stmts = _build_chain_stmts(decoy_vars[:3], decoy_val, 2)
-            inserts = [(0.2 + 0.25 * i, st) for i, st in enumerate(decoy_stmts)]
-            query_substr = f"Question: Find all variables that are assigned the value {absent_val} in the text above."
-            miss_prompt = _pack_haystack_with_inserts(
-                tokenizer,
-                pool_sents,
-                random.Random(seed + g * 1000 + 13),
-                target_tokens=L0 - 128,
-                inserts=inserts,
+            L0 = min(int(x) for x in lengths)
+            base_sents, _, decoy_slots = base_by_length[L0]
+            miss_hops = min(2, max_hops)
+            decoy_sub = decoy_vars[: miss_hops + 1]
+            decoy_stmts = _build_chain_stmts(decoy_sub, decoy_val, miss_hops)
+            replacements = {decoy_slots[h_i]: decoy_stmts[h_i] for h_i in range(miss_hops + 1)}
+            miss_query = f"Question: Find all variables that are assigned the value {absent_val} in the text above."
+            miss_prompt = _assemble_with_fixed_slots(
+                base_sents,
+                replacements=replacements,
+                insertions=[],
                 header=header,
-                footer=query_substr,
+                footer=miss_query,
             )
-            rendered = _render_with_template(miss_prompt)
-            p_sha = sha256_text(miss_prompt)
-            item_id = f"{group_id}_L{L0}_missing_ctrl"
-            manifest_rows.append(
-                {
-                    "item_id": item_id,
-                    "group_id": group_id,
-                    "partition": partition,
-                    "role": role,
-                    "suite": "custom_probes",
-                    "task": "vt_multihop",
-                    "family": "vt_multihop",
-                    "variant_type": "missing_evidence_control",
-                    "target_length": int(L0),
-                    "num_hops": 2,
-                    "references": [],
-                    "expect_missing": True,
-                    "corrupt_references": None,
-                    "post_template_tokens": len(tokenizer.encode(rendered, add_special_tokens=False)),
-                    "evidence_token_spans": [],
-                    "distractor_token_spans": [_find_token_span(tokenizer, rendered, st) for st in decoy_stmts],
-                    "query_token_span": _find_token_span(tokenizer, rendered, query_substr),
-                    "evidence_distance_tokens": None,
-                    "prompt_sha256": p_sha,
-                    "corrupt_prompt_sha256": None,
-                }
-            )
-            prompt_rows.append(
-                {
-                    "item_id": item_id,
-                    "prompt_sha256": p_sha,
-                    "prompt": miss_prompt,
-                    "corrupt_prompt": None,
-                    "corrupt_prompt_sha256": None,
-                }
+            _emit_vt_item(
+                item_id=f"{group_id}_L{L0}_missing_ctrl",
+                group_id=group_id,
+                variant_type="missing_evidence_control",
+                target_length=L0,
+                num_hops=miss_hops,
+                background_start_idx=group_start_idx,
+                user_prompt=miss_prompt,
+                gold_vars=[],
+                decoy_vars_sub=decoy_sub,
+                gold_stmts=[],
+                decoy_stmts=decoy_stmts,
+                query_substr=miss_query,
+                expect_missing=True,
+                absent_val=absent_val,
             )
 
     return manifest_rows, prompt_rows
+
+
+def describe_design_controls(family: str) -> dict[str, Any]:
+    """Explicitly document held-constant factors and residual/length confounds (todo.md §7)."""
+    if family == "mk_interference":
+        return {
+            "held_constant_across_distractors_at_fixed_L": [
+                "base essay text (fixed group_start_idx per semantic group)",
+                "target key, target value, counterfactual value, and query wording",
+                "target needle sentence slot index",
+                "nested distractor sentence slots and key-value identities",
+            ],
+            "residual_variation_across_distractors": (
+                "Replacing essay sentences with distractor needles changes total token count slightly "
+                "(typically <3%) where needle token length differs from the replaced essay sentence; "
+                "exact post_template_tokens and evidence_distance_tokens are logged per item."
+            ),
+            "confounds_across_lengths": (
+                "Increasing target_length at fixed target_depth jointly increases total context length "
+                "and absolute evidence-to-query token distance."
+            ),
+        }
+    return {
+        "held_constant_across_hops_at_fixed_L": [
+            "base essay text (fixed group_start_idx per semantic group)",
+            "nested chain prefix variable names and fixed sentence slots for hops 0..h",
+            "query wording (also identical between clean and counterfactual prompts)",
+        ],
+        "variation_across_hops": (
+            "Increasing hop depth adds downstream gold and decoy assignment statements at later slots, "
+            "increasing total target variables and bringing the terminal hop closer to the query; "
+            "exact hop_distances_to_query are logged per item."
+        ),
+        "confounds_across_lengths": (
+            "Increasing target_length scales the absolute token spacing between consecutive hops and "
+            "between each hop and the final query."
+        ),
+    }
 
 
 def save_custom_probe_dataset(
@@ -756,15 +1059,77 @@ def save_custom_probe_dataset(
         for r in prompt_rows:
             pf.write(json.dumps(r, ensure_ascii=False) + "\n")
 
+    family = meta_extra.get("family", "mk_interference")
     meta = {
+        "schema_version": "custom_probes_v2",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "total_items": len(manifest_rows),
         "items_manifest_sha256": sha256_file(manifest_path),
         "prompts_gz_sha256": sha256_file(prompts_path),
+        "design_controls": describe_design_controls(family),
         **meta_extra,
     }
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return meta
+
+
+def load_custom_probe_dataset(
+    dataset_dir: Path,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any]]:
+    """
+    Load a custom probe dataset with strict file-level and row-level SHA256 integrity checks.
+    Raises ValueError on any hash mismatch, missing prompt, duplicate ID, or corrupt counterfactual.
+    """
+    manifest_path = dataset_dir / "items_manifest.jsonl"
+    prompts_path = dataset_dir / "prompts.jsonl.gz"
+    meta_path = dataset_dir / "dataset_meta.json"
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    actual_manifest_sha = sha256_file(manifest_path)
+    actual_prompts_sha = sha256_file(prompts_path)
+    if meta.get("items_manifest_sha256") != actual_manifest_sha:
+        raise ValueError(
+            f"items_manifest.jsonl SHA256 mismatch: expected {meta.get('items_manifest_sha256')}, got {actual_manifest_sha}"
+        )
+    if meta.get("prompts_gz_sha256") != actual_prompts_sha:
+        raise ValueError(
+            f"prompts.jsonl.gz SHA256 mismatch: expected {meta.get('prompts_gz_sha256')}, got {actual_prompts_sha}"
+        )
+
+    items = [json.loads(ln) for ln in manifest_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    seen_ids: set[str] = set()
+    for it in items:
+        iid = it["item_id"]
+        if iid in seen_ids:
+            raise ValueError(f"Duplicate item_id in items_manifest.jsonl: {iid}")
+        seen_ids.add(iid)
+
+    prompts: dict[str, dict[str, Any]] = {}
+    with gzip.open(prompts_path, "rt", encoding="utf-8") as pf:
+        for ln in pf:
+            if not ln.strip():
+                continue
+            row = json.loads(ln)
+            iid = row["item_id"]
+            if iid in prompts:
+                raise ValueError(f"Duplicate item_id in prompts.jsonl.gz: {iid}")
+            if sha256_text(row["prompt"]) != row["prompt_sha256"]:
+                raise ValueError(f"Corrupt prompt_sha256 in prompt store for {iid}")
+            if row.get("corrupt_prompt") is not None:
+                if sha256_text(row["corrupt_prompt"]) != row.get("corrupt_prompt_sha256"):
+                    raise ValueError(f"Corrupt corrupt_prompt_sha256 in prompt store for {iid}")
+            prompts[iid] = row
+
+    for it in items:
+        iid = it["item_id"]
+        if iid not in prompts:
+            raise ValueError(f"Missing prompt row for manifest item {iid}")
+        if prompts[iid]["prompt_sha256"] != it["prompt_sha256"]:
+            raise ValueError(f"prompt_sha256 mismatch between manifest and store for {iid}")
+        if it.get("corrupt_prompt_sha256") != prompts[iid].get("corrupt_prompt_sha256"):
+            raise ValueError(f"corrupt_prompt_sha256 mismatch between manifest and store for {iid}")
+
+    return items, prompts, meta
 
 
 def check_partition_disjointness(manifest_a: list[dict[str, Any]], manifest_b: list[dict[str, Any]]) -> dict[str, Any]:

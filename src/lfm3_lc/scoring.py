@@ -154,39 +154,224 @@ def ruler_item_score(prediction: str, references: list[str], metric: str) -> flo
     raise ValueError(f"Unknown RULER metric: {metric!r}")
 
 
+_ANSWER_MARKER_RE = re.compile(
+    r"(?:final\s+answer|answer)\s*[:\-]\s*(.+)",
+    re.IGNORECASE,
+)
+_BOXED_RE = re.compile(r"\\boxed\{([^{}]+)\}")
+_CLEAN_MD_RE = re.compile(r"[*_`]+")
+_FIVE_LETTER_VAR_RE = re.compile(r"\b[A-Z]{5}\b")
+_LONG_INT_RE = re.compile(r"\b\d{5,}\b")
+_ANY_INT_RE = re.compile(r"\b\d+\b")
+
+# Common 5-letter English words that could appear in natural prose around variable answers
+_COMMON_UPPER_NON_VARS = {
+    "FOUND",
+    "VALUE",
+    "ABOVE",
+    "BELOW",
+    "THERE",
+    "THESE",
+    "THOSE",
+    "WHICH",
+    "WHERE",
+    "WHILE",
+    "FINAL",
+    "MATCH",
+    "CHAIN",
+    "GIVEN",
+    "EXACT",
+    "TOTAL",
+    "OTHER",
+}
+
+
+def _extract_custom_answer_span(final_text: str) -> str:
+    """
+    Extract the canonical answer span from `final_text`:
+      1. Last explicit `\\boxed{...}` if present.
+      2. Last explicit `Answer:` / `Final answer:` clause if present.
+      3. Otherwise the last non-empty line (or full text if single-line).
+    Strips markdown emphasis (`*`, `_`, `` ` ``) without altering alphanumeric tokens.
+    """
+    text = (final_text or "").strip()
+    if not text:
+        return ""
+    boxed = _BOXED_RE.findall(text)
+    if boxed:
+        return _CLEAN_MD_RE.sub("", boxed[-1]).strip()
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    for ln in reversed(lines):
+        m = _ANSWER_MARKER_RE.search(_CLEAN_MD_RE.sub("", ln))
+        if m and m.group(1).strip():
+            return m.group(1).strip()
+    return _CLEAN_MD_RE.sub("", lines[-1]).strip() if lines else ""
+
+
+def _boundary_contains(text: str, value: str) -> bool:
+    """Case-insensitive exact token/alphanumeric-boundary match (prevents '123' matching '91234')."""
+    pat = rf"(?<![A-Za-z0-9_]){re.escape(str(value))}(?![A-Za-z0-9_])"
+    return bool(re.search(pat, text, re.IGNORECASE))
+
+
 def custom_exact_retrieval_score(
     final_text: str,
     expected_values: list[str],
     *,
     not_found_token: str = "NOT_FOUND",
     expect_missing: bool = False,
+    forbidden_values: list[str] | None = None,
 ) -> dict:
     """
-    Frozen parser for custom exact-retrieval / missing-evidence / counterfactual probes.
-    Extracts explicit `Answer:` / boxed / last non-empty line if present, and checks
-    exact value coverage without silently rewarding multiple conflicting guesses on single-value items.
+    Frozen parser (`custom_strict_completion_v2`) for custom exact-retrieval, multi-hop variable
+    tracking, counterfactual, and missing-evidence probes.
+
+    Guarantees:
+      - Extracts explicit `\\boxed{...}` / `Answer:` / last non-empty line.
+      - Uses strict alphanumeric boundary matching (never raw substring matches).
+      - Missing-evidence controls require `NOT_FOUND` AND penalize fabricated candidate values.
+      - Single-value items reject multiple conflicting candidate guesses of the same type.
+      - Multi-value / multi-hop items compute precision, recall, F1, exact set match, and
+        separate root (`expected_values[0]`) vs. downstream-hop (`expected_values[1:]`) accuracy,
+        using set F1 as `score` so dumping decoys/extras cannot earn 1.0.
     """
     text = (final_text or "").strip()
     if not text:
-        return {"score": 0.0, "extracted": None, "parse_error": "empty_final_text"}
+        return {
+            "score": 0.0,
+            "extracted": None,
+            "extracted_span": "",
+            "parse_error": "empty_final_text",
+        }
+
+    span = _extract_custom_answer_span(text)
+    if not span:
+        return {
+            "score": 0.0,
+            "extracted": None,
+            "extracted_span": "",
+            "parse_error": "empty_extracted_span",
+        }
 
     if expect_missing:
-        # Must explicitly abstain with NOT_FOUND and not fabricate an answer
-        has_nf = bool(re.search(rf"\b{re.escape(not_found_token)}\b", text, re.IGNORECASE))
+        has_nf = _boundary_contains(span, not_found_token) or _boundary_contains(text, not_found_token)
+        # Reject fabricated answers alongside NOT_FOUND (e.g. "NOT_FOUND, maybe 123456" or forbidden values)
+        fab_forbidden = [v for v in (forbidden_values or []) if _boundary_contains(span, v)]
+        fab_ints = _LONG_INT_RE.findall(span)
+        fab_vars = [w for w in _FIVE_LETTER_VAR_RE.findall(span) if w not in _COMMON_UPPER_NON_VARS]
+        fabricated = bool(fab_forbidden or fab_ints or fab_vars)
+        if has_nf and not fabricated:
+            return {
+                "score": 1.0,
+                "extracted": not_found_token,
+                "extracted_span": span[:200],
+                "abstention_ok": True,
+                "fabricated_candidates": [],
+                "parse_error": None,
+            }
         return {
-            "score": 1.0 if has_nf else 0.0,
-            "extracted": not_found_token if has_nf else text[:120],
+            "score": 0.0,
+            "extracted": span[:120],
+            "extracted_span": span[:200],
+            "abstention_ok": False,
+            "fabricated_candidates": fab_forbidden or fab_ints or fab_vars,
+            "parse_error": "fabricated_value_with_not_found" if (has_nf and fabricated) else "missing_not_found",
+        }
+
+    if not expected_values:
+        raise ValueError("expected_values must be non-empty when expect_missing=False")
+
+    # Single-value exact retrieval (e.g., mk_interference or single-needle)
+    if len(expected_values) == 1:
+        target = str(expected_values[0])
+        matched = _boundary_contains(span, target)
+        # Reject multiple conflicting guesses of the target's value type in the extracted answer span
+        if target.isdigit():
+            cands = list(dict.fromkeys(_ANY_INT_RE.findall(span)))
+            if len(cands) > 1:
+                return {
+                    "score": 0.0,
+                    "extracted": cands,
+                    "extracted_span": span[:200],
+                    "matched_values": [target] if matched else [],
+                    "parse_error": "multiple_conflicting_answers",
+                }
+        elif re.fullmatch(r"[A-Z]{5}", target):
+            cands = list(dict.fromkeys(w for w in _FIVE_LETTER_VAR_RE.findall(span) if w not in _COMMON_UPPER_NON_VARS))
+            if len(cands) > 1:
+                return {
+                    "score": 0.0,
+                    "extracted": cands,
+                    "extracted_span": span[:200],
+                    "matched_values": [target] if matched else [],
+                    "parse_error": "multiple_conflicting_answers",
+                }
+
+        return {
+            "score": 1.0 if matched else 0.0,
+            "extracted": [target] if matched else span[:120],
+            "extracted_span": span[:200],
+            "matched_values": [target] if matched else [],
             "parse_error": None,
         }
 
-    # Check if all expected values appear case-insensitively in final_text
-    tl = text.lower()
-    matched = [v for v in expected_values if str(v).lower() in tl]
-    score = len(matched) / max(len(expected_values), 1)
+    # Multi-value / multi-hop set retrieval (e.g., vt_multihop)
+    all_five_upper = all(bool(re.fullmatch(r"[A-Z]{5}", str(v))) for v in expected_values)
+    all_digits = all(str(v).isdigit() for v in expected_values)
+
+    if all_five_upper:
+        # Extract from full final_text if span is only a trailing line without all vars? No:
+        # for multi-line bullet lists of variables, extract across the full cleaned final_text
+        # (unless an explicit Answer: / boxed marker was used).
+        use_text = span if (_BOXED_RE.search(text) or _ANSWER_MARKER_RE.search(text)) else _CLEAN_MD_RE.sub("", text)
+        pred_tokens = list(
+            dict.fromkeys(w for w in _FIVE_LETTER_VAR_RE.findall(use_text) if w not in _COMMON_UPPER_NON_VARS)
+        )
+        expected_set = set(expected_values)
+        pred_set = set(pred_tokens)
+        hits = [v for v in expected_values if v in pred_set]
+        extras = [v for v in pred_tokens if v not in expected_set]
+    elif all_digits:
+        use_text = span if (_BOXED_RE.search(text) or _ANSWER_MARKER_RE.search(text)) else _CLEAN_MD_RE.sub("", text)
+        pred_tokens = list(dict.fromkeys(_ANY_INT_RE.findall(use_text)))
+        expected_set = set(expected_values)
+        pred_set = set(pred_tokens)
+        hits = [v for v in expected_values if v in pred_set]
+        extras = [v for v in pred_tokens if v not in expected_set]
+    else:
+        use_text = span if (_BOXED_RE.search(text) or _ANSWER_MARKER_RE.search(text)) else _CLEAN_MD_RE.sub("", text)
+        hits = [v for v in expected_values if _boundary_contains(use_text, v)]
+        extras = [v for v in (forbidden_values or []) if _boundary_contains(use_text, v)]
+        pred_tokens = list(dict.fromkeys(hits + extras))
+
+    recall = len(hits) / len(expected_values)
+    precision = (len(hits) / len(pred_tokens)) if pred_tokens else 0.0
+    f1 = (2.0 * precision * recall / (precision + recall)) if (precision + recall) > 0.0 else 0.0
+    exact_set_match = 1.0 if (len(hits) == len(expected_values) and len(extras) == 0) else 0.0
+
+    # Separate root (expected_values[0]) vs downstream-hop (expected_values[1:]) outcomes
+    per_hop_hit = [v in hits for v in expected_values]
+    root_correct = 1.0 if per_hop_hit[0] else 0.0
+    downstream_hits = sum(1 for h in per_hop_hit[1:] if h)
+    downstream_total = len(expected_values) - 1
+    downstream_hop_recall = downstream_hits / downstream_total if downstream_total > 0 else 0.0
+    downstream_hop_exact = 1.0 if (downstream_hits == downstream_total and len(extras) == 0) else 0.0
+
     return {
-        "score": float(score),
-        "extracted": matched if matched else text[:120],
-        "parse_error": None,
+        "score": round(float(f1), 6),
+        "extracted": pred_tokens if pred_tokens else span[:120],
+        "extracted_span": span[:200],
+        "matched_values": hits,
+        "extra_values": extras,
+        "precision": round(float(precision), 6),
+        "recall": round(float(recall), 6),
+        "f1": round(float(f1), 6),
+        "exact_set_match": exact_set_match,
+        "root_correct": root_correct,
+        "downstream_hop_recall": round(float(downstream_hop_recall), 6),
+        "downstream_hop_exact": downstream_hop_exact,
+        "per_hop_hit": per_hop_hit,
+        "parse_error": None if pred_tokens else "no_candidate_tokens_extracted",
     }
 
 
@@ -201,6 +386,7 @@ def score_response(
     stop_reason: str,
     track: str = "ruler",
     expect_missing: bool = False,
+    forbidden_values: list[str] | None = None,
     scoring_policy_id: str | None = None,
 ) -> dict:
     """
@@ -209,7 +395,7 @@ def score_response(
       - `primary_score`:
           * For `track == "ruler"` (`ruler_official_v1`): equals official RULER score on `final_text`
             (with `strict_completion_score` also saved separately!).
-          * For `track == "custom"` (`custom_strict_v1`): equals `grader_score` iff
+          * For `track == "custom"` (`custom_strict_completion_v2`): equals `grader_score` iff
             `(not hit_cap) and (thinking_closed if thinking_opened else True) and has_final_answer`, else 0.0.
     """
     parsed = parse_lfm3_output(
@@ -235,13 +421,18 @@ def score_response(
         pol_id = scoring_policy_id or "ruler_official_final_text_v1"
         primary_score = g_score
     elif track == "custom":
-        c_res = custom_exact_retrieval_score(parsed.final_text, references, expect_missing=expect_missing)
+        c_res = custom_exact_retrieval_score(
+            parsed.final_text,
+            references,
+            expect_missing=expect_missing,
+            forbidden_values=forbidden_values,
+        )
         g_score = c_res["score"]
         grader_output = c_res
         parse_error = c_res["parse_error"]
         strict_ok = (not hit_cap) and (parsed.thinking_closed if parsed.thinking_opened else True) and parsed.has_final_answer
         strict_score = g_score if strict_ok else 0.0
-        pol_id = scoring_policy_id or "custom_strict_completion_v1"
+        pol_id = scoring_policy_id or "custom_strict_completion_v2"
         primary_score = strict_score
     else:
         raise ValueError(f"Unknown track: {track!r}")

@@ -283,10 +283,16 @@ def prepare_ruler_split(
 
 
 def load_ruler_dataset(dataset_dir: Path) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, Any]]:
-    """Load normalized items_manifest, prompt map (verified against prompt_sha256), and dataset_meta."""
+    """Load normalized items_manifest, prompt map (verified against file & row SHA256), and dataset_meta."""
     manifest_path = dataset_dir / "items_manifest.jsonl"
     prompts_path = dataset_dir / "prompts.jsonl.gz"
     meta_path = dataset_dir / "dataset_meta.json"
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if meta.get("items_manifest_sha256") != sha256_file(manifest_path):
+        raise ValueError(f"items_manifest.jsonl SHA256 mismatch in {dataset_dir}")
+    if meta.get("prompts_gz_sha256") != sha256_file(prompts_path):
+        raise ValueError(f"prompts.jsonl.gz SHA256 mismatch in {dataset_dir}")
 
     items = [json.loads(ln) for ln in manifest_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     prompts: dict[str, str] = {}
@@ -308,5 +314,4 @@ def load_ruler_dataset(dataset_dir: Path) -> tuple[list[dict[str, Any]], dict[st
         if sha256_text(prompts[iid]) != it["prompt_sha256"]:
             raise ValueError(f"Prompt SHA256 mismatch between manifest and store for {iid}")
 
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
     return items, prompts, meta

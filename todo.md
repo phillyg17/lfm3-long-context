@@ -113,7 +113,7 @@ Use all 13 official task definitions with **20 dev items per task at one feasibl
 - [x] Inspect the pinned definitions: single-needle variants, multi-key, multi-value, multi-query, variable tracking, common/frequent-word aggregation and QA.
 - [x] Start at 8K or 16K after the smoke test. If these are near ceiling, move the same kinds of tasks to a gated longer length. A short-context screen cannot identify the cause of a 128K score.
 - [x] Select one primary decoding policy based on pilot support/cost and document deviations from published evaluation. Do not substitute greedy decoding while claiming identical reproduction.
-- [x] Use a small matched dev subset to compare thinking requested on/off and a bounded larger output cap. Keep all other settings fixed and inspect actual reasoning behavior.
+- [ ] Use a small matched dev subset to compare thinking requested on/off and a bounded larger output cap. Keep all other settings fixed and inspect actual reasoning behavior.
 - [x] Report per-task score, counts, completion/cap rates, output lengths, latency and coverage. Include an all-13-task macro if useful, labeled with sample size and length. Tiny task rankings are noisy, especially when near ceiling.
 - [ ] At the longest feasible screen length, identify one or two failing families worth investigating. Include successful and unsuccessful examples selected by a fixed sampling rule.
 - [ ] If only shorter lengths are feasible, state that the study addresses those lengths. Do not explain the published 128K aggregate from a 16K result.

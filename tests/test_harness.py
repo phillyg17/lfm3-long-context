@@ -133,6 +133,115 @@ class ScoringFixtureTests(unittest.TestCase):
             expect_missing=True,
         )
         self.assertEqual(r_nf["primary_score"], 1.0)
+        self.assertEqual(r_nf["scoring_policy_id"], "custom_strict_completion_v2")
+
+        # Missing-evidence control must reject fabricated candidate alongside NOT_FOUND
+        r_fab = score_response(
+            "NOT_FOUND, maybe 482917",
+            task="custom_missing",
+            references=[],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+            expect_missing=True,
+            forbidden_values=["482917"],
+        )
+        self.assertEqual(r_fab["grader_score"], 0.0)
+        self.assertEqual(r_fab["primary_score"], 0.0)
+        self.assertEqual(r_fab["parse_error"], "fabricated_value_with_not_found")
+
+    def test_custom_grader_boundaries_conflicting_guesses_and_multihop(self):
+        # Substring inside a larger number MUST NOT match
+        r_sub = score_response(
+            "The answer is 91234567.",
+            task="mk_interference",
+            references=["123456"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_sub["grader_score"], 0.0)
+
+        # Multiple conflicting guesses on a single-value item MUST score 0.0
+        r_multi_guess = score_response(
+            "Answer: 123456 or 654321",
+            task="mk_interference",
+            references=["123456"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_multi_guess["grader_score"], 0.0)
+        self.assertEqual(r_multi_guess["parse_error"], "multiple_conflicting_answers")
+
+        # Explicit boxed / Answer: extraction selects the final answer span cleanly
+        r_boxed = score_response(
+            "Distractor 999999 was irrelevant.\nFinal Answer: \\boxed{123456}",
+            task="mk_interference",
+            references=["123456"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_boxed["grader_score"], 1.0)
+        self.assertEqual(r_boxed["primary_score"], 1.0)
+
+        # Multi-hop variable tracking: root-only output shows root=1.0, downstream_hop_recall=0.0
+        r_root_only = score_response(
+            "ABCDE",
+            task="vt_multihop",
+            references=["ABCDE", "FGHIJ", "KLMNO"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_root_only["grader_output"]["root_correct"], 1.0)
+        self.assertEqual(r_root_only["grader_output"]["downstream_hop_recall"], 0.0)
+        self.assertEqual(r_root_only["grader_output"]["downstream_hop_exact"], 0.0)
+        self.assertEqual(r_root_only["grader_output"]["exact_set_match"], 0.0)
+        self.assertAlmostEqual(r_root_only["grader_score"], 0.5, places=4)
+
+        # Multi-hop decoy dumping MUST be penalized by precision (cannot score 1.0)
+        r_dump = score_response(
+            "ABCDE, FGHIJ, KLMNO, ZZZZZ, YYYYY",
+            task="vt_multihop",
+            references=["ABCDE", "FGHIJ", "KLMNO"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_dump["grader_output"]["recall"], 1.0)
+        self.assertAlmostEqual(r_dump["grader_output"]["precision"], 0.6, places=4)
+        self.assertAlmostEqual(r_dump["grader_score"], 0.75, places=4)
+        self.assertEqual(r_dump["grader_output"]["exact_set_match"], 0.0)
+
+        # Exact multi-hop set match gets 1.0 on all metrics
+        r_exact = score_response(
+            "ABCDE, FGHIJ, KLMNO",
+            task="vt_multihop",
+            references=["ABCDE", "FGHIJ", "KLMNO"],
+            thinking_requested=False,
+            template_opened_think=False,
+            hit_cap=False,
+            stop_reason="eos",
+            track="custom",
+        )
+        self.assertEqual(r_exact["grader_score"], 1.0)
+        self.assertEqual(r_exact["grader_output"]["exact_set_match"], 1.0)
+        self.assertEqual(r_exact["grader_output"]["root_correct"], 1.0)
+        self.assertEqual(r_exact["grader_output"]["downstream_hop_exact"], 1.0)
 
     def test_repetition_detector(self):
         loop = ("the magic number might be somewhere else so let us keep checking again " * 6)

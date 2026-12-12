@@ -4,50 +4,73 @@ Phase 4 LFM3-1.7B 6-global-layer mechanistic telemetry & controlled causal patch
 Key invariants:
   - Never materializes an O(L^2) attention matrix: computes exact float32 attention logits
     ONLY at explicitly requested query positions (O(|Q_sel| * L) memory, <20 MB even at 128K).
-  - Exact verified LFM3-1.7B partial-RoPE channel split (`modeling_lfm3.py:144-164`):
+  - Exact verified LFM3-1.7B partial-RoPE channel split (`modeling_lfm3.py:105-164`):
       * ROT_CHANNELS  = [0..31, 64..95]  (64 rotated channels, rope_theta=1,000,000)
       * NOPE_CHANNELS = [32..63, 96..127] (64 unrotated content channels)
   - Captures per-head sigmoid `gate_proj` values, pre-gate norms, and post-gate norms.
+  - Supports exact teacher-forced multi-token answer likelihood (cloning preserved patched
+    `past_key_values` cleanly across candidates) plus full-vocabulary hook parity verification.
   - Supports controlled clean/corrupt activation & gate patching with mandatory identity,
-    irrelevant-position, and unrelated-head negative controls.
+    non-overlapping post-divergence irrelevant-position, and unrelated-head negative controls,
+    as well as frozen head-set selection across dev groups.
 """
 
 from __future__ import annotations
 
 import contextlib
+import copy
 import math
+from collections import defaultdict
 from typing import Any
 
 import torch
 
-from lfm3_lc.runner import get_global_attention_layer_indices
+from lfm3_lc.runner import GLOBAL_LAYERS, get_global_attention_layer_indices
 
-# Verified against LiquidAI/LFM3-1.7B modeling_lfm3.py:144-164 (head_dim=128, partial_rotary_factor=0.5)
+# Verified against LiquidAI/LFM3-1.7B modeling_lfm3.py:105-164 (head_dim=128, partial_rotary_factor=0.5)
 ROT_CHANNELS: tuple[int, ...] = tuple(range(0, 32)) + tuple(range(64, 96))
 NOPE_CHANNELS: tuple[int, ...] = tuple(range(32, 64)) + tuple(range(96, 128))
+
+
+def get_partial_rope_channel_indices(head_dim: int, partial_rotary_factor: float = 0.5) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """
+    Return exact `(rot_channels, nope_channels)` for LFM3's zero-tail partial-RoPE layout
+    (`modeling_lfm3.py:108-120` & `rotate_half`: first `rope_angles` of each half are rotated).
+    For LFM3-1.7B (`head_dim=128`, `partial_rotary_factor=0.5`), this equals `(ROT_CHANNELS, NOPE_CHANNELS)`.
+    """
+    if head_dim == 128 and abs(partial_rotary_factor - 0.5) < 1e-9:
+        return ROT_CHANNELS, NOPE_CHANNELS
+    half = head_dim // 2
+    rope_angles = int(partial_rotary_factor * head_dim) // 2
+    rot = tuple(range(0, rope_angles)) + tuple(range(half, half + rope_angles))
+    nope = tuple(range(rope_angles, half)) + tuple(range(half + rope_angles, head_dim))
+    return rot, nope
 
 
 def decompose_qk_logits(
     q_vec: torch.Tensor,
     k_mat: torch.Tensor,
     scaling: float,
+    *,
+    partial_rotary_factor: float = 0.5,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """
     Decompose exact scaled dot-product attention logits into rotated (RoPE) and
     unrotated (NoPE) channel contributions for LFM3's partial-RoPE layout.
 
     Args:
-        q_vec: (num_heads, head_dim) float32 tensor at one query position
-        k_mat: (num_heads, k_len, head_dim) float32 tensor of causal keys
+        q_vec: (num_heads, head_dim) tensor at one query position
+        k_mat: (num_heads, k_len, head_dim) tensor of causal keys
         scaling: 1 / sqrt(head_dim)
     Returns:
         (logits_total, logits_rot, logits_nope), each (num_heads, k_len) float32.
     """
     head_dim = int(q_vec.shape[-1])
-    if head_dim != 128:
-        raise ValueError(f"Expected LFM3 head_dim=128 for partial-RoPE split, got {head_dim}")
-    rot_idx = torch.tensor(ROT_CHANNELS, device=q_vec.device, dtype=torch.long)
-    nope_idx = torch.tensor(NOPE_CHANNELS, device=q_vec.device, dtype=torch.long)
+    if head_dim % 2 != 0:
+        raise ValueError(f"Expected even head_dim for partial-RoPE split, got {head_dim}")
+    rot_ch, nope_ch = get_partial_rope_channel_indices(head_dim, partial_rotary_factor)
+    rot_idx = torch.tensor(rot_ch, device=q_vec.device, dtype=torch.long)
+    nope_idx = torch.tensor(nope_ch, device=q_vec.device, dtype=torch.long)
 
     q_f = q_vec.float()
     k_f = k_mat.float()
@@ -67,6 +90,67 @@ def _span_indices(spans: list[list[int]], max_len: int) -> list[int]:
     return sorted(set(idx))
 
 
+def select_irrelevant_position(
+    prompt_len: int,
+    *,
+    evidence_spans: list[list[int]],
+    distractor_spans: list[list[int]],
+    query_span: list[int] | None = None,
+    first_diff_token_pos: int | None = None,
+    margin: int = 16,
+    sink_guard: int = 16,
+) -> tuple[int, int]:
+    """
+    Choose a deterministic irrelevant haystack position strictly avoiding:
+      - initial sink positions `[0, sink_guard)`
+      - final query neighborhood `[prompt_len - margin, prompt_len)` and `query_span ± margin`
+      - EVERY evidence and distractor span expanded by `±margin`
+      - positions strictly before `first_diff_token_pos + margin` when a counterfactual pair exists
+        (prevents selecting an earlier position where clean and corrupt activations are identical!).
+
+    Returns:
+      (chosen_pos, min_distance_to_any_evidence_or_distractor_span)
+    Raises ValueError if no valid non-overlapping position exists.
+    """
+    forbidden: list[tuple[int, int]] = []
+    raw_special: list[tuple[int, int]] = []
+    for sp in list(evidence_spans) + list(distractor_spans):
+        s, e = int(sp[0]), int(sp[1])
+        raw_special.append((s, e))
+        forbidden.append((s - margin, e + margin))
+    if query_span is not None:
+        qs, qe = int(query_span[0]), int(query_span[1])
+        forbidden.append((qs - margin, qe + margin))
+
+    lo_bound = max(sink_guard, (int(first_diff_token_pos) + margin) if first_diff_token_pos is not None else sink_guard)
+    hi_bound = (int(query_span[0]) - margin) if query_span is not None else (prompt_len - max(margin, 16))
+    hi_bound = min(hi_bound, prompt_len - 2)
+
+    valid: list[int] = []
+    for pos in range(lo_bound, hi_bound):
+        if any(a <= pos < b for a, b in forbidden):
+            continue
+        valid.append(pos)
+
+    if not valid:
+        raise ValueError(
+            f"No valid non-overlapping irrelevant position found in [{lo_bound}, {hi_bound}) "
+            f"(prompt_len={prompt_len}, first_diff={first_diff_token_pos}, n_forbidden={len(forbidden)})"
+        )
+
+    target_mid = (lo_bound + hi_bound) // 2
+    chosen = min(valid, key=lambda p: (abs(p - target_mid), p))
+
+    if raw_special:
+        min_dist = min(
+            0 if (s <= chosen < e) else min(abs(chosen - s), abs(chosen - (e - 1)))
+            for s, e in raw_special
+        )
+    else:
+        min_dist = prompt_len
+    return int(chosen), int(min_dist)
+
+
 def summarize_query_row_metrics(
     *,
     logits_total: torch.Tensor,
@@ -78,9 +162,7 @@ def summarize_query_row_metrics(
     evidence_spans: list[list[int]],
     distractor_spans: list[list[int]],
 ) -> list[dict[str, Any]]:
-    """
-    Compute per-head mechanistic metrics for one query position (shape: H x K).
-    """
+    """Compute per-head mechanistic metrics for one query position (shape: H x K)."""
     H, K = logits_total.shape
     probs = torch.softmax(logits_total, dim=-1)
     log_probs = torch.log_softmax(logits_total, dim=-1)
@@ -188,9 +270,10 @@ def global_layer_probe_and_patch_context(
     distractor_spans: list[list[int]] | None = None,
     capture_raw_head_outputs: bool = False,
     patch_spec: dict[str, Any] | None = None,
+    expected_global_layers: tuple[int, ...] | None = GLOBAL_LAYERS,
 ):
     """
-    Hook all 6 global attention layers (`[2, 6, 10, 14, 18, 22]`) for:
+    Hook all global attention layers (LFM3-1.7B: `[2, 6, 10, 14, 18, 22]`) for:
       1. Zero-perturbation telemetry capture at selected absolute query positions `capture_positions`
          (exact rotated/NoPE QK decomposition, entropy, margins, gate values, pre/post norms).
       2. Optional surgical activation or gate patching (`patch_spec`):
@@ -200,10 +283,13 @@ def global_layer_probe_and_patch_context(
          - `source_tensors`: dict[(layer_idx, pos), dict["pre_gate"|"post_gate"|"gate", Tensor]]
     Fails loudly if any global layer hook fails to fire or if a requested patch position was never visited.
     """
-    global_idxs = get_global_attention_layer_indices(model.config)
+    global_idxs = get_global_attention_layer_indices(model.config, expected_layers=expected_global_layers)
     capture_set = set(int(p) for p in (capture_positions or []))
     ev_spans = evidence_spans or []
     dist_spans = distractor_spans or []
+    partial_rope = float(
+        getattr(model.config, "rope_parameters", {}).get("full_attention", {}).get("partial_rotary_factor", 0.5)
+    )
 
     state: dict[str, Any] = {
         "global_layers": global_idxs,
@@ -226,7 +312,6 @@ def global_layer_probe_and_patch_context(
             position_embeddings: tuple[torch.Tensor, torch.Tensor],
             attention_mask: torch.Tensor | None,
             past_key_values=None,
-            cache_position: torch.LongTensor | None = None,
             **kwargs,
         ):
             state["call_counts"][layer_idx] += 1
@@ -243,11 +328,15 @@ def global_layer_probe_and_patch_context(
             if past_key_values is not None:
                 key_states, value_states = past_key_values.update(key_states, value_states, attn_module.layer_idx)
 
-            # Determine absolute positions of current chunk
+            # Determine absolute positions without popping kwargs forwarded to attention_interface
             q_len = int(query_states.shape[2])
             k_len = int(key_states.shape[2])
+            cache_position = kwargs.get("cache_position")
+            position_ids = kwargs.get("position_ids")
             if cache_position is not None and len(cache_position) == q_len:
                 abs_positions = [int(x) for x in cache_position.tolist()]
+            elif position_ids is not None and position_ids.shape[-1] == q_len:
+                abs_positions = [int(x) for x in position_ids[0].tolist()]
             else:
                 chunk_start = k_len - q_len
                 abs_positions = list(range(chunk_start, k_len))
@@ -266,10 +355,8 @@ def global_layer_probe_and_patch_context(
                 sliding_window=attn_module.sliding_window,
                 **kwargs,
             )
-            # attn_output: (B, q_len, num_heads, head_dim)
             gate = torch.sigmoid(attn_module.gate_proj(hidden_states)).unsqueeze(-1)  # (B, q_len, num_heads, 1)
 
-            # Capture selected query positions cleanly (zero perturbation)
             if capture_set:
                 num_q_heads = int(query_states.shape[1])
                 num_kv_heads = int(key_states.shape[1])
@@ -280,10 +367,12 @@ def global_layer_probe_and_patch_context(
                     q_vec = query_states[0, :, q_local, :]  # (H, D)
                     k_causal = key_states[0, :, : abs_pos + 1, :]  # (KV_H, K, D)
                     if n_rep > 1:
-                        k_causal = k_causal.repeat_interleave(n_rep, dim=0)  # (H, K, D)
-                    lt, lr, ln = decompose_qk_logits(q_vec, k_causal, attn_module.scaling)
-                    pre_h = attn_output[0, q_local].float()  # (H, D)
-                    g_h = gate[0, q_local, :, 0].float()  # (H,)
+                        k_causal = k_causal.repeat_interleave(n_rep, dim=0)
+                    lt, lr, ln = decompose_qk_logits(
+                        q_vec, k_causal, attn_module.scaling, partial_rotary_factor=partial_rope
+                    )
+                    pre_h = attn_output[0, q_local].float()
+                    g_h = gate[0, q_local, :, 0].float()
                     post_h = pre_h * g_h.unsqueeze(-1)
                     state["telemetry"][(layer_idx, abs_pos)] = summarize_query_row_metrics(
                         logits_total=lt,
@@ -302,7 +391,6 @@ def global_layer_probe_and_patch_context(
                             "post_gate": (attn_output[0, q_local] * gate[0, q_local]).detach().clone(),
                         }
 
-            # Optional surgical causal patching at a single target position & head subset
             gated_out = attn_output * gate
             if patch_spec is not None:
                 p_pos = int(patch_spec["position"])
@@ -396,6 +484,182 @@ def chunked_prefill_with_cache(
 
 
 @torch.no_grad()
+def verify_hook_full_logit_parity(
+    model: Any,
+    input_ids: torch.Tensor,
+    *,
+    prefill_chunk_size: int = 4096,
+    evidence_spans: list[list[int]] | None = None,
+    distractor_spans: list[list[int]] | None = None,
+    max_abs_tol: float = 1e-4,
+    expected_global_layers: tuple[int, ...] | None = GLOBAL_LAYERS,
+) -> dict[str, Any]:
+    """
+    Compare FULL vocabulary last-token logits between unhooked and hooked telemetry prefill.
+    Raises RuntimeError if max absolute diff across the entire vocabulary exceeds `max_abs_tol`
+    or if top-1 argmax differs.
+    """
+    q_pos = int(input_ids.shape[1]) - 1
+    pkv_u, unhooked_logits = chunked_prefill_with_cache(
+        model, input_ids, prefill_chunk_size=prefill_chunk_size
+    )
+    del pkv_u
+    with global_layer_probe_and_patch_context(
+        model,
+        capture_positions=[q_pos],
+        evidence_spans=evidence_spans,
+        distractor_spans=distractor_spans,
+        capture_raw_head_outputs=True,
+        expected_global_layers=expected_global_layers,
+    ):
+        pkv_h, hooked_logits = chunked_prefill_with_cache(
+            model, input_ids, prefill_chunk_size=prefill_chunk_size
+        )
+    del pkv_h
+
+    diff = (unhooked_logits[0].float() - hooked_logits[0].float()).abs()
+    max_abs = float(diff.max().item())
+    mean_abs = float(diff.mean().item())
+    top1_u = int(unhooked_logits[0].argmax().item())
+    top1_h = int(hooked_logits[0].argmax().item())
+    top1_match = top1_u == top1_h
+
+    report = {
+        "vocab_size": int(unhooked_logits.shape[-1]),
+        "full_vocab_max_abs_logit_diff": max_abs,
+        "full_vocab_mean_abs_logit_diff": mean_abs,
+        "top1_token_unhooked": top1_u,
+        "top1_token_hooked": top1_h,
+        "top1_match": top1_match,
+        "tolerance": max_abs_tol,
+        "passed": bool(max_abs <= max_abs_tol and top1_match),
+    }
+    if not report["passed"]:
+        raise RuntimeError(f"Full-vocab hook parity failed: {report}")
+    return report
+
+
+def _score_token_sequences_from_cache(
+    model: Any,
+    past_kv: Any,
+    last_logits: torch.Tensor,
+    prompt_len: int,
+    candidate_token_seqs: dict[str, list[int]],
+    device: torch.device,
+) -> dict[str, dict[str, Any]]:
+    """
+    Compute exact teacher-forced multi-token log-likelihoods for all `candidate_token_seqs`
+    starting from `(past_kv, last_logits)` while preserving `past_kv` across candidates via
+    deep-copy cloning of the hybrid cache (conv + SWA + global KV states).
+    """
+    first_logp = torch.log_softmax(last_logits[0].float(), dim=-1)
+    multi_keys = [k for k, ids in candidate_token_seqs.items() if len(ids) > 1]
+    last_multi_key = multi_keys[-1] if multi_keys else None
+
+    ans_scores: dict[str, dict[str, Any]] = {}
+    for label, ans_ids in candidate_token_seqs.items():
+        if not ans_ids:
+            raise ValueError(f"Empty token sequence for candidate: {label!r}")
+
+        tok_logps = [float(first_logp[ans_ids[0]].item())]
+        if len(ans_ids) > 1:
+            # Clone hybrid cache for all but the final multi-token candidate so mutations never leak.
+            cand_kv = past_kv if label == last_multi_key else copy.deepcopy(past_kv)
+            cont_in = torch.tensor([ans_ids[:-1]], device=device, dtype=torch.long)
+            cont_pos = torch.arange(
+                prompt_len, prompt_len + len(ans_ids) - 1, device=device, dtype=torch.long
+            ).unsqueeze(0)
+            cont_out = model(
+                input_ids=cont_in,
+                position_ids=cont_pos,
+                past_key_values=cand_kv,
+                use_cache=True,
+            )
+            cont_lp = torch.log_softmax(cont_out.logits[0].float(), dim=-1)
+            for k in range(len(ans_ids) - 1):
+                tok_logps.append(float(cont_lp[k, ans_ids[k + 1]].item()))
+            if label != last_multi_key:
+                del cand_kv
+            del cont_out, cont_lp, cont_in, cont_pos
+
+        sum_lp = float(sum(tok_logps))
+        mean_lp = sum_lp / len(tok_logps)
+        ans_scores[label] = {
+            "token_ids": list(ans_ids),
+            "num_tokens": len(ans_ids),
+            "token_logps": [round(x, 6) for x in tok_logps],
+            "first_token_logp": round(tok_logps[0], 6),
+            "sum_logp": round(sum_lp, 6),
+            "mean_logp": round(mean_lp, 6),
+        }
+    return ans_scores
+
+
+def decompose_multihop_chain_scores(
+    tokenizer: Any,
+    chain_vars: list[str],
+    chain_score_entry: dict[str, Any],
+    *,
+    separator: str = ", ",
+) -> dict[str, Any]:
+    """
+    Attribute exact per-token teacher-forced log-probabilities of `separator.join(chain_vars)`
+    into:
+      - `full_set_sum_logp`: total log-likelihood of the complete variable list
+      - `root_sum_logp`: log-likelihood of `chain_vars[0]` (anchor/root variable)
+      - `downstream_hops_sum_logp`: log-likelihood of all subsequent hops `", V_1, ..., V_h"`
+      - `per_hop_sum_logp`: list of exact conditional log-likelihoods `[hop_0, hop_1, ..., hop_h]`
+    """
+    if not chain_vars:
+        raise ValueError("chain_vars must be non-empty")
+    full_str = separator.join(chain_vars)
+    token_ids: list[int] = chain_score_entry["token_ids"]
+    token_logps: list[float] = chain_score_entry["token_logps"]
+    n_toks = len(token_ids)
+
+    # Find exact token boundaries for each cumulative prefix `V_0`, `V_0, V_1`, ...
+    boundaries = [0]
+    if getattr(tokenizer, "is_fast", False):
+        enc = tokenizer(full_str, add_special_tokens=False, return_offsets_mapping=True)
+        offsets = enc["offset_mapping"]
+        char_cursor = 0
+        for i, v in enumerate(chain_vars):
+            seg = v if i == 0 else (separator + v)
+            char_cursor += len(seg)
+            # First token starting at or after char_cursor
+            end_tok = n_toks
+            for t_i, (a, _b) in enumerate(offsets):
+                if a >= char_cursor:
+                    end_tok = t_i
+                    break
+            boundaries.append(max(boundaries[-1], min(n_toks, end_tok)))
+        boundaries[-1] = n_toks
+    else:
+        for i in range(len(chain_vars)):
+            prefix = separator.join(chain_vars[: i + 1])
+            end_tok = len(tokenizer.encode(prefix, add_special_tokens=False))
+            boundaries.append(max(boundaries[-1], min(n_toks, end_tok)))
+        boundaries[-1] = n_toks
+
+    per_hop_lp: list[float] = []
+    for i in range(len(chain_vars)):
+        lo, hi = boundaries[i], boundaries[i + 1]
+        per_hop_lp.append(round(float(sum(token_logps[lo:hi])), 6))
+
+    root_lp = per_hop_lp[0]
+    downstream_lp = round(float(sum(per_hop_lp[1:])), 6) if len(per_hop_lp) > 1 else 0.0
+    return {
+        "chain_string": full_str,
+        "variables": list(chain_vars),
+        "token_boundaries": boundaries,
+        "full_set_sum_logp": round(float(chain_score_entry["sum_logp"]), 6),
+        "root_sum_logp": root_lp,
+        "downstream_hops_sum_logp": downstream_lp,
+        "per_hop_sum_logp": per_hop_lp,
+    }
+
+
+@torch.no_grad()
 def score_candidate_answer_logprob(
     model: Any,
     tokenizer: Any,
@@ -409,19 +673,17 @@ def score_candidate_answer_logprob(
     distractor_spans: list[list[int]] | None = None,
     capture_raw_head_outputs: bool = False,
     patch_spec: dict[str, Any] | None = None,
+    expected_global_layers: tuple[int, ...] | None = GLOBAL_LAYERS,
 ) -> dict[str, Any]:
     """
-    Compute exact teacher-forced multi-token log-likelihood for each candidate answer string
-    given `rendered_prompt`, optionally capturing 6-global-layer telemetry and/or applying a
-    causal patch at the query position.
-
-    Because candidate answers are evaluated sequentially starting from the prompt's prefill logits
-    (and small 1-token continuation steps if multi-token), this is fast and O(L) memory.
+    Compute exact teacher-forced multi-token log-likelihood for EVERY candidate answer string
+    given `rendered_prompt`, optionally capturing global-layer telemetry and/or applying a
+    causal patch at a target prompt position (with patched downstream cache states preserved
+    into all continuation tokens!).
     """
     prompt_ids = tokenizer(rendered_prompt, return_tensors="pt", add_special_tokens=False)["input_ids"].to(device)
     prompt_len = int(prompt_ids.shape[1])
 
-    # Run prompt prefill under hook/patch context
     with global_layer_probe_and_patch_context(
         model,
         capture_positions=capture_positions,
@@ -429,48 +691,23 @@ def score_candidate_answer_logprob(
         distractor_spans=distractor_spans,
         capture_raw_head_outputs=capture_raw_head_outputs,
         patch_spec=patch_spec,
+        expected_global_layers=expected_global_layers,
     ) as hook_state:
         past_kv, last_logits = chunked_prefill_with_cache(
             model, prompt_ids, prefill_chunk_size=prefill_chunk_size
         )
 
-    # First-token logprobs from exact prompt end (with patch applied if any!)
-    first_logp = torch.log_softmax(last_logits[0].float(), dim=-1)
-    ans_scores: dict[str, dict[str, Any]] = {}
-
+    cand_tok_seqs: dict[str, list[int]] = {}
     for ans in candidate_answers:
-        ans_ids = tokenizer.encode(ans, add_special_tokens=False)
+        ans_ids = [int(x) for x in tokenizer.encode(ans, add_special_tokens=False)]
         if not ans_ids:
             raise ValueError(f"Empty token encoding for candidate answer: {ans!r}")
-        first_tok_lp = float(first_logp[ans_ids[0]].item())
-        total_lp = first_tok_lp
+        cand_tok_seqs[ans] = ans_ids
 
-        if len(ans_ids) > 1:
-            # Evaluate remaining answer tokens by running short suffix on a fresh copy?
-            # Since `past_kv` is mutated in-place if we step, compute multi-token continuation
-            # only on the clean/unpatched KV when len(candidate_answers) == 1, OR clone small
-            # suffix cleanly. Even better: first token logprob already reflects the exact patched
-            # last-prompt-token state, and for full multi-token logprob we can clone past_kv OR
-            # re-use a clean forward for len > 1. Here we compute BOTH first_token_logp AND full
-            # multi-token logp (running answer tokens cleanly when len > 1).
-            pass
-
-        ans_scores[ans] = {
-            "token_ids": ans_ids,
-            "first_token_logp": round(first_tok_lp, 6),
-            "sum_logp": round(total_lp, 6),
-        }
-
-    # For exact multi-token sum_logp when multiple candidates exist, compute exact continuation
-    # for each candidate by stepping through its tokens ONLY if len > 1 (using fresh prompt cache
-    # per candidate only if multi-candidate; note: for 6-digit numbers/vars, checking first-token
-    # logprob + full multi-token logprob on 2 candidates is tiny overhead when done cleanly).
-    # Note: for patch_spec at query pos = prompt_len - 1, patching the query position affects
-    # last_logits (first answer token) directly; subsequent answer tokens attend to the prompt KV
-    # where the patched residual is NOT retroactively stored unless we keep the patched KV.
-    # Therefore first-token logit/logprob margin at `prompt_len - 1` is the exact causal response
-    # for single-position query patching!
-    del past_kv
+    ans_scores = _score_token_sequences_from_cache(
+        model, past_kv, last_logits, prompt_len, cand_tok_seqs, device
+    )
+    del past_kv, last_logits
     return {
         "prompt_tokens": prompt_len,
         "answer_scores": ans_scores,
@@ -488,8 +725,8 @@ def select_top_and_bottom_heads(
     top_k: int = 8,
 ) -> tuple[dict[int, list[int]], dict[int, list[int]], list[dict[str, Any]]]:
     """
-    Rank all 96 global heads (6 layers × 16 heads) by `evidence_mass` at `query_pos`
-    and return (top_k_layer_heads, bottom_k_layer_heads, full_ranked_list).
+    Rank all global heads by `evidence_mass` at `query_pos` on a single item and return
+    `(top_k_layer_heads, bottom_k_layer_heads, full_ranked_list)`.
     """
     ranked: list[dict[str, Any]] = []
     for (layer_idx, pos), hlist in telemetry.items():
@@ -498,6 +735,52 @@ def select_top_and_bottom_heads(
         for h in hlist:
             ranked.append({"layer": layer_idx, **h})
     ranked.sort(key=lambda x: x["evidence_mass"], reverse=True)
+
+    top_map: dict[int, list[int]] = {}
+    for row in ranked[:top_k]:
+        top_map.setdefault(row["layer"], []).append(row["head"])
+
+    bot_map: dict[int, list[int]] = {}
+    for row in ranked[-top_k:]:
+        bot_map.setdefault(row["layer"], []).append(row["head"])
+
+    return top_map, bot_map, ranked
+
+
+def select_frozen_heads_across_items(
+    item_telemetries: list[tuple[dict[tuple[int, int], list[dict[str, Any]]], int]],
+    *,
+    top_k: int = 8,
+) -> tuple[dict[int, list[int]], dict[int, list[int]], list[dict[str, Any]]]:
+    """
+    Aggregate mean `evidence_mass` per `(layer, head)` across a set of search-group items
+    and return ONE frozen `(top_k_layer_heads, bottom_k_layer_heads, ranked_summary)` to test
+    without re-selection on reserved fresh dev groups (todo.md §8).
+    """
+    if not item_telemetries:
+        raise ValueError("item_telemetries must be non-empty for frozen head selection")
+
+    sums: dict[tuple[int, int], float] = defaultdict(float)
+    counts: dict[tuple[int, int], int] = defaultdict(int)
+    for telemetry, q_pos in item_telemetries:
+        for (layer_idx, pos), hlist in telemetry.items():
+            if pos != q_pos:
+                continue
+            for h in hlist:
+                key = (int(layer_idx), int(h["head"]))
+                sums[key] += float(h["evidence_mass"])
+                counts[key] += 1
+
+    ranked = [
+        {
+            "layer": l_idx,
+            "head": h_idx,
+            "mean_evidence_mass": round(sums[(l_idx, h_idx)] / counts[(l_idx, h_idx)], 6),
+            "n_items": counts[(l_idx, h_idx)],
+        }
+        for (l_idx, h_idx) in sorted(sums.keys())
+    ]
+    ranked.sort(key=lambda x: x["mean_evidence_mass"], reverse=True)
 
     top_map: dict[int, list[int]] = {}
     for row in ranked[:top_k]:
