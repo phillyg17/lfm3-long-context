@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-12  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **Phase 2 16K Screen + Matched-Cap `think=off` Control Done (bounded `>2048` larger-cap check still pending) — Phase 3 `vt_multihop` Behavioral Eval Completed (Gate C NOT YET PASSED due to `512`-cap truncation on short controls; see §4D)**
+**Current Gate:** **Gate C Behavioral Dissociation Established at `4K–16K` (Two-Sided Thinking/Scratchpad Pathology, NOT Retrieval Forgetting at `<=16K`) — Ready for Gate B Resource & Scope Decision**
 
 ---
 
@@ -64,25 +64,30 @@
 1. **Unclosed `<think>` / repetition loops strongly depress `16K` `think=on` scores on several tasks:** Under matched `max_new=2048`, disabling thinking raised `niah_single_3` (`70% -> 100%`) and `niah_multivalue` (`20% -> 100%`) with `0%` cap hits, resolved ALL `qa_2` cap hits (`30% -> 0%`, strict `60% -> 70%`), and lifted `cwe`/`fwe` official scores to `50%`/`60%` (though `60%` of `cwe` items still rambled into the `2048` cap even with thinking off).
 2. **Multi-hop pointer tracking (`vt`) degraded under matched-cap `think=off` (`70% -> 50%`, `0%` cap hits):** `6/10` items scored `0.20` (retrieving only the anchor variable without completing the 4 pointer hops).
 
-### 4D. Phase 3 Custom Probe Behavioral Eval — `vt_multihop` (`4K` vs. `16K`, `10` groups × `8` variants = `80` items)
+### 4D. Phase 3 Custom Probe Behavioral Evals — `vt_multihop` (`4K` vs. `16K`, `10` groups × `8` variants = `80` items)
 - **Dataset:** `data/probes/dev_vt_multihop_4k_16k` (`custom_probes_v2`, `items_manifest_sha256 = f8fdcbbf...`).
-- **Artifacts:** `results/dev/vt_multihop_behav_think_off_v1/{run_manifest.json,summary.json}` (`0.25 hrs` local MPS BF16, `think=off`, `max_new=512`, `temp=0.6`, `top_p=0.95`, `seed=42`, grader `custom_strict_completion_v2`).
-- **Key Findings:**
-  - **100% root retrieval vs. sharp downstream-hop collapse:** Across ALL `60` factorial items (`L4096` & `L16384`, `h1/h2/h4`), `root_accuracy = 100.0%` (`60/60`), while `downstream_hop_recall` drops with hop depth (`L16384`: `60.0% -> 45.0% -> 42.5%`; `L4096`: `40.0% -> 45.0% -> 20.0%`) and `exact_set_match` falls to **`0.0%`** at `h2` and `h4` at both lengths. Manual output inspection reveals three distinct failure modes: (a) terse root-only stops (`VAR PIROG` in `5` tokens), (b) cross-chain contamination (retrieving the gold root then hopping onto the decoy chain), and (c) dumping both chains mixed together.
-  - **Short evidence-only control (`177` tokens, zero haystack) was truncated by `max_new=512` (`0/10` primary strict pass, `100%` cap hit, `30%` spurious `<think>`):** Inspecting raw outputs shows the `7/10` non-spurious items were genuinely tracing the 4-hop chain step-by-step correctly (`root=100%`, `hops=100%`) and got cut off mid-final-list at token `512`! Similarly, `L4096` had `20–30%` cap hits (verbose tracing) vs. `0–10%` at `L16384` (terse root-only stopping).
-  - **Missing-evidence control (`L4096`, `n=10`) abstained on `60.0%` (`6/10`):** `3/10` genuinely hallucinated decoy variables; `1/10` (`g02`) correctly concluded `"Therefore, the answer is NOT_FOUND."` after quoting the queried absent value (`541674`) in a negation—exposing a minor false-rejection edge case in `custom_strict_completion_v2` (left untouched on the completed run; requires a versioned `v3` parser update if re-graded).
-  - **Gate C status:** **NOT YET PASSED for a clean length-driven contrast** because `max_new=512` truncated `10/10` `short_evidence_control` items and `20–30%` of `L4096` items. Before Phase 4 mechanistic attribution, re-run `vt_multihop` behavioral evaluation at `max_new=2048` (both `think=off` and `think=on` on `short_evidence_control` + `4K`/`16K`) to verify whether short controls reach ceiling when un-truncated!
+- **Runs Completed:**
+  1. `results/dev/vt_multihop_behav_think_off_v1` (`80` items, `think=off`, `max_new=512`, `0.25 hrs`, grader `v2`): `short_evidence_control` hit `100%` cap (`0/10` pass) due to `512`-token truncation while tracing step-by-step.
+  2. `results/dev/vt_multihop_behav_think_off_cap2048_v1` (`80` items, `think=off`, `max_new=2048`, `0.39 hrs`, grader `v3`):
+     - **`short_evidence_control` (`177 tok`, `h4`):** **`80.0%` exact 4-hop match** (`8/10` passing groups; `100.0%` exact set match on all `8` closed items), **but `100%` disobeyed `think=off`** (emitting `1,593` mean tokens ending in a stray `</think>`).
+     - **`L4096` & `L16384` factorial (`n=10` each):** Once embedded in an essay haystack, spontaneous scratchpad usage collapses (`spurious_think`: `100% -> 10% -> 0%`; `L16384` mean output drops to `18–49` tok at `h1`/`h4`), `root_accuracy` stays **`100.0%` (`60/60`)**, while `exact_set_match` collapses to **`0.0%`** at `L16384_h2`, `L16384_h4`, and `L4096_h4` (`primary_strict = 37.2%` at `L4096_h4`, `50.0%` at `L16384_h4`; `38.2%` / `54.1%` on the 8 short-passing groups).
+     - **`missing_evidence_control` (`L4096`):** `70.0%` abstention (`7/10`; `3/10` hallucinated decoy variables).
+  3. `results/dev/vt_multihop_behav_think_on_cap2048_g5_v1` (`g00..g04`, `40` items, `think=on`, `max_new=2048`, `0.62 hrs`, grader `v3`):
+     - **`34/40` (`85.0%`) hit the `2048` cap inside unclosed `<think>`** (`primary_strict = 12.1%` overall; `0.0%` at `L16384_h2` & `L16384_h4`, `20.0%` on `short_evidence_control`, `0.0%` on `missing_evidence_control`).
+     - **Critical trace audit:** Inside raw `<think>`, **`35/35` (`100.0%`!) of all non-missing items (`short`, `4K`, and `16K`, across `h1`, `h2`, AND `h4`!) ALREADY retrieved ALL gold hop variables (`root_in_think = 35/35`, `all_in_think = 35/35`, `hops_in_think = 100.0%`)**, and `21/35` haystack items (`60%`) subsequently fell into **verbatim Paul Graham essay copying** until hitting token `2048`!
 
-| `vt_multihop` Cell (`n=10`, `think=off`, `max=512`) | Raw F1 | Primary Strict | Exact Set | Root Acc | Downstream Hop Recall | Cap Hit | Mean Out |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `short_evidence_control` (`177 tok`, `h4`) | `46.67%` | `0.00%` | `0.0%` | `100.0%` (`7/7`) | `100.0%` (`7/7`) | **`100.0%`** | `512.0` |
-| `L4096_h1` | `73.33%` | `56.67%` | `20.0%` | `100.0%` | `40.0%` | `20.0%` | `125.3` |
-| `L4096_h2` | `59.00%` | `39.67%` | `0.0%` | `100.0%` | `45.0%` | `30.0%` | `194.8` |
-| `L4096_h4` | `41.67%` | `28.33%` | `0.0%` | `100.0%` | `20.0%` | `20.0%` | `122.2` |
-| `L16384_h1` | `75.67%` | `75.67%` | `40.0%` | `100.0%` | `60.0%` | `0.0%` | `18.3` |
-| `L16384_h2` | `64.02%` | `57.36%` | `0.0%` | `100.0%` | `45.0%` | `10.0%` | `67.5` |
-| `L16384_h4` | `49.98%` | `49.98%` | `0.0%` | `100.0%` | `42.5%` | `0.0%` | `48.6` |
-| `L4096_missing_ctrl` | `60.00%` | `60.00%` | `60.0%` | — | — | `0.0%` | `65.7` |
+| `vt_multihop` Cell (`max_new=2048`, grader `v3`) | `think=off` (`n=10`) Pri / Exact / Root / Hops | `think=off` (`n=10`) Cap / Spur `<think>` | `think=on` (`n=5`, `g00..g04`) Pri / Closed | `think=on` (`n=5`) All Hops in `<think>` / Verbatim Copy |
+| :--- | :---: | :---: | :---: | :---: |
+| `short_evidence_control` (`h4`) | **`80.0%`** / `80%` / `100%` / `100%` | `20%` / **`100%`** | `20.0%` / `1/5` | **`5/5 (100%)`** / `1/5` |
+| `L4096_h1` | `66.7%` / `20%` / `100%` / `40%` | `10%` / `10%` | `0.0%` / `0/5` | **`5/5 (100%)`** / `3/5` |
+| `L4096_h2` | `48.0%` / `10%` / `100%` / `35%` | `20%` / `10%` | `10.0%` / `1/5` | **`5/5 (100%)`** / `4/5` |
+| `L4096_h4` | `37.2%` / `0%` / `100%` / `20%` | `10%` / `10%` | `6.7%` / `1/5` | **`5/5 (100%)`** / `3/5` |
+| `L16384_h1` | `75.7%` / `40%` / `100%` / `60%` | `0%` / `0%` | `60.0%` / `3/5` | **`5/5 (100%)`** / `3/5` |
+| `L16384_h2` | `57.4%` / `0%` / `100%` / `45%` | `10%` / `0%` | `0.0%` / `0/5` | **`5/5 (100%)`** / `3/5` |
+| `L16384_h4` | `50.0%` / `0%` / `100%` / `42.5%` | `0%` / `0%` | `0.0%` / `0/5` | **`5/5 (100%)`** / `1/5` |
+| `L4096_missing_ctrl` | `70.0%` / `70%` / — / — | `0%` / `10%` | `0.0%` / `0/5` | — / `4/5` |
+
+- **Gate C Conclusion (at `4K–16K`):** We have established a **sharp, reproducible two-sided thinking-control dissociation** (NOT retrieval forgetting at `<=16K`): under `think=on`, `LFM3-1.7B` retrieves `100%` of the multi-hop chain inside `<think>` and then fails via `<think>` non-termination / verbatim haystack copying (`85%` cap hit); under `think=off`, haystack copying vanishes but haystack length suppresses scratchpad computation (`spurious_think` `100% -> 0%`), collapsing 4-hop exact match from `80% -> 0%` while root retrieval stays `100%`. Whether true retrieval forgetting / attention diffusion emerges at **`32K–64K`** (local) or **`64K–128K`** (RunPod) is the direct Gate B question.
 
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
@@ -100,7 +105,7 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
 
 ## 6. Budget & Compute Used So Far
 - **Paid compute / APIs spent:** **`$0.00`**
-- **Local M1 Max compute used:** **`4.25` device-hours** (`0.08h` Gate A + `3.11h` 16K `think=on` + `0.33h` 16K `think=off` 512-cap + `0.45h` 16K `think=off` 2048-cap + `0.25h` Phase 3 `vt_multihop` behavioral eval + `0.03h` pilot smokes; **`3.75` hrs remaining** in initial 8-hour local tranche).
+- **Local M1 Max compute used:** **`5.26` device-hours** (`0.08h` Gate A + `3.11h` 16K `think=on` + `0.33h` 16K `think=off` 512-cap + `0.45h` 16K `think=off` 2048-cap + `0.25h` VT 512-cap + `0.39h` VT `think=off` 2048-cap + `0.62h` VT `think=on` 2048-cap + `0.03h` pilot smokes; **`2.74` hrs remaining** in initial 8-hour local tranche).
 
 ## 7. Next Steps & Gate B Options (Awaiting Owner Direction)
 Before Phase 4 attribution or Phase 5 intervention:
