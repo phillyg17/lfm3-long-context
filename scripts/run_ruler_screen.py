@@ -110,9 +110,9 @@ def summarize_graded(
         prefill_s = [float(x["prefill_seconds"]) for x in rows]
         decode_tps = [float(x["decode_tok_per_s"]) for x in rows if x["output_tokens"] > 0]
         total_s = [float(x["total_seconds"]) for x in rows]
-        mps_alloc = [float(x["memory_measurements"].get("mps_allocated_mb", 0.0)) for x in rows]
-        mps_drv = [float(x["memory_measurements"].get("mps_driver_mb", 0.0)) for x in rows]
-        rss_mb = [float(x["memory_measurements"].get("rss_mb", 0.0)) for x in rows]
+        mps_alloc = [float(x["memory_measurements"].get("mps_current_allocated_mb", 0.0)) for x in rows]
+        mps_drv = [float(x["memory_measurements"].get("mps_driver_allocated_mb", 0.0)) for x in rows]
+        rss_mb = [float(x["memory_measurements"].get("process_peak_rss_mb", 0.0)) for x in rows]
         return {
             "n": n,
             "official_score_pct": round(100.0 * sum(x["official_score"] for x in rows) / n, 2),
