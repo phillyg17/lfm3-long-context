@@ -285,17 +285,25 @@ class Lfm3LocalRunner:
         def _pick_next(step_logits: torch.Tensor) -> int:
             if not do_sample or temperature <= 0.0:
                 return int(step_logits.argmax(dim=-1).item())
-            scaled = step_logits.float().cpu() / float(temperature)
+            scaled = step_logits.float() / float(temperature)
             probs = torch.softmax(scaled, dim=-1)
             if top_p < 1.0:
-                sorted_probs, sorted_idx = torch.sort(probs, descending=True)
+                # Fast exact path: check top-k on device before copying full vocab to CPU.
+                # If top-k cumulative mass >= top_p, the nucleus is strictly contained in top-k.
+                k = min(64, int(probs.shape[-1]))
+                top_vals, top_idx = torch.topk(probs, k=k, dim=-1, largest=True, sorted=True)
+                if float(top_vals.sum().item()) >= top_p:
+                    sorted_probs = top_vals.cpu()
+                    sorted_idx = top_idx.cpu()
+                else:
+                    sorted_probs, sorted_idx = torch.sort(probs.cpu(), descending=True)
                 cum = torch.cumsum(sorted_probs, dim=-1)
                 mask = (cum - sorted_probs) > top_p
                 sorted_probs[mask] = 0.0
                 sorted_probs = sorted_probs / sorted_probs.sum(dim=-1, keepdim=True)
                 choice = torch.multinomial(sorted_probs, num_samples=1, generator=gen)
                 return int(sorted_idx[0, choice.item()].item())
-            return int(torch.multinomial(probs, num_samples=1, generator=gen).item())
+            return int(torch.multinomial(probs.cpu(), num_samples=1, generator=gen).item())
 
         generated_ids: list[int] = []
         stop_reason = "length"
