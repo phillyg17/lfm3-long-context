@@ -1,0 +1,72 @@
+[
+  {
+    "label": "8K_think_on_greedy_1024",
+    "input_tokens": 8095,
+    "output_tokens": 330,
+    "prefill_seconds": 7.6331,
+    "decode_tok_per_s": 41.59,
+    "thinking_opened": true,
+    "thinking_closed": true,
+    "spurious_think_tag": false,
+    "hit_cap": false,
+    "repetition_flag": false,
+    "grader_score": 1.0,
+    "primary_score": 1.0,
+    "final_text": "326319",
+    "raw_head": "We need to find the special magic number for \"pilot-amber-1\" mentioned in the provided text. The text is a long block of repeated sentences. We need to locate the phrase \"pilot-amber-1\" or something like that. The user says: \"A special magi"
+  },
+  {
+    "label": "8K_think_on_pub06_1024",
+    "input_tokens": 8095,
+    "output_tokens": 268,
+    "prefill_seconds": 7.5369,
+    "decode_tok_per_s": 31.08,
+    "thinking_opened": true,
+    "thinking_closed": true,
+    "spurious_think_tag": false,
+    "hit_cap": false,
+    "repetition_flag": false,
+    "grader_score": 1.0,
+    "primary_score": 1.0,
+    "final_text": "326319",
+    "raw_head": "We need to find the special magic number for pilot-amber-1 mentioned in the provided text. The user gave a huge block of text. We need to locate \"pilot-amber-1\" and find the associated number. In the text, there is a line: \"One of the speci"
+  },
+  {
+    "label": "8K_think_off_pub06_256",
+    "input_tokens": 8096,
+    "output_tokens": 2,
+    "prefill_seconds": 7.5033,
+    "decode_tok_per_s": 27.01,
+    "thinking_opened": false,
+    "thinking_closed": true,
+    "spurious_think_tag": false,
+    "hit_cap": false,
+    "repetition_flag": false,
+    "grader_score": 1.0,
+    "primary_score": 1.0,
+    "final_text": "326319",
+    "raw_head": "326319"
+  },
+  {
+    "label": "64K_think_on_pub06_1024",
+    "input_tokens": 64915,
+    "output_tokens": 221,
+    "prefill_seconds": 97.363,
+    "prefill_tok_per_s": 666.7,
+    "decode_seconds": 8.7487,
+    "decode_tok_per_s": 25.26,
+    "memory_measurements": {
+      "process_peak_rss_mb": 783.8,
+      "mps_current_allocated_mb": 4073.1,
+      "mps_driver_allocated_mb": 10208.6
+    },
+    "theoretical_global_kv_mb": 763.31,
+    "thinking_closed": true,
+    "hit_cap": false,
+    "repetition_flag": false,
+    "grader_score": 1.0,
+    "primary_score": 1.0,
+    "final_text": "948271",
+    "raw_head": "We need to find the special magic number for \"pilot-amber-64k\" in the provided text. The text is a long repetition of sentences about observatories, libraries, etc. At the beginning, it says: \"A special magic number is hidden within the fol"
+  }
+]

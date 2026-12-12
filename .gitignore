@@ -1,0 +1,20 @@
+# Local environments, caches, and OS artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Model weights, downloaded corpora, and third-party clones
+models/
+data/
+third_party/
+
+# Large raw prompt/generation artifacts & logs
+results/**/raw/
+results/**/*.jsonl
+results/**/*.jsonl.gz
+*.safetensors
+*.gguf
+*.log
+*.env
