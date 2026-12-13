@@ -311,6 +311,20 @@ class ProvenanceValidationTests(unittest.TestCase):
         r_al, c_al = validate_paired_runs(good, cand, ["a", "b"], bhash, bhash2)
         self.assertEqual([x["item_id"] for x in c_al], ["a", "b"])
 
+    def test_cuda_memory_summary_fields(self):
+        from lfm3_lc.provenance import summarize_memory_samples
+
+        s = summarize_memory_samples(
+            [
+                {"memory_measurements": {"cuda_peak_allocated_mb": 4100.2, "cuda_peak_reserved_mb": 5200.0, "process_peak_rss_mb": 900.0}},
+                {"memory_measurements": {"cuda_peak_allocated_mb": 6850.5, "cuda_peak_reserved_mb": 7900.0, "process_peak_rss_mb": 920.0}},
+            ]
+        )
+        self.assertEqual(s["peak_cuda_allocated_mb"], 6850.5)
+        self.assertEqual(s["peak_cuda_reserved_mb"], 7900.0)
+        self.assertEqual(s["process_lifetime_peak_rss_mb"], 920.0)
+        self.assertIsNone(s["max_sampled_mps_allocated_mb"])
+
 
 if __name__ == "__main__":
     unittest.main()

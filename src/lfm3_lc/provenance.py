@@ -116,7 +116,20 @@ def execution_identity(root: Path, entrypoint: Path, device: str) -> dict:
             versions[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
             versions[package] = None
-    return {
+    gpu_info = None
+    if str(device).startswith('cuda'):
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                gpu_info = {
+                    'gpu_name': torch.cuda.get_device_name(0),
+                    'cuda_version': torch.version.cuda,
+                    'capability': list(torch.cuda.get_device_capability(0)),
+                }
+        except Exception:  # noqa: BLE001
+            gpu_info = None
+    out = {
         'source_sha256': {str(p.relative_to(root)): sha256_file(p) for p in files},
         'device': str(device),
         'host': platform.node(),
@@ -125,6 +138,9 @@ def execution_identity(root: Path, entrypoint: Path, device: str) -> dict:
         'python': sys.version,
         'packages': versions,
     }
+    if gpu_info is not None:
+        out['cuda_gpu'] = gpu_info
+    return out
 
 
 def require_incomplete_run(out_dir: Path) -> None:
@@ -153,17 +169,27 @@ def validate_frozen_head_groups(payload: dict, eval_groups: list[str]) -> list[s
 
 
 def summarize_memory_samples(rows: list[dict]) -> dict:
-    """MPS endpoints are sampled allocations; RSS is the process-lifetime high-water mark."""
+    """Summarize distinct memory quantities (CUDA per-request peaks, MPS post-request samples, process RSS)."""
     def maximum(field):
         values = [r.get('memory_measurements', {}).get(field) for r in rows]
         present = [float(v) for v in values if v is not None]
         return round(max(present), 1) if present else None
-    return {
+
+    cuda_alloc = maximum('cuda_peak_allocated_mb')
+    cuda_res = maximum('cuda_peak_reserved_mb')
+    out = {
         'max_sampled_mps_allocated_mb': maximum('mps_current_allocated_mb'),
         'max_sampled_mps_driver_mb': maximum('mps_driver_allocated_mb'),
+        'peak_cuda_allocated_mb': cuda_alloc,
+        'peak_cuda_reserved_mb': cuda_res,
         'process_lifetime_peak_rss_mb': maximum('process_peak_rss_mb'),
-        'memory_measurement_note': 'MPS sampled after each request; within-request MPS peaks unmeasured. RSS is process-lifetime peak.',
+        'memory_measurement_note': (
+            'CUDA metrics are per-request allocator peaks (reset before each request). '
+            'MPS metrics are post-request sampled allocations (within-request MPS peaks unmeasured). '
+            'RSS is process-lifetime peak.'
+        ),
     }
+    return out
 
 
 def validate_chunk_parity(max_abs_diff: float, top1_match: bool, *, atol: float, text_match: bool = True) -> None:
