@@ -475,6 +475,7 @@ def chunked_prefill_with_cache(
             position_ids=pos_ids,
             past_key_values=past_key_values,
             use_cache=True,
+            logits_to_keep=1,
         )
         past_key_values = out.past_key_values
         logits = out.logits[:, -1, :]

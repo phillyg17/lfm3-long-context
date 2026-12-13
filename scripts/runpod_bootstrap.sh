@@ -22,7 +22,7 @@ print("BF16 SDPA smoke OK:", tuple(y.shape), y.dtype)
 PY
 
 echo "=== 2. Install Non-Torch Study Dependencies ==="
-python3 -m pip install --upgrade --quiet \
+python3 -m pip install --break-system-packages --upgrade --quiet \
   "transformers>=5.12.1" safetensors scipy numpy matplotlib \
   wonderwords nltk tenacity beautifulsoup4 html2text pyyaml certifi \
   huggingface_hub hf_transfer
