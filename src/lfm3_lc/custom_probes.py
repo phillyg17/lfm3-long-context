@@ -7,6 +7,7 @@ hash-verified dataset loading (todo.md §4, §5, §7, §11).
 
 from __future__ import annotations
 
+import bisect
 import gzip
 import json
 import random
@@ -102,6 +103,7 @@ def _find_token_span(
     *,
     occurrence: int = 0,
     offset_mapping: list[tuple[int, int]] | None = None,
+    offset_ends: list[int] | None = None,
 ) -> list[int]:
     """Find exact [start_tok, end_tok) token span of `needle_substr` inside `full_text`."""
     start_char = -1
@@ -114,9 +116,23 @@ def _find_token_span(
     end_char = start_char + len(needle_substr)
 
     if offset_mapping is not None:
-        matched_idxs = [
-            i for i, (a, b) in enumerate(offset_mapping) if b > start_char and a < end_char
-        ]
+        if offset_ends is not None:
+            # O(log L) binary search: find first token with end_char_i > start_char
+            lo_idx = bisect.bisect_right(offset_ends, start_char)
+            matched_idxs: list[int] = []
+            n_tok = len(offset_mapping)
+            i = lo_idx
+            while i < n_tok:
+                a, b = offset_mapping[i]
+                if a >= end_char and b > a:
+                    break
+                if b > start_char and a < end_char:
+                    matched_idxs.append(i)
+                i += 1
+        else:
+            matched_idxs = [
+                i for i, (a, b) in enumerate(offset_mapping) if b > start_char and a < end_char
+            ]
         if matched_idxs:
             return [int(matched_idxs[0]), int(matched_idxs[-1]) + 1]
 
@@ -993,8 +1009,458 @@ def generate_vt_multihop_probes(
     return manifest_rows, prompt_rows
 
 
+_PARTITION_UUID_BYTE = {
+    "pilot": ("a0", "a1"),
+    "dev": ("d0", "d1"),
+    "confirm": ("f0", "f1"),
+}
+
+
+def _make_partition_uuid(rng: random.Random, prefix_hex2: str) -> str:
+    """Generate a deterministic RFC-4122-shaped hex UUID with a partition-exclusive first byte."""
+    hx = f"{rng.getrandbits(120):030x}"
+    full = prefix_hex2 + hx  # 32 hex chars
+    return f"{full[0:8]}-{full[8:12]}-{full[12:16]}-{full[16:20]}-{full[20:32]}"
+
+
+def _make_same_token_len_uuid(
+    tokenizer: Any,
+    rng: random.Random,
+    prefix_hex2: str,
+    avoid: set[str],
+    target_tok_len: int,
+) -> str:
+    """Generate a partition-exclusive UUID not in `avoid` with exact same token length as target."""
+    for _ in range(1000):
+        cand = _make_partition_uuid(rng, prefix_hex2)
+        if cand in avoid:
+            continue
+        if len(tokenizer.encode(cand, add_special_tokens=False)) == target_tok_len:
+            return cand
+    raise RuntimeError(f"Could not find same-token-length counterfactual UUID (len={target_tok_len})")
+
+
+def _format_dense_kv_line(key_style: str, key: str, val: str) -> str:
+    if key_style == "uuid":
+        return f"One of the special magic uuids for {key} is: {val}."
+    if key_style == "word_num":
+        return f"One of the special magic numbers for {key} is: {val}."
+    if key_style == "transfer_record":
+        return f"ARCHIVE_ENTRY | key={key} | payload={val} | status=verified"
+    raise ValueError(f"Unknown key_style: {key_style!r}")
+
+
+def _format_dense_kv_header_and_query(key_style: str, target_key: str) -> tuple[str, str]:
+    if key_style == "uuid":
+        header = (
+            "Some special magic uuids are hidden within the following text. Make sure to memorize them. "
+            "Answer with ONLY the exact magic uuid, or NOT_FOUND if the requested key is absent."
+        )
+        query = f"What is the special magic uuid for {target_key} mentioned in the provided text?"
+        return header, query
+    if key_style == "word_num":
+        header = (
+            "Some special magic numbers are hidden within the following text. Make sure to memorize them. "
+            "Answer with ONLY the exact magic number, or NOT_FOUND if the requested key is absent."
+        )
+        query = f"What is the special magic number for {target_key} mentioned in the provided text?"
+        return header, query
+    if key_style == "transfer_record":
+        header = (
+            "The ledger below contains archive entries interspersed with routine notes. "
+            "Return ONLY the exact payload associated with the requested key, or NOT_FOUND if no such key exists."
+        )
+        query = f"Lookup request: return the exact payload for key={target_key}."
+        return header, query
+    raise ValueError(f"Unknown key_style: {key_style!r}")
+
+
+def generate_dense_kv_interference_probes(
+    *,
+    repo_root: Path,
+    tokenizer: Any,
+    partition: str,
+    role: str,
+    num_groups: int = 10,
+    lengths: list[int] | tuple[int, ...] = (16384, 65536),
+    density_levels: list[int] | tuple[int, ...] = (0, 25, 100),
+    key_style: str = "uuid",
+    target_depth: float = 0.25,
+    include_short_controls: bool = True,
+    include_missing_controls: bool = True,
+    include_counterfactuals: bool = True,
+    enable_thinking_for_offsets: bool = False,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Controlled dense competing-key interference probes directly isolating the 64K–128K
+    `niah_multikey_2` / `niah_multikey_3` collapse from pure sequence-length / RoPE distance.
+
+    Isolation guarantees per semantic group `g` and length `L`:
+      - Total slot count `N_slots` is calibrated to hit `~L` tokens using token-matched neutral
+        prose lines and competing KV lines, holding context length and target RoPE distance
+        nearly constant while dialing competing-key density from `0% -> 25% -> 100%`!
+      - Smaller `density` levels use an EXACT nested subset of distractor slot indices and
+        `(key, value)` pairs from the `100%` level.
+      - A dedicated 4-slot neutral prose anchor block around `depth = 0.65` (strictly after
+        the target needle at `depth = 0.25` and before the query) is NEVER overwritten by
+        distractors, guaranteeing a clean post-divergence irrelevant-position negative control
+        even at `density = 100%`.
+      - Counterfactual `corrupt_prompt` swaps ONLY the target needle's value with a same-token-length
+        value at `depth = 0.25`, leaving all distractors, neutral lines, and the query identical.
+    """
+    if key_style not in {"uuid", "word_num", "transfer_record"}:
+        raise ValueError(f"Unknown key_style: {key_style!r}")
+    sorted_densities = sorted(int(d) for d in density_levels)
+    if any(d < 0 or d > 100 for d in sorted_densities):
+        raise ValueError(f"density_levels must be percentages in [0, 100], got {sorted_densities}")
+
+    style_offset = {"uuid": 303, "word_num": 404, "transfer_record": 505}[key_style]
+    seed = PARTITION_SEED_OFFSET[partition] + style_offset
+    rng = random.Random(seed)
+    lo, hi = PARTITION_VALUE_RANGE[partition]
+    key_hex2, val_hex2 = _PARTITION_UUID_BYTE[partition]
+    pool_sents = _partition_essay_slice(_load_essay_sentences(repo_root), partition)
+
+    used_keys: set[str] = set()
+    used_vals: set[str] = set()
+
+    def _next_key() -> str:
+        if key_style in {"uuid", "transfer_record"}:
+            while True:
+                k = _make_partition_uuid(rng, key_hex2)
+                if k not in used_keys:
+                    used_keys.add(k)
+                    return k
+        prefix = PARTITION_KEY_PREFIX[partition]
+        while True:
+            k = f"{prefix}-{rng.choice(ADJECTIVES)}-{rng.choice(NOUNS)}-{rng.randint(100, 999)}"
+            if k not in used_keys:
+                used_keys.add(k)
+                return k
+
+    def _next_val() -> str:
+        if key_style in {"uuid", "transfer_record"}:
+            while True:
+                v = _make_partition_uuid(rng, val_hex2)
+                if v not in used_vals:
+                    used_vals.add(v)
+                    return v
+        while True:
+            v = str(rng.randint(lo, hi))
+            if v not in used_vals:
+                used_vals.add(v)
+                return v
+
+    def _next_corrupt_val(target_val: str) -> str:
+        t_len = len(tokenizer.encode(target_val, add_special_tokens=False))
+        if key_style in {"uuid", "transfer_record"}:
+            cv = _make_same_token_len_uuid(tokenizer, rng, val_hex2, used_vals, t_len)
+            used_vals.add(cv)
+            return cv
+        cv = _make_same_token_len_number(tokenizer, rng, lo, hi, used_vals, t_len)
+        used_vals.add(cv)
+        return cv
+
+    # Calibrate average KV line token length once for clean token-matched neutral slot sizing
+    sample_kv = _format_dense_kv_line(key_style, _next_key(), _next_val())
+    kv_line_toks = max(12, len(tokenizer.encode(sample_kv + "\n", add_special_tokens=False)))
+
+    def _build_neutral_line(sent_cursor: int) -> tuple[str, int]:
+        """Compose 1-3 prose sentences from partition-disjoint essays matching ~kv_line_toks."""
+        parts = [pool_sents[sent_cursor % len(pool_sents)]]
+        sent_cursor += 1
+        while len(tokenizer.encode(" ".join(parts), add_special_tokens=False)) < kv_line_toks - 8:
+            parts.append(pool_sents[sent_cursor % len(pool_sents)])
+            sent_cursor += 1
+        return " ".join(parts), sent_cursor
+
+    def _render_with_template(user_prompt: str) -> str:
+        if hasattr(tokenizer, "apply_chat_template") and getattr(tokenizer, "chat_template", None):
+            return tokenizer.apply_chat_template(
+                [{"role": "user", "content": user_prompt}],
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=enable_thinking_for_offsets,
+            )
+        return user_prompt
+
+    manifest_rows: list[dict[str, Any]] = []
+    prompt_rows: list[dict[str, Any]] = []
+
+    def _emit_dense_item(
+        *,
+        item_id: str,
+        group_id: str,
+        variant_type: str,
+        target_length: int,
+        density_pct: int,
+        background_start_idx: int | None,
+        user_prompt: str,
+        expected_values: list[str],
+        expect_missing: bool,
+        target_needle: str | None,
+        distractor_needles: list[str],
+        distractor_values: list[str],
+        query_substr: str,
+        corrupt_user_prompt: str | None = None,
+        corrupt_values: list[str] | None = None,
+    ) -> None:
+        if not expect_missing:
+            assert target_needle is not None
+            if user_prompt.count(target_needle) != 1:
+                raise AssertionError(f"{item_id}: target_needle occurrence != 1")
+            for v in expected_values:
+                if user_prompt.count(v) != 1:
+                    raise AssertionError(f"{item_id}: expected value {v!r} occurrence != 1")
+                if v in query_substr:
+                    raise AssertionError(f"{item_id}: answer leakage in query!")
+        else:
+            for v in expected_values:
+                if v in user_prompt:
+                    raise AssertionError(f"{item_id}: missing-evidence control unexpectedly contains {v!r}")
+
+        rendered = _render_with_template(user_prompt)
+        clean_ids, offsets = _tokenize_with_offsets(tokenizer, rendered)
+        offset_ends = [b for _a, b in offsets] if offsets is not None else None
+        total_toks = len(clean_ids)
+        q_span = _find_token_span(
+            tokenizer, rendered, query_substr, offset_mapping=offsets, offset_ends=offset_ends
+        )
+        ev_spans = (
+            [
+                _find_token_span(
+                    tokenizer, rendered, target_needle, offset_mapping=offsets, offset_ends=offset_ends
+                )
+            ]
+            if (target_needle and not expect_missing)
+            else []
+        )
+        # Compute exact spans for ALL distractor needles in O(M log L) via offset_ends bisect
+        dist_spans = [
+            _find_token_span(
+                tokenizer, rendered, dn, offset_mapping=offsets, offset_ends=offset_ends
+            )
+            for dn in distractor_needles
+        ]
+        ev_dist = int(q_span[0] - ev_spans[0][1]) if ev_spans else None
+
+        corrupt_sha = None
+        first_diff_pos = None
+        if corrupt_user_prompt is not None:
+            rendered_corrupt = _render_with_template(corrupt_user_prompt)
+            corrupt_ids, _ = _tokenize_with_offsets(tokenizer, rendered_corrupt)
+            if len(corrupt_ids) != total_toks:
+                raise AssertionError(
+                    f"{item_id}: counterfactual token-length mismatch ({len(corrupt_ids)} != {total_toks})"
+                )
+            first_diff_pos = _first_diff_token_pos(clean_ids, corrupt_ids)
+            if first_diff_pos >= q_span[0]:
+                raise AssertionError(
+                    f"{item_id}: dense_kv counterfactual diverged only at/after query ({first_diff_pos} >= {q_span[0]})"
+                )
+            corrupt_sha = sha256_text(corrupt_user_prompt)
+
+        p_sha = sha256_text(user_prompt)
+        # Keep forbidden_values bounded to at most 64 sample distractor values for compact manifests
+        # (custom_exact_retrieval_score also rejects ANY fabricated UUID/number via regex).
+        manifest_rows.append(
+            {
+                "item_id": item_id,
+                "group_id": group_id,
+                "partition": partition,
+                "role": role,
+                "suite": "custom_probes",
+                "task": f"dense_kv_{key_style}",
+                "family": "dense_kv_interference",
+                "key_style": key_style,
+                "variant_type": variant_type,
+                "target_length": int(target_length),
+                "distractor_density_pct": int(density_pct),
+                "num_distractors": len(distractor_needles),
+                "target_depth": float(target_depth),
+                "background_start_idx": background_start_idx,
+                "references": [] if expect_missing else list(expected_values),
+                "expect_missing": bool(expect_missing),
+                "forbidden_values": (list(expected_values) + list(distractor_values[:64])) if expect_missing else list(distractor_values[:64]),
+                "corrupt_references": list(corrupt_values) if corrupt_values else None,
+                "post_template_tokens": int(total_toks),
+                "evidence_token_spans": ev_spans,
+                "distractor_token_spans": dist_spans,
+                "query_token_span": q_span,
+                "evidence_distance_tokens": ev_dist,
+                "first_diff_token_pos": first_diff_pos,
+                "prompt_sha256": p_sha,
+                "corrupt_prompt_sha256": corrupt_sha,
+            }
+        )
+        prompt_rows.append(
+            {
+                "item_id": item_id,
+                "prompt_sha256": p_sha,
+                "prompt": user_prompt,
+                "corrupt_prompt": corrupt_user_prompt,
+                "corrupt_prompt_sha256": corrupt_sha,
+            }
+        )
+
+    for g in range(num_groups):
+        group_id = f"dkv_{key_style}_{partition}_g{g:02d}"
+        group_start_idx = rng.randint(0, len(pool_sents) - 1)
+        target_key = _next_key()
+        target_val = _next_val()
+        corrupt_val = _next_corrupt_val(target_val)
+        header, query_substr = _format_dense_kv_header_and_query(key_style, target_key)
+        target_needle = _format_dense_kv_line(key_style, target_key, target_val)
+        corrupt_needle = _format_dense_kv_line(key_style, target_key, corrupt_val)
+        overhead_toks = len(tokenizer.encode(header + "\n" + target_needle + "\n" + query_substr, add_special_tokens=False)) + 64
+
+        # Build nested slot tables per length L
+        max_L = max(int(x) for x in lengths)
+        max_slots = max(24, int((max_L - overhead_toks) / kv_line_toks))
+        # Pre-generate group-wide neutral lines & distractor KV lines so shorter L is a prefix!
+        sent_cursor = group_start_idx
+        neutral_lines_pool: list[str] = []
+        dist_pairs_pool: list[tuple[str, str, str]] = []
+        for _ in range(max_slots + 8):
+            nl, sent_cursor = _build_neutral_line(sent_cursor)
+            neutral_lines_pool.append(nl)
+            dk = _next_key()
+            dv = _next_val()
+            dist_pairs_pool.append((dk, dv, _format_dense_kv_line(key_style, dk, dv)))
+
+        slots_by_length: dict[int, tuple[int, int, set[int], list[int]]] = {}
+        for L in lengths:
+            n_slots = max(20, int((int(L) - overhead_toks) / kv_line_toks))
+            target_slot = max(2, min(n_slots - 8, int(round(target_depth * n_slots))))
+            # Dedicated 4-slot neutral control block around depth 0.65 (strictly after target_slot)
+            anchor_start = max(target_slot + 3, min(n_slots - 5, int(round(0.65 * n_slots))))
+            anchor_slots = set(range(anchor_start, min(n_slots - 1, anchor_start + 4)))
+            eligible_dist_slots = [i for i in range(n_slots) if i != target_slot and i not in anchor_slots]
+            slots_by_length[int(L)] = (n_slots, target_slot, anchor_slots, eligible_dist_slots)
+
+        for L in lengths:
+            n_slots, target_slot, _anchor_slots, eligible_dist_slots = slots_by_length[int(L)]
+            for dens in sorted_densities:
+                k_dist = int(round(len(eligible_dist_slots) * (dens / 100.0)))
+                active_slots = _pick_nested_slot_subset(eligible_dist_slots, k_dist)
+                active_set = set(active_slots)
+
+                lines: list[str] = []
+                dist_needles: list[str] = []
+                dist_vals: list[str] = []
+                for s in range(n_slots):
+                    if s == target_slot:
+                        lines.append(target_needle)
+                    elif s in active_set:
+                        _dk, dv, d_line = dist_pairs_pool[s]
+                        lines.append(d_line)
+                        dist_needles.append(d_line)
+                        dist_vals.append(dv)
+                    else:
+                        lines.append(neutral_lines_pool[s])
+
+                prompt = f"{header}\n" + "\n".join(lines) + f"\n{query_substr}"
+                corrupt_prompt = prompt.replace(target_needle, corrupt_needle, 1) if include_counterfactuals else None
+
+                _emit_dense_item(
+                    item_id=f"{group_id}_L{L}_dens{dens}",
+                    group_id=group_id,
+                    variant_type="factorial",
+                    target_length=int(L),
+                    density_pct=dens,
+                    background_start_idx=group_start_idx,
+                    user_prompt=prompt,
+                    expected_values=[target_val],
+                    expect_missing=False,
+                    target_needle=target_needle,
+                    distractor_needles=dist_needles,
+                    distractor_values=dist_vals,
+                    query_substr=query_substr,
+                    corrupt_user_prompt=corrupt_prompt,
+                    corrupt_values=[corrupt_val] if corrupt_prompt else None,
+                )
+
+        if include_short_controls:
+            k_short = 8
+            short_dists = dist_pairs_pool[:k_short]
+            d_needles = [x[2] for x in short_dists]
+            d_vals = [x[1] for x in short_dists]
+            ins = int(round(target_depth * len(d_needles)))
+            ordered = d_needles[:ins] + [target_needle] + d_needles[ins:]
+            short_prompt = f"{header}\n" + "\n".join(ordered) + f"\n{query_substr}"
+            _emit_dense_item(
+                item_id=f"{group_id}_short_ctrl",
+                group_id=group_id,
+                variant_type="short_evidence_control",
+                target_length=0,
+                density_pct=100,
+                background_start_idx=None,
+                user_prompt=short_prompt,
+                expected_values=[target_val],
+                expect_missing=False,
+                target_needle=target_needle,
+                distractor_needles=d_needles,
+                distractor_values=d_vals,
+                query_substr=query_substr,
+            )
+
+        if include_missing_controls:
+            L0 = min(int(x) for x in lengths)
+            n_slots, target_slot, _anchor_slots, eligible_dist_slots = slots_by_length[L0]
+            k_miss = int(round(len(eligible_dist_slots) * 0.25))
+            active_slots = _pick_nested_slot_subset(eligible_dist_slots, k_miss)
+            active_set = set(active_slots)
+            lines = []
+            dist_needles = []
+            dist_vals = []
+            for s in range(n_slots):
+                if s in active_set:
+                    _dk, dv, d_line = dist_pairs_pool[s]
+                    lines.append(d_line)
+                    dist_needles.append(d_line)
+                    dist_vals.append(dv)
+                else:
+                    lines.append(neutral_lines_pool[s])
+            miss_prompt = f"{header}\n" + "\n".join(lines) + f"\n{query_substr}"
+            _emit_dense_item(
+                item_id=f"{group_id}_L{L0}_missing_ctrl",
+                group_id=group_id,
+                variant_type="missing_evidence_control",
+                target_length=L0,
+                density_pct=25,
+                background_start_idx=group_start_idx,
+                user_prompt=miss_prompt,
+                expected_values=[target_val],
+                expect_missing=True,
+                target_needle=None,
+                distractor_needles=dist_needles,
+                distractor_values=dist_vals,
+                query_substr=query_substr,
+            )
+
+    return manifest_rows, prompt_rows
+
+
 def describe_design_controls(family: str) -> dict[str, Any]:
     """Explicitly document held-constant factors and residual/length confounds (todo.md §7)."""
+    if family == "dense_kv_interference":
+        return {
+            "held_constant_across_density_at_fixed_L": [
+                "total slot count N_slots and target needle slot index (depth ~ 0.25)",
+                "target key, target value, same-token-length counterfactual value, and query wording",
+                "nested distractor slot indices and key-value identities across density levels (0% -> 25% -> 100%)",
+                "dedicated 4-slot neutral prose anchor block around depth ~ 0.65 for post-divergence irrelevant-position control",
+            ],
+            "residual_variation_across_density": (
+                "Neutral prose slots are sized to match approximate KV-line token length, so total token count "
+                "and absolute evidence distance are closely matched (not bit-identical) across densities; "
+                "exact post_template_tokens and evidence_distance_tokens are logged per item."
+            ),
+            "confounds_across_lengths": (
+                "Increasing target_length at fixed target_depth jointly increases total context length, "
+                "absolute evidence-to-query RoPE distance, and (at non-zero density) total distractor count."
+            ),
+        }
     if family == "mk_interference":
         return {
             "held_constant_across_distractors_at_fixed_L": [

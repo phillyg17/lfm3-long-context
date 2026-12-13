@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-13  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **Gate B Cloud Escalation (`64K` & `128K` 13-Task Official RULER Screens) Complete on RTX PRO 4500 Blackwell — Sharp Dense-Distractor Interference Cliff Isolated (`niah_multikey_3: 90% -> 0%`, `niah_multikey_2: 100% -> 80% -> 40%`, `cwe: 50% -> 3% -> 0%`); Ready for Phase 4 Mechanistic Attribution & Phase 5 Global-Layer Attention-Logit Scaling**
+**Current Gate:** **All Local Prep Complete for Phases 4, 5, & 6 (`41/41` Tests Pass, Gate A FP32 Chunk Parity Passed `0.00009 < 1e-4`, `32K` Multikey Cliff Verified, Dense-UUID & Untouched `confirm` Transfer Datasets Built, Paired Stats / Preservation / Figure 1 / Turnkey RunPod Playbook Ready) — Ready for RunPod High-Context Execution**
 
 ---
 
@@ -112,7 +112,19 @@
 | **`qa_1`** | `70.0%` (on) | **`60.0%`** / `50.0%` | **`50.0%`** / `40.0%` | Gradual multi-doc retrieval degradation |
 | **`qa_2`** | `70.0%` (off) | **`80.0%`** / `80.0%` | **`40.0%`** / `40.0%` | Sharp `64K -> 128K` multi-hop QA drop (`30%` cap at `512`) |
 
-- **Diagnostic Synthesis (`16K → 64K → 128K`):** Every prose-haystack NIAH task (`niah_single_1/2/3`, `niah_multikey_1`, `niah_multivalue`, `niah_multiquery`) stays at **`100.0%` all the way to `128K`** once `<think>` loops are removed! The entire `128K` degradation (`67.95%`, closely tracking Liquid AI's published `65.56%` aggregate on a small `n=10/task` diagnostic subset) is driven specifically by **dense competing-key interference (`niah_multikey_2`: `100% -> 80% -> 40%`; `niah_multikey_3`: `90% -> 0% -> 0%`)**, **global frequency aggregation (`cwe`: `50% -> 3% -> 0%`)**, and **multi-doc QA (`qa_1/qa_2`: `70% -> 50%/40%`)**. This cleanly motivates **Phase 4** 6-global-layer attention/partial-RoPE/gate attribution on dense key-value interference and **Phase 5** training-free causal-position global attention-logit scaling (`c in {0, 0.05, 0.10, 0.20}`, `L0 = 8192`).
+- **Diagnostic Synthesis (`16K → 32K → 64K → 128K`):** Every prose-haystack NIAH task (`niah_single_1/2/3`, `niah_multikey_1`, `niah_multivalue`, `niah_multiquery`) stays at **`100.0%` all the way to `128K`** once `<think>` loops are removed! The entire `128K` degradation (`67.95%`, closely tracking Liquid AI's published `65.56%` aggregate on a small `n=10/task` diagnostic subset) is driven specifically by **dense competing-key interference (`niah_multikey_2`: `100% [16K] -> 100% [32K] -> 80% [64K] -> 40% [128K]`; `niah_multikey_3`: `90% [16K] -> 50% off / 10% str [32K] -> 0% [64K] -> 0% [128K]`)**, **global frequency aggregation (`cwe`: `50% -> 3% -> 0%`)**, and **multi-doc QA (`qa_1/qa_2`: `70% -> 50%/40%`)**. This cleanly motivates **Phase 4** 6-global-layer attention/partial-RoPE/gate attribution on dense key-value interference and **Phase 5** training-free causal-position global attention-logit scaling (`c in {0, 0.05, 0.10, 0.20}`, `L0 = 8192`).
+
+### 4F. Local Prep Completion (Gate A FP32 Parity, `32K` Multikey Cliff, & Phase 4–6 Tooling)
+1. **Gate A Numerical Chunk Parity Passed (`results/pilot/smoke_fp32_parity_v1/pilot_smoke_summary.json`):** Running `run_pilot_smoke.py --device mps --dtype float32 --chunk-parity-atol 1e-4` achieved `max_abs_diff = 0.00009` (`< 1e-4`), `top1_match = True`, `exact_text_match = True` for baseline AND `c02_chunk128_parity_diff = 0.00009` (`< 1e-4`) with `c=0.2` causal logit scaling (`noop=0.0`, `c0=0.0`, `c0.2_delta=6.6043`). Confirms earlier BF16 diffs (`0.3125`/`0.47656`) were BF16 rounding order rather than cache/offset bugs.
+2. **Local `32K` Multikey Cliff (`results/dev/ruler_32k_mk_think_off_v1/summary.json`, `n=20`, `12.5 min` MPS BF16):**
+   - `niah_multikey_2`: **`100.0%` official / `100.0%` strict** (`0%` cap, `16 tok`).
+   - `niah_multikey_3`: **`50.0%` official / `10.0%` strict** (`90%` hit `256` cap; raw inspection shows a split between finding the target UUID then rambling in prose vs. losing the target UUID and listing competing distractor UUIDs).
+3. **Phase 4–6 Local Tooling, Datasets, & Artifacts Built (`41/41` unit tests pass):**
+   - Added `dense_kv_interference` probe family (`custom_probes.py`) with `O(M log L)` bisect spans, partition-disjoint UUIDs/keys/values, dedicated neutral control anchor block at depth `0.65`, and memory-efficient GQA `decompose_qk_logits` + `O(M log M)` `select_irrelevant_position` (`mechanistic.py`).
+   - Built `data/probes/dev_dense_kv_uuid_16k_64k` (`80` items, up to `1,141` competing UUIDs at `64K`, verified `min_irrel_dist >= 17` across all `60` factorial items) and untouched `data/probes/confirm_transfer_record_16k_64k` (`60` items, unseen `ARCHIVE_ENTRY` template, strictly disjoint from all `dev` datasets).
+   - Built validated paired statistical inference (`src/lfm3_lc/stats.py` with Tango 1998 paired score CI handling sparse/zero discordance, exact McNemar, Holm-Bonferroni, task-stratified & group-clustered paired bootstrap) + `scripts/analyze_paired_comparison.py`.
+   - Built native LFM3 `<tool_call>` executable tool-call preservation (`short_tool_preservation`, `926` tok) + long-context multi-turn agent-history transfer (`long_agent_tool_history`, `16,914` tok `> L0=8192`) in `src/lfm3_lc/tool_eval.py` & `scripts/run_tool_preservation.py`, plus official 25/25 Google IFEval strict prompt-level verifier (`src/lfm3_lc/ifeval_eval.py`, `scripts/run_ifeval_preservation.py`, pinned `data/ifeval/input_data.jsonl`, `541` prompts).
+   - Generated Figure 1 (`reports/figures/fig1_ruler_screen.png`) & Table 1 (`reports/tables/table1_ruler_screen.md`) via `scripts/build_report_artifacts.py`, drafted `protocols/confirmation_v1_template.md`, and assembled turnkey RunPod script `scripts/runpod_phase4_5_6.sh`.
 
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
@@ -129,7 +141,7 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
   7. Fixed custom exact-retrieval & multi-hop grader (`scoring.py`, `custom_strict_completion_v2`): explicit `Answer:`/`\boxed{}`/last-line extraction, strict alphanumeric boundary matching, multiple-conflicting-guess rejection, missing-evidence fabrication rejection, and multi-hop set precision/recall/F1 + root vs. downstream-hop breakdown.
 
 ## 6. Budget & Compute Used So Far
-- **Local M1 Max compute used:** **`5.26` device-hours** (`2.74` hrs remaining in initial 8-hour local tranche).
+- **Local M1 Max compute used:** **`5.48` device-hours** (`2.52` hrs remaining in initial 8-hour local tranche; includes `+0.21h` `32K` multikey cliff check + `+0.01h` FP32 Gate A parity).
 - **RunPod RTX PRO 4500 Blackwell compute used (Tranche 1 — `64K` & `128K` 13-task screens):** **`~1.5` pod-hours** (`~18 min` bootstrap/bench + `29.2 min` `64K` screen + `39.3 min` `128K` screen; **~$1.10–$2.25** depending on tier; pod terminated after exporting all artifacts locally).
 
 ## 7. Next Steps & Gate B Options (Awaiting Owner Direction)

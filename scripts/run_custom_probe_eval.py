@@ -172,7 +172,9 @@ def summarize_custom_probe_results(
         merged_rows.append(merged)
         by_variant[it["variant_type"]].append(merged)
         if it["variant_type"] == "factorial":
-            if it.get("num_distractors") is not None:
+            if it.get("distractor_density_pct") is not None:
+                cell_key = f"L{it['target_length']}_dens{it['distractor_density_pct']}"
+            elif it.get("num_distractors") is not None:
                 cell_key = f"L{it['target_length']}_d{it['num_distractors']}"
             elif it.get("num_hops") is not None:
                 cell_key = f"L{it['target_length']}_h{it['num_hops']}"

@@ -167,6 +167,7 @@ _CLEAN_MD_RE = re.compile(r"[*_`]+")
 _FIVE_LETTER_VAR_RE = re.compile(r"\b[A-Z]{5}\b")
 _LONG_INT_RE = re.compile(r"\b\d{5,}\b")
 _ANY_INT_RE = re.compile(r"\b\d+\b")
+_UUID_RE = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.IGNORECASE)
 
 # Common 5-letter English words that could appear in natural prose around variable answers
 _COMMON_UPPER_NON_VARS = {
@@ -290,7 +291,8 @@ def custom_exact_retrieval_score(
         fab_forbidden = [v for v in (forbidden_values or []) if _boundary_contains(span, v)]
         fab_ints = _LONG_INT_RE.findall(span)
         fab_vars = [w for w in _FIVE_LETTER_VAR_RE.findall(span) if w not in _COMMON_UPPER_NON_VARS]
-        fabricated = bool(fab_forbidden or fab_ints or fab_vars)
+        fab_uuids = _UUID_RE.findall(span)
+        fabricated = bool(fab_forbidden or fab_ints or fab_vars or fab_uuids)
         if has_nf and not fabricated:
             return {
                 "score": 1.0,
@@ -305,7 +307,7 @@ def custom_exact_retrieval_score(
             "extracted": span[:120],
             "extracted_span": span[:200],
             "abstention_ok": False,
-            "fabricated_candidates": fab_forbidden or fab_ints or fab_vars,
+            "fabricated_candidates": fab_forbidden or fab_uuids or fab_ints or fab_vars,
             "parse_error": "fabricated_value_with_not_found" if (has_nf and fabricated) else "missing_not_found",
         }
 
@@ -329,6 +331,16 @@ def custom_exact_retrieval_score(
                 }
         elif re.fullmatch(r"[A-Z]{5}", target):
             cands = list(dict.fromkeys(w for w in _FIVE_LETTER_VAR_RE.findall(span) if w not in _COMMON_UPPER_NON_VARS))
+            if len(cands) > 1:
+                return {
+                    "score": 0.0,
+                    "extracted": cands,
+                    "extracted_span": span[:200],
+                    "matched_values": [target] if matched else [],
+                    "parse_error": "multiple_conflicting_answers",
+                }
+        elif _UUID_RE.fullmatch(target):
+            cands = list(dict.fromkeys(u.lower() for u in _UUID_RE.findall(span)))
             if len(cands) > 1:
                 return {
                     "score": 0.0,

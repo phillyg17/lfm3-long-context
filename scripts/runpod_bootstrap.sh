@@ -7,6 +7,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
+git config --global --add safe.directory "$ROOT_DIR" || true
 
 echo "=== 1. GPU & PyTorch CUDA BF16 Verification ==="
 nvidia-smi
@@ -25,7 +26,7 @@ echo "=== 2. Install Non-Torch Study Dependencies ==="
 python3 -m pip install --break-system-packages --upgrade --quiet \
   "transformers>=5.12.1" safetensors scipy numpy matplotlib \
   wonderwords nltk tenacity beautifulsoup4 html2text pyyaml certifi \
-  huggingface_hub hf_transfer
+  huggingface_hub hf_transfer langdetect
 
 echo "=== 3. Download & Verify Pinned LiquidAI/LFM3-1.7B ==="
 export HF_HUB_ENABLE_HF_TRANSFER=1
@@ -58,6 +59,7 @@ if [ ! -d "third_party/RULER/.git" ]; then
 fi
 git -C third_party/RULER checkout --force db43f92ff634bbce1c33d1fb15858aec4bba509a
 python3 scripts/fetch_ruler_assets.py
+python3 scripts/fetch_ifeval.py || true
 
 echo "=== 5. Run Full Unit Test Suite ==="
 python3 -m unittest discover -s tests -v

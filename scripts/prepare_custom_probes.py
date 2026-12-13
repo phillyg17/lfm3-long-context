@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from transformers import AutoTokenizer  # noqa: E402
 
 from lfm3_lc.custom_probes import (  # noqa: E402
+    generate_dense_kv_interference_probes,
     generate_mk_interference_probes,
     generate_vt_multihop_probes,
     save_custom_probe_dataset,
@@ -21,12 +22,14 @@ from lfm3_lc.custom_probes import (  # noqa: E402
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Prepare Phase 3 controlled custom probes.")
-    p.add_argument("--family", choices=["mk_interference", "vt_multihop"], required=True)
+    p.add_argument("--family", choices=["mk_interference", "vt_multihop", "dense_kv_interference"], required=True)
     p.add_argument("--partition", choices=["pilot", "dev", "confirm"], required=True)
     p.add_argument("--role", choices=["primary", "transfer", "preservation"], default="primary")
     p.add_argument("--num-groups", type=int, default=10)
     p.add_argument("--lengths", type=int, nargs="+", default=[16384, 65536])
     p.add_argument("--distractor-levels", type=int, nargs="+", default=[0, 8, 32])
+    p.add_argument("--density-levels", type=int, nargs="+", default=[0, 25, 100])
+    p.add_argument("--key-style", choices=["uuid", "word_num", "transfer_record"], default="uuid")
     p.add_argument("--hop-levels", type=int, nargs="+", default=[1, 2, 4])
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--model-dir", type=Path, default=ROOT / "models" / "LFM3-1.7B")
@@ -50,6 +53,19 @@ def main() -> None:
             enable_thinking_for_offsets=args.enable_thinking_offsets,
         )
         factor_meta = {"distractor_levels": args.distractor_levels}
+    elif args.family == "dense_kv_interference":
+        manifest, prompts = generate_dense_kv_interference_probes(
+            repo_root=ROOT,
+            tokenizer=tok,
+            partition=args.partition,
+            role=args.role,
+            num_groups=args.num_groups,
+            lengths=args.lengths,
+            density_levels=args.density_levels,
+            key_style=args.key_style,
+            enable_thinking_for_offsets=args.enable_thinking_offsets,
+        )
+        factor_meta = {"density_levels": args.density_levels, "key_style": args.key_style}
     else:
         manifest, prompts = generate_vt_multihop_probes(
             repo_root=ROOT,

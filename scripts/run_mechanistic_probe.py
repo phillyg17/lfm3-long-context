@@ -21,11 +21,13 @@ Hardened invariants (todo.md §8 & §11):
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import platform
 import subprocess
 import sys
 import time
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -147,6 +149,7 @@ def main() -> None:
     p.add_argument("--prefill-chunk", type=int, default=4096)
     p.add_argument("--top-k-heads", type=int, default=8)
     p.add_argument("--max-items", type=int, default=60)
+    p.add_argument("--lengths", type=int, nargs="+", default=None, help="Optional target_length filter")
     p.add_argument(
         "--variant-type",
         choices=["factorial", "short_evidence_control", "missing_evidence_control", "all"],
@@ -183,11 +186,15 @@ def main() -> None:
 
     items, prompt_map, ds_meta = load_custom_probe_dataset(dataset_dir)
     if args.variant_type == "all":
-        selected = items[: args.max_items]
+        filtered = list(items)
     else:
-        selected = [it for it in items if it.get("variant_type") == args.variant_type][: args.max_items]
+        filtered = [it for it in items if it.get("variant_type") == args.variant_type]
+    if args.lengths is not None:
+        len_set = set(int(x) for x in args.lengths)
+        filtered = [it for it in filtered if int(it.get("target_length", -1)) in len_set]
+    selected = filtered[: args.max_items]
     if not selected:
-        raise ValueError(f"No items found for variant_type={args.variant_type!r}")
+        raise ValueError(f"No items found for variant_type={args.variant_type!r}, lengths={args.lengths!r}")
 
     # Determine semantic-group partition for leakage-free frozen head selection
     unique_groups = list(dict.fromkeys(it["group_id"] for it in selected))
@@ -549,6 +556,7 @@ def main() -> None:
                 "task": it["task"],
                 "variant_type": it["variant_type"],
                 "target_length": it["target_length"],
+                "distractor_density_pct": it.get("distractor_density_pct"),
                 "num_distractors": it.get("num_distractors"),
                 "num_hops": it.get("num_hops"),
                 "expect_missing": bool(it.get("expect_missing", False)),
@@ -583,9 +591,67 @@ def main() -> None:
                 f"rotM={ranked[0]['margin_rot']},nopeM={ranked[0]['margin_nope']},g={ranked[0]['gate_val']:.2f}){p_str}",
                 flush=True,
             )
+            if runner.device.type == "cuda":
+                torch.cuda.empty_cache()
+            elif runner.device.type == "mps":
+                torch.mps.empty_cache()
+            gc.collect()
 
     patched = [r["patching"] for r in results if r["patching"] is not None]
     mh_patched = [x["multihop_decomposition"] for x in patched if "multihop_decomposition" in x]
+
+    by_cell_recs: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in results:
+        if r.get("distractor_density_pct") is not None:
+            ck = f"L{r['target_length']}_dens{r['distractor_density_pct']}"
+        elif r.get("num_distractors") is not None:
+            ck = f"L{r['target_length']}_d{r['num_distractors']}"
+        elif r.get("num_hops") is not None:
+            ck = f"L{r['target_length']}_h{r['num_hops']}"
+        else:
+            ck = f"L{r['target_length']}"
+        by_cell_recs[ck].append(r)
+
+    def _agg_cell_telemetry(recs: list[dict[str, Any]]) -> dict[str, Any]:
+        layers = sorted(recs[0]["layer_summary"].keys(), key=int)
+        per_layer: dict[str, Any] = {}
+        for l_str in layers:
+            vals = [r["layer_summary"][l_str] for r in recs if l_str in r["layer_summary"]]
+            rot_ms = [v["top_head_margin_rot"] for v in vals if v["top_head_margin_rot"] is not None]
+            nope_ms = [v["top_head_margin_nope"] for v in vals if v["top_head_margin_nope"] is not None]
+            per_layer[l_str] = {
+                "mean_max_evidence_mass": round(sum(v["max_evidence_mass"] for v in vals) / len(vals), 6),
+                "mean_distractor_mass": round(sum(v["mean_distractor_mass"] for v in vals) / len(vals), 6),
+                "mean_norm_entropy": round(sum(v["mean_norm_entropy"] for v in vals) / len(vals), 6),
+                "mean_gate": round(sum(v["mean_gate"] for v in vals) / len(vals), 6),
+                "mean_top_head_gate": round(sum(v["top_head_gate"] for v in vals) / len(vals), 6),
+                "mean_top_head_margin_rot": round(sum(rot_ms) / len(rot_ms), 4) if rot_ms else None,
+                "mean_top_head_margin_nope": round(sum(nope_ms) / len(nope_ms), 4) if nope_ms else None,
+            }
+        cell_patched = [r["patching"] for r in recs if r["patching"] is not None]
+        return {
+            "n_items": len(recs),
+            "n_patched": len(cell_patched),
+            "mean_prompt_tokens": round(sum(r["prompt_tokens"] for r in recs) / len(recs), 1),
+            "mean_clean_sum_logp": round(
+                sum(r["clean_answer_scores"][r["clean_target_string"]]["sum_logp"] for r in recs) / len(recs), 4
+            ),
+            "per_layer": per_layer,
+            "mean_rescue_delta": (
+                round(sum(p["rescue_delta"] for p in cell_patched) / len(cell_patched), 4) if cell_patched else None
+            ),
+            "mean_disrupt_delta": (
+                round(sum(p["disrupt_delta"] for p in cell_patched) / len(cell_patched), 4) if cell_patched else None
+            ),
+            "mean_irrel_pos_ctrl_delta": (
+                round(sum(p["irrel_pos_ctrl_delta"] for p in cell_patched) / len(cell_patched), 4) if cell_patched else None
+            ),
+            "mean_unrel_head_ctrl_delta": (
+                round(sum(p["unrel_head_ctrl_delta"] for p in cell_patched) / len(cell_patched), 4) if cell_patched else None
+            ),
+        }
+
+    by_cell_summary = {ck: _agg_cell_telemetry(recs) for ck, recs in sorted(by_cell_recs.items())}
 
     summary: dict[str, Any] = {
         "schema_version": "mechanistic_probe_v2",
@@ -601,6 +667,7 @@ def main() -> None:
         "n_search_items": len(search_telemetries),
         "n_patched": len(patched),
         "mechanistic_records_jsonl_sha256": sha256_file(records_path),
+        "by_cell_telemetry": by_cell_summary,
         "patching_aggregate": (
             {
                 "endpoint_metric": "full_answer_sum_logp_margin",

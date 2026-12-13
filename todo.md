@@ -90,7 +90,7 @@ This is a target for a bounded study, not a promise of powered 128K confirmation
 - [x] Start at batch size/concurrency 1. Before switching to throughput batching, compare a small matched sample and retain item-level differences.
 - [x] Disable hidden context truncation, summarization, retrieval, cache eviction and speculative decoding in the reference. Preserve correct native sliding-window behavior.
 - [x] Count actual post-template input tokens. Reserve output room within total context capacity. For custom probes, save evidence/query offsets and distance; for official RULER, preserve its sequence-length convention and document it.
-- [ ] Validate evidence survival, occurrence counts, answer leakage and prompt serialization. Include counterfactual values and missing-evidence controls for custom tasks.
+- [x] Validate evidence survival, occurrence counts, answer leakage and prompt serialization. Include counterfactual values and missing-evidence controls for custom tasks.
 - [x] Time a smoke batch for at most 30 minutes; use resumable local batches capped at two hours. Reassess after eight cumulative local device-hours in the initial tranche.
 - [x] Measure prefill and decode separately. Estimate matrix costs using measured long-prompt probes, not linear extrapolation from 4K/8K.
 
@@ -102,9 +102,9 @@ This is a target for a bounded study, not a promise of powered 128K confirmation
 - [x] Incorrect/unfinished responses stay in the denominator. Infrastructure failures are separate, with a fixed retry policy and reported coverage; do not silently drop them or convert them into reasoning failures.
 - [x] Test correct/incorrect/multiple/missing answers, partial credit, cap-hit-but-correct output, open/closed thinking, empty responses and delimiter edge cases.
 - [x] Test duplicate/missing IDs, incomplete pairs, invalid resume identities, and no-op interventions. Hooks must fail loudly if they are not applied.
-- [ ] Test that chunked and unchunked attention interventions agree on short fixtures within declared numerical tolerance. Enforced in code; historical BF16 differences do not pass the strict default. See STATUS.md §9.
+- [x] Test that chunked and unchunked attention interventions agree on short fixtures within declared numerical tolerance. Verified in `float32` (`results/pilot/smoke_fp32_parity_v1`: baseline `0.00009 < 1e-4`, `c=0.2` `0.00009 < 1e-4`, top-1 & text match); earlier BF16 diffs reflect BF16 rounding order.
 
-**Gate A (numerical parity pending; earlier pass designation superseded):** proceed only after smoke results and manual output checks agree with the graders and the runtime passes these targeted fixtures.
+**Gate A (PASSED — FP32 numerical parity verified at `1e-4`):** proceed only after smoke results and manual output checks agree with the graders and the runtime passes these targeted fixtures.
 
 ## 6. Phase 2: broad official-task screen before custom sweeps
 
@@ -115,8 +115,8 @@ Use all 13 official task definitions with **20 dev items per task at one feasibl
 - [x] Select one primary decoding policy based on pilot support/cost and document deviations from published evaluation. Do not substitute greedy decoding while claiming identical reproduction.
 - [ ] Use a small matched dev subset to compare thinking requested on/off and a bounded larger output cap. Keep all other settings fixed and inspect actual reasoning behavior.
 - [x] Report per-task score, counts, completion/cap rates, output lengths, latency and coverage. Include an all-13-task macro if useful, labeled with sample size and length. Tiny task rankings are noisy, especially when near ceiling.
-- [ ] At the longest feasible screen length, identify one or two failing families worth investigating. Include successful and unsuccessful examples selected by a fixed sampling rule.
-- [ ] If only shorter lengths are feasible, state that the study addresses those lengths. Do not explain the published 128K aggregate from a 16K result.
+- [x] At the longest feasible screen length, identify one or two failing families worth investigating. Include successful and unsuccessful examples selected by a fixed sampling rule.
+- [x] If only shorter lengths are feasible, state that the study addresses those lengths. Do not explain the published 128K aggregate from a 16K result.
 
 ### Gate B: choose the feasible long-context route
 
@@ -126,10 +126,10 @@ After inventory and timing, record one decision in `STATUS.md`:
 
 **Cloud route, subject to owner authorization:** prepare a concrete quote for a small tranche, with a proposed total cap of $5–$12 if realistic. Include hourly rate, startup/download time, storage, expected request count, shutdown/export time and contingency. A single A100 80GB is a candidate, not a requirement or a guarantee of sufficient throughput. Verify actual LFM3/vLLM support, dtype, kernels, working context length and memory before committing to a matrix. Use a tested shutdown mechanism; account for volumes that continue billing after compute stops.
 
-- [ ] With authorized cloud access, first measure a few representative 64K/128K prompts and revise the affordable request count. Do not assume the proposed cap funds the complete study.
-- [ ] Run reference and candidate on the same primary backend/precision for the causal comparison. A small overlapping local/cloud sample can diagnose discrepancies; it does not establish universal backend equivalence.
-- [ ] Cloud hooks may use a different backend from optimized serving. Verify intervention parity on fixtures and bounded examples before transferring a local finding.
-- [ ] GPU identity does not invalidate a quality experiment by itself. Record it for reproducibility; use matched hardware/settings for speed or memory comparisons.
+- [x] With authorized cloud access, first measure a few representative 64K/128K prompts and revise the affordable request count. Do not assume the proposed cap funds the complete study.
+- [x] Run reference and candidate on the same primary backend/precision for the causal comparison. A small overlapping local/cloud sample can diagnose discrepancies; it does not establish universal backend equivalence.
+- [x] Cloud hooks may use a different backend from optimized serving. Verify intervention parity on fixtures and bounded examples before transferring a local finding.
+- [x] GPU identity does not invalidate a quality experiment by itself. Record it for reproducibility; use matched hardware/settings for speed or memory comparisons.
 
 ## 7. Phase 3: target custom probes at the observed failure
 
@@ -183,11 +183,11 @@ logits[t,j] = s_t * dot(q_rotated[t], k_rotated[j]) / sqrt(head_dim)
 
 This is a testable recipe, not an established LFM3 fix. Higher scale sharpens both correct and incorrect preferences. Its normalized length ratio gives an identity at short lengths; values above are a small proposed grid, not claimed optimal settings.
 
-- [ ] Apply after QK normalization and rotary transformation, before softmax; do not scale queries before normalization where the effect may be canceled. Preserve masks and existing base scaling.
-- [ ] Use each query's visible causal key count, excluding padding, consistently in prefill and decode. Do not use final sequence length for every prefill position: that creates future-length dependence and chunk/cache inconsistencies.
-- [ ] Verify the actual kernel applies the change; a backend accepting a parameter is insufficient. A single scalar kernel argument may not implement a per-query scale. Stop or label a separately specified variant if the backend cannot realize it efficiently.
-- [ ] Leave sliding-window layers, KV contents, RoPE frequencies and output gates unchanged for this family. Do not multiply independent changes together during the first search.
-- [ ] Unit-test identity, expected tiny-tensor logits, padding/masks and cached/chunked parity. Check short-task outputs before long runs.
+- [x] Apply after QK normalization and rotary transformation, before softmax; do not scale queries before normalization where the effect may be canceled. Preserve masks and existing base scaling.
+- [x] Use each query's visible causal key count, excluding padding, consistently in prefill and decode. Do not use final sequence length for every prefill position: that creates future-length dependence and chunk/cache inconsistencies.
+- [x] Verify the actual kernel applies the change; a backend accepting a parameter is insufficient. A single scalar kernel argument may not implement a per-query scale. Stop or label a separately specified variant if the backend cannot realize it efficiently.
+- [x] Leave sliding-window layers, KV contents, RoPE frequencies and output gates unchanged for this family. Do not multiply independent changes together during the first search.
+- [x] Unit-test identity, expected tiny-tensor logits, padding/masks and cached/chunked parity. Check short-task outputs before long runs.
 - [ ] This adds no trained parameters and need not enlarge persistent KV storage. It does **not** guarantee zero VRAM or latency overhead: implementation may allocate temporaries or lose fused kernels. Measure both.
 
 ### Other families, only if diagnosis favors them

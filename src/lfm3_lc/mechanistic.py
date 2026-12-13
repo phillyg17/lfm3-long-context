@@ -74,8 +74,20 @@ def decompose_qk_logits(
 
     q_f = q_vec.float()
     k_f = k_mat.float()
-    logits_rot = torch.einsum("hd,hkd->hk", q_f[:, rot_idx], k_f[:, :, rot_idx]) * float(scaling)
-    logits_nope = torch.einsum("hd,hkd->hk", q_f[:, nope_idx], k_f[:, :, nope_idx]) * float(scaling)
+    num_q_heads = int(q_f.shape[0])
+    num_k_heads = int(k_f.shape[0])
+    if num_q_heads == num_k_heads:
+        logits_rot = torch.einsum("hd,hkd->hk", q_f[:, rot_idx], k_f[:, :, rot_idx]) * float(scaling)
+        logits_nope = torch.einsum("hd,hkd->hk", q_f[:, nope_idx], k_f[:, :, nope_idx]) * float(scaling)
+    elif num_q_heads % num_k_heads == 0:
+        # Memory-efficient GQA decomposition (avoids materializing 4x repeated float32 KV at 64K/128K)
+        g = num_q_heads // num_k_heads
+        q_rot = q_f[:, rot_idx].view(num_k_heads, g, -1)
+        q_nope = q_f[:, nope_idx].view(num_k_heads, g, -1)
+        logits_rot = torch.einsum("kgd,knd->kgn", q_rot, k_f[:, :, rot_idx]).reshape(num_q_heads, -1) * float(scaling)
+        logits_nope = torch.einsum("kgd,knd->kgn", q_nope, k_f[:, :, nope_idx]).reshape(num_q_heads, -1) * float(scaling)
+    else:
+        raise ValueError(f"Incompatible Q/K head counts: {num_q_heads} vs {num_k_heads}")
     logits_total = logits_rot + logits_nope
     return logits_total, logits_rot, logits_nope
 
@@ -126,20 +138,42 @@ def select_irrelevant_position(
     hi_bound = (int(query_span[0]) - margin) if query_span is not None else (prompt_len - max(margin, 16))
     hi_bound = min(hi_bound, prompt_len - 2)
 
-    valid: list[int] = []
-    for pos in range(lo_bound, hi_bound):
-        if any(a <= pos < b for a, b in forbidden):
-            continue
-        valid.append(pos)
+    # O(M log M) interval merge so dense 64K/128K prompts with 2,000+ distractor spans run in <1 ms
+    clipped = sorted((max(lo_bound, a), min(hi_bound, b)) for a, b in forbidden if b > lo_bound and a < hi_bound)
+    merged: list[tuple[int, int]] = []
+    for a, b in clipped:
+        if merged and a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
 
-    if not valid:
+    # Build allowed intervals [cur, a) inside [lo_bound, hi_bound)
+    allowed_intervals: list[tuple[int, int]] = []
+    cur = lo_bound
+    for a, b in merged:
+        if a > cur:
+            allowed_intervals.append((cur, a))
+        cur = max(cur, b)
+    if cur < hi_bound:
+        allowed_intervals.append((cur, hi_bound))
+
+    if not allowed_intervals:
         raise ValueError(
             f"No valid non-overlapping irrelevant position found in [{lo_bound}, {hi_bound}) "
             f"(prompt_len={prompt_len}, first_diff={first_diff_token_pos}, n_forbidden={len(forbidden)})"
         )
 
     target_mid = (lo_bound + hi_bound) // 2
-    chosen = min(valid, key=lambda p: (abs(p - target_mid), p))
+    best_pos: int | None = None
+    best_key: tuple[int, int] | None = None
+    for a, b in allowed_intervals:
+        cand = min(max(target_mid, a), b - 1)
+        key = (abs(cand - target_mid), cand)
+        if best_key is None or key < best_key:
+            best_key = key
+            best_pos = cand
+    assert best_pos is not None
+    chosen = int(best_pos)
 
     if raw_special:
         min_dist = min(
@@ -366,8 +400,6 @@ def global_layer_probe_and_patch_context(
                         continue
                     q_vec = query_states[0, :, q_local, :]  # (H, D)
                     k_causal = key_states[0, :, : abs_pos + 1, :]  # (KV_H, K, D)
-                    if n_rep > 1:
-                        k_causal = k_causal.repeat_interleave(n_rep, dim=0)
                     lt, lr, ln = decompose_qk_logits(
                         q_vec, k_causal, attn_module.scaling, partial_rotary_factor=partial_rope
                     )
