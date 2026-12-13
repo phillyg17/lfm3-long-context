@@ -1,0 +1,117 @@
+{
+  "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+  "capability": [
+    12,
+    0
+  ],
+  "triton_avail": null,
+  "lfm3_conv_active": true,
+  "parity": {
+    "vocab_size": 128000,
+    "full_vocab_max_abs_logit_diff": 0.0,
+    "full_vocab_mean_abs_logit_diff": 0.0,
+    "top1_token_unhooked": 32838,
+    "top1_token_hooked": 32838,
+    "top1_match": true,
+    "tolerance": 0.0001,
+    "passed": true
+  },
+  "rows": [
+    {
+      "target_len": 16384,
+      "input_tokens": 16128,
+      "chunk": 4096,
+      "prefill_s": 0.6971,
+      "prefill_tps": 23134.9,
+      "decode_toks": 2,
+      "decode_tps": 33.19,
+      "cuda_peak_alloc_mb": 3929.8,
+      "cuda_peak_res_mb": 4156.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 16384,
+      "input_tokens": 16128,
+      "chunk": 16384,
+      "prefill_s": 0.8652,
+      "prefill_tps": 18641.1,
+      "decode_toks": 2,
+      "decode_tps": 31.81,
+      "cuda_peak_alloc_mb": 4871.6,
+      "cuda_peak_res_mb": 5428.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 65536,
+      "input_tokens": 64611,
+      "chunk": 4096,
+      "prefill_s": 4.6714,
+      "prefill_tps": 13831.1,
+      "decode_toks": 2,
+      "decode_tps": 31.88,
+      "cuda_peak_alloc_mb": 5640.6,
+      "cuda_peak_res_mb": 7828.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 65536,
+      "input_tokens": 64611,
+      "chunk": 16384,
+      "prefill_s": 6.0071,
+      "prefill_tps": 10755.8,
+      "decode_toks": 2,
+      "decode_tps": 30.89,
+      "cuda_peak_alloc_mb": 9971.2,
+      "cuda_peak_res_mb": 13076.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 65536,
+      "input_tokens": 64611,
+      "chunk": 32768,
+      "prefill_s": 6.8824,
+      "prefill_tps": 9387.8,
+      "decode_toks": 2,
+      "decode_tps": 31.09,
+      "cuda_peak_alloc_mb": 16191.2,
+      "cuda_peak_res_mb": 17896.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 131072,
+      "input_tokens": 129808,
+      "chunk": 4096,
+      "prefill_s": 14.4328,
+      "prefill_tps": 8994.0,
+      "decode_toks": 2,
+      "decode_tps": 32.12,
+      "cuda_peak_alloc_mb": 7410.7,
+      "cuda_peak_res_mb": 19862.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 131072,
+      "input_tokens": 129808,
+      "chunk": 16384,
+      "prefill_s": 17.1223,
+      "prefill_tps": 7581.2,
+      "decode_toks": 2,
+      "decode_tps": 31.02,
+      "cuda_peak_alloc_mb": 12135.6,
+      "cuda_peak_res_mb": 24272.0,
+      "hit_answer": true
+    },
+    {
+      "target_len": 131072,
+      "input_tokens": 129808,
+      "chunk": 32768,
+      "prefill_s": 19.6637,
+      "prefill_tps": 6601.4,
+      "decode_toks": 2,
+      "decode_tps": 31.46,
+      "cuda_peak_alloc_mb": 19445.8,
+      "cuda_peak_res_mb": 27752.0,
+      "hit_answer": true
+    }
+  ]
+}

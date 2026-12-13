@@ -1,8 +1,8 @@
 # Study Status, Budget, and Decisions (`STATUS.md`)
 
-**Last Updated:** 2026-12-12  
+**Last Updated:** 2026-12-13  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **Gate C Behavioral Dissociation Established at `4K–16K` (Two-Sided Thinking/Scratchpad Pathology, NOT Retrieval Forgetting at `<=16K`) — Ready for Gate B Resource & Scope Decision**
+**Current Gate:** **Gate B Cloud Escalation (`64K` & `128K` 13-Task Official RULER Screens) Complete on RTX PRO 4500 Blackwell — Sharp Dense-Distractor Interference Cliff Isolated (`niah_multikey_3: 90% -> 0%`, `niah_multikey_2: 100% -> 80% -> 40%`, `cwe: 50% -> 3% -> 0%`); Ready for Phase 4 Mechanistic Attribution & Phase 5 Global-Layer Attention-Logit Scaling**
 
 ---
 
@@ -87,7 +87,32 @@
 | `L16384_h4` | `50.0%` / `0%` / `100%` / `42.5%` | `0%` / `0%` | `0.0%` / `0/5` | **`5/5 (100%)`** / `1/5` |
 | `L4096_missing_ctrl` | `70.0%` / `70%` / — / — | `0%` / `10%` | `0.0%` / `0/5` | — / `4/5` |
 
-- **Gate C Conclusion (at `4K–16K`):** We have established a **sharp, reproducible two-sided thinking-control dissociation** (NOT retrieval forgetting at `<=16K`): under `think=on`, `LFM3-1.7B` retrieves `100%` of the multi-hop chain inside `<think>` and then fails via `<think>` non-termination / verbatim haystack copying (`85%` cap hit); under `think=off`, haystack copying vanishes but haystack length suppresses scratchpad computation (`spurious_think` `100% -> 0%`), collapsing 4-hop exact match from `80% -> 0%` while root retrieval stays `100%`. Whether true retrieval forgetting / attention diffusion emerges at **`32K–64K`** (local) or **`64K–128K`** (RunPod) is the direct Gate B question.
+- **Gate C Conclusion (at `4K–16K`):** We have established a **sharp, reproducible two-sided thinking-control dissociation** (NOT retrieval forgetting at `<=16K`): under `think=on`, `LFM3-1.7B` retrieves `100%` of the multi-hop chain inside `<think>` and then fails via `<think>` non-termination / verbatim haystack copying (`85%` cap hit); under `think=off`, haystack copying vanishes but haystack length suppresses scratchpad computation (`spurious_think` `100% -> 0%`), collapsing 4-hop exact match from `80% -> 0%` while root retrieval stays `100%`.
+
+### 4E. Gate B Cloud Escalation — `64K` & `128K` 13-Task Official RULER (`think=off`, RTX PRO 4500 Blackwell CUDA BF16)
+- **Hardware & Runtime:** RunPod `NVIDIA RTX PRO 4500 Blackwell` (`32 GB` GDDR7, `sm_120`, `torch 2.15.0+cu132`, `CUDA 13.2`, `sdpa`, Triton `lfm3_conv_active=True`, full-vocab hook parity = `0.0` across all `128,000` logits; `results/pilot/cuda_bench_v1/bench.json`).
+- **Measured CUDA BF16 throughput (`ch=4096`, `logits_to_keep=1`):** Prefill `23,135 tok/s` (`16K`, `0.70s`), `13,831 tok/s` (`64K`, `4.67s`), `8,994 tok/s` (`128K`, `14.43s`); eager `batch=1` decode `~32–36 tok/s` (Python launch-bound). Peak CUDA allocated VRAM: `5.97 GB` (`64K`) and `8.51 GB` (`128K`).
+- **Artifacts (SHA256-verified locally):**
+  - `results/dev/ruler_64k_think_off_cuda_v1` (`13 tasks × 10 = 130` items, `max_new=2048`, `29.2 min`): **Macro Official = `73.62%`** | **Macro Strict = `72.85%`**
+  - `results/dev/ruler_128k_think_off_cuda_v1` (`13 tasks × 10 = 130` items, `max_new=512`, `39.3 min`): **Macro Official = `67.95%`** | **Macro Strict = `66.15%`**
+
+| Task (`n=10/task` at `64K`/`128K`, `think=off`) | `16K` Ref (`n=20` on / `n=10` off) | `64K` (`max=2048`) Off / Str | `128K` (`max=512`) Off / Str | Observed Failure Mechanism at `64K–128K` |
+| :--- | :---: | :---: | :---: | :--- |
+| `niah_single_1` | `100.0%` (on) | `100.0%` / `100.0%` | **`100.0%`** / `100.0%` | Ceiling through `128K` (`3` tok) |
+| `niah_single_2` | `95.0%` (on) | `100.0%` / `100.0%` | **`100.0%`** / `100.0%` | Ceiling through `128K` (`3` tok) |
+| `niah_single_3` | `100.0%` (off) | `100.0%` / `100.0%` | **`100.0%`** / `100.0%` | Ceiling through `128K` |
+| `niah_multikey_1` | `95.0%` (on) | `100.0%` / `100.0%` | **`100.0%`** / `100.0%` | Ceiling through `128K` (prose haystack) |
+| **`niah_multikey_2`** | `100.0%` (on) | **`80.0%`** / `80.0%` | **`40.0%`** / `40.0%` | **Dense competing key-value interference** (`0%` cap; emits wrong distractor number) |
+| **`niah_multikey_3`** | `90.0%` (on) | **`0.0%`** / `0.0%` | **`0.0%`** / `0.0%` | **Total dense UUID-key interference collapse** (`~1K–2K` competing UUIDs; emits distractor UUID or washes out) |
+| `niah_multivalue` | `100.0%` (off) | `100.0%` / `100.0%` | **`100.0%`** / `100.0%` | Ceiling through `128K` |
+| `niah_multiquery` | `93.75%` (on) | `100.0%` / `100.0%` | **`100.0%`** / `100.0%` | Ceiling through `128K` |
+| `vt` | `50.0%` (off) / `60%` (on) | `94.0%` / `94.0%` | **`90.0%`** / `90.0%` | Strong at `64K–128K` (`0%` cap) |
+| **`cwe`** | `50.0%` (off) | **`3.0%`** / `3.0%` | **`0.0%`** / `0.0%` | **Total global frequency-aggregation collapse** |
+| `fwe` | `60.0%` (off) | `40.0%` / `40.0%` | `63.3%` / `50.0%` | Partial aggregation + spurious `<think>` |
+| **`qa_1`** | `70.0%` (on) | **`60.0%`** / `50.0%` | **`50.0%`** / `40.0%` | Gradual multi-doc retrieval degradation |
+| **`qa_2`** | `70.0%` (off) | **`80.0%`** / `80.0%` | **`40.0%`** / `40.0%` | Sharp `64K -> 128K` multi-hop QA drop (`30%` cap at `512`) |
+
+- **Diagnostic Synthesis (`16K → 64K → 128K`):** Every prose-haystack NIAH task (`niah_single_1/2/3`, `niah_multikey_1`, `niah_multivalue`, `niah_multiquery`) stays at **`100.0%` all the way to `128K`** once `<think>` loops are removed! The entire `128K` degradation (`67.95%`, closely tracking Liquid AI's published `65.56%` aggregate on a small `n=10/task` diagnostic subset) is driven specifically by **dense competing-key interference (`niah_multikey_2`: `100% -> 80% -> 40%`; `niah_multikey_3`: `90% -> 0% -> 0%`)**, **global frequency aggregation (`cwe`: `50% -> 3% -> 0%`)**, and **multi-doc QA (`qa_1/qa_2`: `70% -> 50%/40%`)**. This cleanly motivates **Phase 4** 6-global-layer attention/partial-RoPE/gate attribution on dense key-value interference and **Phase 5** training-free causal-position global attention-logit scaling (`c in {0, 0.05, 0.10, 0.20}`, `L0 = 8192`).
 
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
@@ -104,8 +129,8 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
   7. Fixed custom exact-retrieval & multi-hop grader (`scoring.py`, `custom_strict_completion_v2`): explicit `Answer:`/`\boxed{}`/last-line extraction, strict alphanumeric boundary matching, multiple-conflicting-guess rejection, missing-evidence fabrication rejection, and multi-hop set precision/recall/F1 + root vs. downstream-hop breakdown.
 
 ## 6. Budget & Compute Used So Far
-- **Paid compute / APIs spent:** **`$0.00`**
-- **Local M1 Max compute used:** **`5.26` device-hours** (`0.08h` Gate A + `3.11h` 16K `think=on` + `0.33h` 16K `think=off` 512-cap + `0.45h` 16K `think=off` 2048-cap + `0.25h` VT 512-cap + `0.39h` VT `think=off` 2048-cap + `0.62h` VT `think=on` 2048-cap + `0.03h` pilot smokes; **`2.74` hrs remaining** in initial 8-hour local tranche).
+- **Local M1 Max compute used:** **`5.26` device-hours** (`2.74` hrs remaining in initial 8-hour local tranche).
+- **RunPod RTX PRO 4500 Blackwell compute used (Tranche 1 — `64K` & `128K` 13-task screens):** **`~1.5` pod-hours** (`~18 min` bootstrap/bench + `29.2 min` `64K` screen + `39.3 min` `128K` screen; **~$1.10–$2.25** depending on tier; pod terminated after exporting all artifacts locally).
 
 ## 7. Next Steps & Gate B Options (Awaiting Owner Direction)
 Before Phase 4 attribution or Phase 5 intervention:

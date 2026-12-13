@@ -1,0 +1,132 @@
+{
+  "created_at_utc": "2026-12-13T05:58:47.433279+00:00",
+  "git_head_sha": "unknown",
+  "command": "scripts/run_ruler_screen.py --dataset-dir data/ruler/dev_64k --out-dir results/dev/ruler_64k_think_off_cuda_v1 --device cuda --dtype bfloat16 --attn-impl sdpa --prefill-chunk 4096 --limit-per-task 10 --no-enable-thinking --max-new-tokens 2048 --temperature 0.6 --top-p 0.95 --seed 42",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "torch_version": "2.15.0+cu132",
+  "device": "cuda",
+  "checkpoint": {
+    "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+    "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+    "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+    "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+    "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+    "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+    "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+    "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+    "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5"
+  },
+  "dataset_meta": {
+    "created_at_utc": "2026-12-13T05:51:45.978669+00:00",
+    "partition": "dev",
+    "role": "primary",
+    "max_seq_length": 65536,
+    "num_samples_per_task": 20,
+    "total_items": 260,
+    "tasks": [
+      "niah_single_1",
+      "niah_single_2",
+      "niah_single_3",
+      "niah_multikey_1",
+      "niah_multikey_2",
+      "niah_multikey_3",
+      "niah_multivalue",
+      "niah_multiquery",
+      "vt",
+      "cwe",
+      "fwe",
+      "qa_1",
+      "qa_2"
+    ],
+    "seed_table": {
+      "niah_single_1": 20000,
+      "niah_single_2": 20100,
+      "niah_single_3": 20200,
+      "niah_multikey_1": 20300,
+      "niah_multikey_2": 20400,
+      "niah_multikey_3": 20500,
+      "niah_multivalue": 20600,
+      "niah_multiquery": 20700,
+      "vt": 20800,
+      "cwe": 20900,
+      "fwe": 21000,
+      "qa_1": 21100,
+      "qa_2": 21200
+    },
+    "qa_pre_samples": {
+      "qa_1": 100,
+      "qa_2": 100
+    },
+    "official_ruler_commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+    "tokenizer_path": "/workspace/lfm3_long_context/models/LFM3-1.7B",
+    "items_manifest_sha256": "c6010990666a393213d987400cf13083170c4615d982bbb2a38372af241a20d0",
+    "prompts_gz_sha256": "d05f554d3a0abeef63da718037ceb56f201fd462ff0dd2eb5a77428de37be4d4"
+  },
+  "selected_item_count": 130,
+  "selected_tasks": [
+    "cwe",
+    "fwe",
+    "niah_multikey_1",
+    "niah_multikey_2",
+    "niah_multikey_3",
+    "niah_multiquery",
+    "niah_multivalue",
+    "niah_single_1",
+    "niah_single_2",
+    "niah_single_3",
+    "qa_1",
+    "qa_2",
+    "vt"
+  ],
+  "binding": {
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/custom_probes.py": "ae5ada296a7f85f1cde1e5c69ad7f1c9ebfd1b3dd476058ebbb2653bf56402e3",
+        "src/lfm3_lc/mechanistic.py": "81361da555302d0e39e0a875784fdb66390bf964491261f4bcf803e83fc71be5",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/ruler_adapter.py": "db6c992abe1f5e91585860f68ee425cdd7bdd9c49ce24cf561ae20af3728566a",
+        "src/lfm3_lc/runner.py": "25fca11689c3e09dafd63d5358414477e218ef585e151ed50d737338963a4557",
+        "src/lfm3_lc/scoring.py": "9b6d1974fee842c51e868174d1645424bdaa1348b2f1ebb1b29e2540deb73bdf",
+        "scripts/run_ruler_screen.py": "4c5773f635ee0dd12d884021ca68f467318323039cc3870f93d8af919a6311a6"
+      },
+      "device": "cuda",
+      "host": "861947321a3f",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "packages": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+        "cuda_version": "13.2",
+        "capability": [
+          12,
+          0
+        ]
+      }
+    },
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "dataset_items_manifest_sha256": "c6010990666a393213d987400cf13083170c4615d982bbb2a38372af241a20d0",
+    "dataset_prompts_gz_sha256": "d05f554d3a0abeef63da718037ceb56f201fd462ff0dd2eb5a77428de37be4d4",
+    "selected_items_sha256": "7b032462bf6a31346359fbb6da1dd6a834df24ad4287e15320543b13c4b1a71b",
+    "enable_thinking": false,
+    "max_new_tokens": 2048,
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": 42,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "intervention_mode": "none",
+    "logit_scale_c": 0.0,
+    "logit_scale_l0": 8192
+  }
+}
