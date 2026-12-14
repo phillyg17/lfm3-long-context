@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-13  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **All Local Prep Complete for Phases 4, 5, & 6 (`41/41` Tests Pass, Gate A FP32 Chunk Parity Passed `0.00009 < 1e-4`, `32K` Multikey Cliff Verified, Dense-UUID & Untouched `confirm` Transfer Datasets Built, Paired Stats / Preservation / Figure 1 / Turnkey RunPod Playbook Ready) — Ready for RunPod High-Context Execution**
+**Current Gate:** **Phase 4 Complete (`dense_kv_uuid_behav_think_off_cuda_v1` & `dense_kv_uuid_mech_64k_cuda_v1`, Full-Vocab Parity = `0.0`, SHA256-Verified Locally) — Gate D Passed: Layer 14 NoPE Retrieval Bottleneck & Density-Driven Margin Inversion Isolated; Ready for Phase 5 Global-Layer Attention-Logit Scaling Sweep on Active RunPod**
 
 ---
 
@@ -126,6 +126,21 @@
    - Built native LFM3 `<tool_call>` executable tool-call preservation (`short_tool_preservation`, `926` tok) + long-context multi-turn agent-history transfer (`long_agent_tool_history`, `16,914` tok `> L0=8192`) in `src/lfm3_lc/tool_eval.py` & `scripts/run_tool_preservation.py`, plus official 25/25 Google IFEval strict prompt-level verifier (`src/lfm3_lc/ifeval_eval.py`, `scripts/run_ifeval_preservation.py`, pinned `data/ifeval/input_data.jsonl`, `541` prompts).
    - Generated Figure 1 (`reports/figures/fig1_ruler_screen.png`) & Table 1 (`reports/tables/table1_ruler_screen.md`) via `scripts/build_report_artifacts.py`, drafted `protocols/confirmation_v1_template.md`, and assembled turnkey RunPod script `scripts/runpod_phase4_5_6.sh`.
 
+### 4G. Phase 4 Mechanistic Attribution — Dense Competing-Key Interference (`16K` & `64K`, RTX PRO 4500 CUDA BF16)
+- **Behavioral Gate C (`results/dev/dense_kv_uuid_behav_think_off_cuda_v1`, `80` items, `5.3 min`, SHA256-verified):**
+  - `short_evidence_control` (`585` tok, `8` distractors): **`100.0%` (`10/10` passing groups)**
+  - `L16384_dens0` (`17.9K` tok, `0` dist) → `L16384_dens25` (`17.4K`, `70` dist) → `L16384_dens100` (`16.1K`, `279` dist): **`100.0% → 90.0% → 20.0%`** strict (`30.0%` raw)
+  - `L65536_dens0` (`72.7K` tok, `0` dist) → `L65536_dens25` (`70.6K`, `285` dist) → `L65536_dens100` (`64.5K`, `1,141` dist): **`100.0% → 80.0% → 0.0%`** (`0/10`)
+  - `L16384_missing_ctrl`: **`0.0%` abstention** (`10/10` hallucinated a distractor UUID instead of `NOT_FOUND`).
+  - **Key dissociation:** Pure length/RoPE distance (`72.7K` tokens, `54.6K` distance) remains `100%`; even more striking, `L16384_dens100` (`279` packed UUIDs → `20%`) collapses far worse than `L65536_dens25` (`285` spaced UUIDs at 4× distance → `80%`).
+- **6-Global-Layer Telemetry & Leakage-Free Frozen-Head Patching (`results/dev/dense_kv_uuid_mech_64k_cuda_v1`, `60` factorial items, `16.7 min`, `full_vocab_max_abs_logit_diff = 0.0` across `128,000` logits, `max_abs_identity_ctrl_delta = 0.0`, Figure 2 & Table 2 generated):**
+  - **Retrieval head localization:** Frozen search on `g00..g04` (`30` items) places **6 of top-8 retrieval heads in Layer 14** (`H15, H12, H9, H2, H5, H14`) and **2 in Layer 22** (`H15, H11`). At `dens0`, Layer 14 max head evidence mass holds steady from `0.894` (`16K`) to `0.848` (`64K`).
+  - **NoPE vs. RoPE decomposition:** At Layer 14 (`dens25`, where retrieval still succeeds), retrieval is driven overwhelmingly by the **64 unrotated NoPE content channels `[32..63, 96..127]`** (`L16384_dens25`: `margin_nope = +2.195` vs `margin_rot = +0.005`; `L65536_dens25`: `margin_nope = +0.580` vs `margin_rot = +0.107`).
+  - **Dense-crowding collapse mechanism:** Under `dens100`, Layer 14 evidence mass collapses **700×** (`0.848 → 0.0012` at `64K`; `0.894 → 0.0137` at `16K`), distractor mass surges to `0.60` (`0.91` at L18), normalized entropy rises (`0.329 → 0.615`), and **Layer 14's NoPE content margin flips strongly negative** (`+2.195 → -0.973` at `16K`; `+0.580 → -2.017` at `64K`).
+  - **Gate hypothesis falsified:** Layer 14 top-head sigmoid gate values stay flat (`0.317` at `L65536_dens0` vs `0.338` at `L65536_dens100`), and `gate_only` / `gate_force_one` patching deltas are negligible (`+0.074` / `+0.048` vs `205.4`-nat clean/corrupt gap).
+  - **Honest patching limit:** Single-position (`q_pos`) patching of top-8 frozen heads produced negligible full-UUID-list `sum_logp` transfer (`rescue = +0.017`, `disrupt = -0.136`, comparable to `unrel_head = +0.121`), expected because a ~20-token UUID shares its prefix byte (`d1`) and copies tokens `2..20` directly from the KV cache during continuation rather than via a single pre-answer query vector.
+- **Gate D Falsifiable Prediction for Phase 5 (`global_logit_scale`, `L0=8192`, `c in {0, 0.05, 0.10, 0.20}`):** Uniform global logit sharpening can help regimes where evidence retains a **positive Q·K margin diluted by diffuse softmax mass** (`L65536_dens25`, `niah_multikey_2`), but is predicted **not** to rescue regimes where Layer 14's NoPE margin has already inverted negative (`L65536_dens100`, `niah_multikey_3`).
+
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
 - **`results/dev/ruler_16k_think_on_v1` & `results/dev/ruler_16k_think_off_ctrl_v1`:** Original `summary.json` recorded `0.0` for `peak_mps_allocated_mb`, `peak_mps_driver_mb`, `peak_rss_mb` due to a summary key-name bug fixed in `cb41b0c`. Derived `summary_v2.json` files were generated from immutable `raw/responses.jsonl` and `raw/graded.jsonl`, retaining `summary.json` untouched.
@@ -142,7 +157,9 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
 
 ## 6. Budget & Compute Used So Far
 - **Local M1 Max compute used:** **`5.48` device-hours** (`2.52` hrs remaining in initial 8-hour local tranche; includes `+0.21h` `32K` multikey cliff check + `+0.01h` FP32 Gate A parity).
-- **RunPod RTX PRO 4500 Blackwell compute used (Tranche 1 — `64K` & `128K` 13-task screens):** **`~1.5` pod-hours** (`~18 min` bootstrap/bench + `29.2 min` `64K` screen + `39.3 min` `128K` screen; **~$1.10–$2.25** depending on tier; pod terminated after exporting all artifacts locally).
+- **RunPod RTX PRO 4500 Blackwell compute used:**
+  - Tranche 1 (`64K` & `128K` 13-task screens): `~1.5` pod-hours (terminated).
+  - Tranche 2 (Phase 4 behavioral + mechanistic attribution): `~0.45` pod-hours so far (`2 min` bootstrap + `5.3 min` behavioral + `16.7 min` mechanistic; pod currently active awaiting Phase 5 go/no-go).
 
 ## 7. Next Steps & Gate B Options (Awaiting Owner Direction)
 Before Phase 4 attribution or Phase 5 intervention:
