@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-13  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **Phase 4 Complete (`dense_kv_uuid_behav_think_off_cuda_v1` & `dense_kv_uuid_mech_64k_cuda_v1`, Full-Vocab Parity = `0.0`, SHA256-Verified Locally) — Gate D Passed: Layer 14 NoPE Retrieval Bottleneck & Density-Driven Margin Inversion Isolated; Ready for Phase 5 Global-Layer Attention-Logit Scaling Sweep on Active RunPod**
+**Current Gate:** **Phase 5 Dev Sweep Complete (`64K` & `128K`, SHA256-Verified Locally) — Gate E Winner Selected: `global_logit_scale` (`c = 0.10`, `L0 = 8192`, global layers `[2, 6, 10, 14, 18, 22]` only; `+9.0 pp` at `64K` `[+0.6, +17.8]` and `+8.4 pp` at `128K` `[+2.2, +16.2]`, `0%` prefill & `0 MB` VRAM overhead); Ready to Lock `protocols/confirmation_v1.md` & Run Phase 6 on Active RunPod**
 
 ---
 
@@ -141,6 +141,21 @@
   - **Honest patching limit:** Single-position (`q_pos`) patching of top-8 frozen heads produced negligible full-UUID-list `sum_logp` transfer (`rescue = +0.017`, `disrupt = -0.136`, comparable to `unrel_head = +0.121`), expected because a ~20-token UUID shares its prefix byte (`d1`) and copies tokens `2..20` directly from the KV cache during continuation rather than via a single pre-answer query vector.
 - **Gate D Falsifiable Prediction for Phase 5 (`global_logit_scale`, `L0=8192`, `c in {0, 0.05, 0.10, 0.20}`):** Uniform global logit sharpening can help regimes where evidence retains a **positive Q·K margin diluted by diffuse softmax mass** (`L65536_dens25`, `niah_multikey_2`), but is predicted **not** to rescue regimes where Layer 14's NoPE margin has already inverted negative (`L65536_dens100`, `niah_multikey_3`).
 
+### 4H. Phase 5 Dev Sweep — Global-Layer Causal Attention-Logit Scaling (`64K` & `128K`, RTX PRO 4500 CUDA BF16)
+- **Evaluated family:** `global_logit_scale` (`s_t = min(1.5, 1 + c * ln(max(1, N_t / 8192)))`, applied ONLY on global layers `[2, 6, 10, 14, 18, 22]` after QK-norm & RoPE, before softmax; `c in {0, 0.05, 0.10, 0.20}`; `5` failing RULER tasks × `10` dev items = `50` items/length, `think=off`, `max_new=512`, `temp=0.6`, `top_p=0.95`, `seed=42`, `ch=4096`).
+- **Artifacts (all SHA256-verified locally):**
+  - `64K`: `results/dev/p5_64k_{c0_baseline,c0p05,c0p10,c0p20}_v1` + `results/dev/p5_64k_paired_sweep_v1.json`
+  - `128K`: `results/dev/p5_128k_{c0_baseline,c0p05,c0p10,c0p20}_v1` + `results/dev/p5_128k_paired_sweep_v1.json`
+
+| Setting (`L0=8192`) | `64K` Off (Δ, 95% Paired CI) | `64K` Str (Δ) | `128K` Off (Δ, 95% Paired CI) | `128K` Str (Δ) | Combined Off Δ | Prefill Overhead | `128K` Peak VRAM |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`no_change` (`c=0`)** | `40.60%` | `36.60%` | `26.00%` | `24.00%` | — | `0.00%` | `8462.9 MB` |
+| **`c = 0.05`** | `45.60%` (`+5.0 pp`, `[-2.0, +12.6]`) | `+4.2 pp` | **`36.00%` (`+10.0 pp`, `[+2.0, +18.0]`)** | **`+4.0 pp`** | `+7.50 pp` | `-0.18%` | `8462.5 MB` |
+| **`c = 0.10`** *(Gate E winner)* | **`49.60%` (`+9.0 pp`, `[+0.6, +17.8]`)** | **`+5.4 pp`** | **`34.40%` (`+8.4 pp`, `[+2.2, +16.2]`)** | `+2.4 pp` | **`+8.70 pp`** | **`-0.10%`** | **`8462.5 MB`** |
+| **`c = 0.20`** *(overshoots)* | `43.20%` (`+2.6 pp`, `[-8.2, +13.6]`) | `-2.6 pp` | `28.60%` (`+2.6 pp`, `[-7.4, +12.8]`) | `-4.0 pp` | `+2.60 pp` | `-0.22%` | `8462.5 MB` |
+
+- **Gate E Selection & Mechanistic Alignment:** **`c = 0.10`** is selected as the single Phase 6 confirmation candidate: highest combined official gain (`+8.70 pp`), strictly positive 95% paired CI at **both** `64K` (`[+0.6, +17.8]`) and `128K` (`[+2.2, +16.2]`), **zero official task regressions** at either length (`cwe +15/+2 pp`, `qa_1 +10/+20 pp`, `qa_2 +10/+20 pp`, `mk_3 +10/0 pp`, `mk_2 0/0 pp`), and **zero prefill latency or VRAM overhead** (`0.0 MB` extra VRAM). As predicted by Phase 4, logit sharpening strongly lifts diffuse-attention tasks (`qa_1`, `qa_2`, `cwe`), while leaving extreme negative-margin dense-UUID crowding (`niah_multikey_3`) near floor (`0–10%`) and overshooting at `c = 0.20`.
+
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
 - **`results/dev/ruler_16k_think_on_v1` & `results/dev/ruler_16k_think_off_ctrl_v1`:** Original `summary.json` recorded `0.0` for `peak_mps_allocated_mb`, `peak_mps_driver_mb`, `peak_rss_mb` due to a summary key-name bug fixed in `cb41b0c`. Derived `summary_v2.json` files were generated from immutable `raw/responses.jsonl` and `raw/graded.jsonl`, retaining `summary.json` untouched.
@@ -159,7 +174,7 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
 - **Local M1 Max compute used:** **`5.48` device-hours** (`2.52` hrs remaining in initial 8-hour local tranche; includes `+0.21h` `32K` multikey cliff check + `+0.01h` FP32 Gate A parity).
 - **RunPod RTX PRO 4500 Blackwell compute used:**
   - Tranche 1 (`64K` & `128K` 13-task screens): `~1.5` pod-hours (terminated).
-  - Tranche 2 (Phase 4 behavioral + mechanistic attribution): `~0.45` pod-hours so far (`2 min` bootstrap + `5.3 min` behavioral + `16.7 min` mechanistic; pod currently active awaiting Phase 5 go/no-go).
+  - Tranche 2 (Phase 4 + Phase 5 dev sweeps): `~2.3` pod-hours so far (`2 min` bootstrap + `22 min` Phase 4 + `5 min` RULER prep + `39 min` `64K` sweep + `74 min` `128K` sweep; pod currently active awaiting Phase 6 confirmation launch).
 
 ## 7. Next Steps & Gate B Options (Awaiting Owner Direction)
 Before Phase 4 attribution or Phase 5 intervention:

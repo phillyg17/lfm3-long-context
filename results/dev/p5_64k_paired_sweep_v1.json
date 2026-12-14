@@ -1,0 +1,680 @@
+{
+  "schema_version": "paired_sweep_analysis_v1",
+  "created_at_utc": "2026-12-14T02:28:07.498384+00:00",
+  "baseline_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0_baseline_v1",
+  "n_candidates": 3,
+  "comparisons": [
+    {
+      "schema_version": "paired_comparison_v1",
+      "created_at_utc": "2026-12-14T02:28:07.474248+00:00",
+      "n_paired_items": 50,
+      "baseline_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0_baseline_v1",
+      "candidate_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0p05_v1",
+      "baseline_manifest_sha256": "efceaff35d541cec5d333e3757df9242da811bcba0fa777d6da8b47df61bf0be",
+      "candidate_manifest_sha256": "2694f4c957481329c49f6146c92907936a0f4bd7485ac1e57142ff5214b6ef28",
+      "metrics": {
+        "official_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 50,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 10,
+              "niah_multikey_2": 10,
+              "niah_multikey_3": 10,
+              "qa_1": 10,
+              "qa_2": 10
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.406,
+            "candidate_mean": 0.456,
+            "diff": 0.05,
+            "diff_pp": 5.0,
+            "se": 0.037343,
+            "ci_two_sided": [
+              -0.02,
+              0.126
+            ],
+            "ci_two_sided_pp": [
+              -2.0,
+              12.6
+            ],
+            "one_sided_lower": -0.01,
+            "one_sided_lower_pp": -1.0,
+            "per_stratum_diff_pp": {
+              "cwe": 5.0,
+              "niah_multikey_2": 0.0,
+              "niah_multikey_3": 10.0,
+              "qa_1": 20.0,
+              "qa_2": -10.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 50,
+            "improved_b": 3,
+            "regressed_c": 1,
+            "discordance_rate": 0.08,
+            "diff": 0.04,
+            "diff_pp": 4.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.054425,
+              0.146146
+            ],
+            "ci_two_sided_pp": [
+              -5.443,
+              14.615
+            ],
+            "one_sided_lower": -0.033985,
+            "one_sided_lower_pp": -3.398,
+            "exact_mcnemar_p": 0.625,
+            "non_inferiority": null,
+            "both_pass": 19,
+            "both_fail": 27
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 8,
+              "cand_pass": 8
+            },
+            "niah_multikey_3": {
+              "n": 10,
+              "b": 1,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 1
+            },
+            "qa_1": {
+              "n": 10,
+              "b": 2,
+              "c": 0,
+              "base_pass": 5,
+              "cand_pass": 7
+            },
+            "qa_2": {
+              "n": 10,
+              "b": 0,
+              "c": 1,
+              "base_pass": 7,
+              "cand_pass": 6
+            }
+          }
+        },
+        "strict_completion_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 50,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 10,
+              "niah_multikey_2": 10,
+              "niah_multikey_3": 10,
+              "qa_1": 10,
+              "qa_2": 10
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.366,
+            "candidate_mean": 0.408,
+            "diff": 0.042,
+            "diff_pp": 4.2,
+            "se": 0.0349,
+            "ci_two_sided": [
+              -0.024,
+              0.11
+            ],
+            "ci_two_sided_pp": [
+              -2.4,
+              11.0
+            ],
+            "one_sided_lower": -0.016,
+            "one_sided_lower_pp": -1.6,
+            "per_stratum_diff_pp": {
+              "cwe": 1.0,
+              "niah_multikey_2": 0.0,
+              "niah_multikey_3": 0.0,
+              "qa_1": 30.0,
+              "qa_2": -10.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 50,
+            "improved_b": 3,
+            "regressed_c": 1,
+            "discordance_rate": 0.08,
+            "diff": 0.04,
+            "diff_pp": 4.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.054425,
+              0.146146
+            ],
+            "ci_two_sided_pp": [
+              -5.443,
+              14.615
+            ],
+            "one_sided_lower": -0.033985,
+            "one_sided_lower_pp": -3.398,
+            "exact_mcnemar_p": 0.625,
+            "non_inferiority": null,
+            "both_pass": 17,
+            "both_fail": 29
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 8,
+              "cand_pass": 8
+            },
+            "niah_multikey_3": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "qa_1": {
+              "n": 10,
+              "b": 3,
+              "c": 0,
+              "base_pass": 4,
+              "cand_pass": 7
+            },
+            "qa_2": {
+              "n": 10,
+              "b": 0,
+              "c": 1,
+              "base_pass": 6,
+              "cand_pass": 5
+            }
+          }
+        }
+      },
+      "resource_comparison": {
+        "matched_hardware_and_device": true,
+        "baseline_device": "cuda",
+        "candidate_device": "cuda",
+        "mean_prefill_seconds_base": 4.84,
+        "mean_prefill_seconds_cand": 4.831,
+        "prefill_overhead_pct": -0.19,
+        "mean_total_seconds_base": 10.559,
+        "mean_total_seconds_cand": 11.627,
+        "mean_output_tokens_base": 205.9,
+        "mean_output_tokens_cand": 240.8
+      },
+      "holm_adjusted_mcnemar_p": 1.0
+    },
+    {
+      "schema_version": "paired_comparison_v1",
+      "created_at_utc": "2026-12-14T02:28:07.486551+00:00",
+      "n_paired_items": 50,
+      "baseline_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0_baseline_v1",
+      "candidate_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0p10_v1",
+      "baseline_manifest_sha256": "efceaff35d541cec5d333e3757df9242da811bcba0fa777d6da8b47df61bf0be",
+      "candidate_manifest_sha256": "9d8881a44a1ca0e829fe9a06d2f1e96a703c04751093425f287a53a46cd857fb",
+      "metrics": {
+        "official_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 50,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 10,
+              "niah_multikey_2": 10,
+              "niah_multikey_3": 10,
+              "qa_1": 10,
+              "qa_2": 10
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.406,
+            "candidate_mean": 0.496,
+            "diff": 0.09,
+            "diff_pp": 9.0,
+            "se": 0.044618,
+            "ci_two_sided": [
+              0.006,
+              0.178
+            ],
+            "ci_two_sided_pp": [
+              0.6,
+              17.8
+            ],
+            "one_sided_lower": 0.018,
+            "one_sided_lower_pp": 1.8,
+            "per_stratum_diff_pp": {
+              "cwe": 15.0,
+              "niah_multikey_2": 0.0,
+              "niah_multikey_3": 10.0,
+              "qa_1": 10.0,
+              "qa_2": 10.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 50,
+            "improved_b": 4,
+            "regressed_c": 1,
+            "discordance_rate": 0.1,
+            "diff": 0.06,
+            "diff_pp": 6.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.037814,
+              0.172602
+            ],
+            "ci_two_sided_pp": [
+              -3.781,
+              17.26
+            ],
+            "one_sided_lower": -0.017318,
+            "one_sided_lower_pp": -1.732,
+            "exact_mcnemar_p": 0.375,
+            "non_inferiority": null,
+            "both_pass": 19,
+            "both_fail": 26
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 8,
+              "cand_pass": 8
+            },
+            "niah_multikey_3": {
+              "n": 10,
+              "b": 1,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 1
+            },
+            "qa_1": {
+              "n": 10,
+              "b": 2,
+              "c": 1,
+              "base_pass": 5,
+              "cand_pass": 6
+            },
+            "qa_2": {
+              "n": 10,
+              "b": 1,
+              "c": 0,
+              "base_pass": 7,
+              "cand_pass": 8
+            }
+          }
+        },
+        "strict_completion_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 50,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 10,
+              "niah_multikey_2": 10,
+              "niah_multikey_3": 10,
+              "qa_1": 10,
+              "qa_2": 10
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.366,
+            "candidate_mean": 0.42,
+            "diff": 0.054,
+            "diff_pp": 5.4,
+            "se": 0.042544,
+            "ci_two_sided": [
+              -0.028,
+              0.136
+            ],
+            "ci_two_sided_pp": [
+              -2.8,
+              13.6
+            ],
+            "one_sided_lower": -0.012,
+            "one_sided_lower_pp": -1.2,
+            "per_stratum_diff_pp": {
+              "cwe": -3.0,
+              "niah_multikey_2": 0.0,
+              "niah_multikey_3": 0.0,
+              "qa_1": 20.0,
+              "qa_2": 10.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 50,
+            "improved_b": 4,
+            "regressed_c": 1,
+            "discordance_rate": 0.1,
+            "diff": 0.06,
+            "diff_pp": 6.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.037814,
+              0.172602
+            ],
+            "ci_two_sided_pp": [
+              -3.781,
+              17.26
+            ],
+            "one_sided_lower": -0.017318,
+            "one_sided_lower_pp": -1.732,
+            "exact_mcnemar_p": 0.375,
+            "non_inferiority": null,
+            "both_pass": 17,
+            "both_fail": 28
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 8,
+              "cand_pass": 8
+            },
+            "niah_multikey_3": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "qa_1": {
+              "n": 10,
+              "b": 3,
+              "c": 1,
+              "base_pass": 4,
+              "cand_pass": 6
+            },
+            "qa_2": {
+              "n": 10,
+              "b": 1,
+              "c": 0,
+              "base_pass": 6,
+              "cand_pass": 7
+            }
+          }
+        }
+      },
+      "resource_comparison": {
+        "matched_hardware_and_device": true,
+        "baseline_device": "cuda",
+        "candidate_device": "cuda",
+        "mean_prefill_seconds_base": 4.84,
+        "mean_prefill_seconds_cand": 4.841,
+        "prefill_overhead_pct": 0.03,
+        "mean_total_seconds_base": 10.559,
+        "mean_total_seconds_cand": 11.979,
+        "mean_output_tokens_base": 205.9,
+        "mean_output_tokens_cand": 248.4
+      },
+      "holm_adjusted_mcnemar_p": 1.0
+    },
+    {
+      "schema_version": "paired_comparison_v1",
+      "created_at_utc": "2026-12-14T02:28:07.498109+00:00",
+      "n_paired_items": 50,
+      "baseline_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0_baseline_v1",
+      "candidate_dir": "/workspace/lfm3_long_context/results/dev/p5_64k_c0p20_v1",
+      "baseline_manifest_sha256": "efceaff35d541cec5d333e3757df9242da811bcba0fa777d6da8b47df61bf0be",
+      "candidate_manifest_sha256": "b6d08fd807fcbc08f02244054a3d56618997bfa4ee31e07ede5ecd6a354f2c17",
+      "metrics": {
+        "official_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 50,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 10,
+              "niah_multikey_2": 10,
+              "niah_multikey_3": 10,
+              "qa_1": 10,
+              "qa_2": 10
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.406,
+            "candidate_mean": 0.432,
+            "diff": 0.026,
+            "diff_pp": 2.6,
+            "se": 0.055152,
+            "ci_two_sided": [
+              -0.082,
+              0.136
+            ],
+            "ci_two_sided_pp": [
+              -8.2,
+              13.6
+            ],
+            "one_sided_lower": -0.064,
+            "one_sided_lower_pp": -6.4,
+            "per_stratum_diff_pp": {
+              "cwe": 13.0,
+              "niah_multikey_2": 0.0,
+              "niah_multikey_3": 10.0,
+              "qa_1": 10.0,
+              "qa_2": -20.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 50,
+            "improved_b": 4,
+            "regressed_c": 4,
+            "discordance_rate": 0.16,
+            "diff": 0.0,
+            "diff_pp": 0.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.125266,
+              0.125266
+            ],
+            "ci_two_sided_pp": [
+              -12.527,
+              12.527
+            ],
+            "one_sided_lower": -0.102112,
+            "one_sided_lower_pp": -10.211,
+            "exact_mcnemar_p": 1.0,
+            "non_inferiority": null,
+            "both_pass": 16,
+            "both_fail": 26
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 10,
+              "b": 1,
+              "c": 1,
+              "base_pass": 8,
+              "cand_pass": 8
+            },
+            "niah_multikey_3": {
+              "n": 10,
+              "b": 1,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 1
+            },
+            "qa_1": {
+              "n": 10,
+              "b": 2,
+              "c": 1,
+              "base_pass": 5,
+              "cand_pass": 6
+            },
+            "qa_2": {
+              "n": 10,
+              "b": 0,
+              "c": 2,
+              "base_pass": 7,
+              "cand_pass": 5
+            }
+          }
+        },
+        "strict_completion_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 50,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 10,
+              "niah_multikey_2": 10,
+              "niah_multikey_3": 10,
+              "qa_1": 10,
+              "qa_2": 10
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.366,
+            "candidate_mean": 0.34,
+            "diff": -0.026,
+            "diff_pp": -2.6,
+            "se": 0.056386,
+            "ci_two_sided": [
+              -0.134,
+              0.078
+            ],
+            "ci_two_sided_pp": [
+              -13.4,
+              7.8
+            ],
+            "one_sided_lower": -0.122,
+            "one_sided_lower_pp": -12.2,
+            "per_stratum_diff_pp": {
+              "cwe": -3.0,
+              "niah_multikey_2": 0.0,
+              "niah_multikey_3": 10.0,
+              "qa_1": 10.0,
+              "qa_2": -30.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 50,
+            "improved_b": 4,
+            "regressed_c": 5,
+            "discordance_rate": 0.18,
+            "diff": -0.02,
+            "diff_pp": -2.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.151144,
+              0.109429
+            ],
+            "ci_two_sided_pp": [
+              -15.114,
+              10.943
+            ],
+            "one_sided_lower": -0.127414,
+            "one_sided_lower_pp": -12.741,
+            "exact_mcnemar_p": 1.0,
+            "non_inferiority": null,
+            "both_pass": 13,
+            "both_fail": 28
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 10,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 10,
+              "b": 1,
+              "c": 1,
+              "base_pass": 8,
+              "cand_pass": 8
+            },
+            "niah_multikey_3": {
+              "n": 10,
+              "b": 1,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 1
+            },
+            "qa_1": {
+              "n": 10,
+              "b": 2,
+              "c": 1,
+              "base_pass": 4,
+              "cand_pass": 5
+            },
+            "qa_2": {
+              "n": 10,
+              "b": 0,
+              "c": 3,
+              "base_pass": 6,
+              "cand_pass": 3
+            }
+          }
+        }
+      },
+      "resource_comparison": {
+        "matched_hardware_and_device": true,
+        "baseline_device": "cuda",
+        "candidate_device": "cuda",
+        "mean_prefill_seconds_base": 4.84,
+        "mean_prefill_seconds_cand": 4.839,
+        "prefill_overhead_pct": -0.02,
+        "mean_total_seconds_base": 10.559,
+        "mean_total_seconds_cand": 10.754,
+        "mean_output_tokens_base": 205.9,
+        "mean_output_tokens_cand": 209.4
+      },
+      "holm_adjusted_mcnemar_p": 1.0
+    }
+  ]
+}
