@@ -1,0 +1,101 @@
+{
+  "schema_version": "paired_sweep_analysis_v1",
+  "created_at_utc": "2026-12-14T16:26:30.785313+00:00",
+  "baseline_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/confirm/short_tool_baseline_mps_v1",
+  "n_candidates": 1,
+  "comparisons": [
+    {
+      "schema_version": "paired_comparison_v1",
+      "created_at_utc": "2026-12-14T16:26:30.784691+00:00",
+      "n_paired_items": 140,
+      "baseline_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/confirm/short_tool_baseline_mps_v1",
+      "candidate_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/confirm/short_tool_c0p10_mps_v1",
+      "baseline_manifest_sha256": "0a01f8700174416ffd4852d1e4eb0d494a4688ce3068ad3bed897e263e40c885",
+      "candidate_manifest_sha256": "507508f44ab0e4e1fb90888d2928e20581e97b495a74c3a05b88e6a85e75ef03",
+      "metrics": {
+        "passed": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 140,
+            "n_strata": 1,
+            "n_clusters_per_stratum": {
+              "short_tool_preservation": 140
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.992857,
+            "candidate_mean": 0.992857,
+            "diff": 0.0,
+            "diff_pp": 0.0,
+            "se": 0.0,
+            "ci_two_sided": [
+              0.0,
+              0.0
+            ],
+            "ci_two_sided_pp": [
+              0.0,
+              0.0
+            ],
+            "one_sided_lower": 0.0,
+            "one_sided_lower_pp": 0.0,
+            "per_stratum_diff_pp": {
+              "short_tool_preservation": 0.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 140,
+            "improved_b": 0,
+            "regressed_c": 0,
+            "discordance_rate": 0.0,
+            "diff": 0.0,
+            "diff_pp": 0.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.026706,
+              0.026706
+            ],
+            "ci_two_sided_pp": [
+              -2.671,
+              2.671
+            ],
+            "one_sided_lower": -0.018959,
+            "one_sided_lower_pp": -1.896,
+            "exact_mcnemar_p": 1.0,
+            "non_inferiority": {
+              "margin": 0.02,
+              "bound_type": "one_sided_95_lower",
+              "lower_bound": -0.018959,
+              "passes_non_inferiority": true
+            },
+            "both_pass": 139,
+            "both_fail": 1
+          },
+          "per_stratum_binary": {
+            "short_tool_preservation": {
+              "n": 140,
+              "b": 0,
+              "c": 0,
+              "base_pass": 139,
+              "cand_pass": 139
+            }
+          }
+        }
+      },
+      "resource_comparison": {
+        "matched_hardware_and_device": true,
+        "baseline_device": "mps",
+        "candidate_device": "mps",
+        "mean_prefill_seconds_base": 0.69,
+        "mean_prefill_seconds_cand": 0.695,
+        "prefill_overhead_pct": 0.69,
+        "mean_total_seconds_base": 1.735,
+        "mean_total_seconds_cand": 1.773,
+        "mean_output_tokens_base": 45.5,
+        "mean_output_tokens_cand": 45.5
+      },
+      "holm_adjusted_mcnemar_p": 1.0
+    }
+  ]
+}

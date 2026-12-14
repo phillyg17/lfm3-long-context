@@ -1,8 +1,8 @@
 # Study Status, Budget, and Decisions (`STATUS.md`)
 
-**Last Updated:** 2026-12-13  
+**Last Updated:** 2026-12-14  
 **Project Root:** `/Users/phillyg/Desktop/Gemma 4/lfm3_long_context` (independent Git repository, cleanly separated from `wsp_scaling`)  
-**Current Gate:** **Phase 5 Dev Sweep Complete (`64K` & `128K`, SHA256-Verified Locally) — Gate E Winner Selected: `global_logit_scale` (`c = 0.10`, `L0 = 8192`, global layers `[2, 6, 10, 14, 18, 22]` only; `+9.0 pp` at `64K` `[+0.6, +17.8]` and `+8.4 pp` at `128K` `[+2.2, +16.2]`, `0%` prefill & `0 MB` VRAM overhead); Ready to Lock `protocols/confirmation_v1.md` & Run Phase 6 on Active RunPod**
+**Current Gate:** **STUDY COMPLETE (Gate F Passed/Closed) — `reports/final_report.md`, Figures 1–3, & Tables 1–3 Generated from Canonical Immutable Artifacts. H2 (`128K` Primary RULER) CONFIRMED (`+12.40 pp`, `[+3.10, +21.80]`, Holm `p = 0.021` boot / `0.045` McNemar, all 5/5 tasks improved, `0–0.5 MB` VRAM, `+0.57%` prefill); H1 (`64K` Primary) INCONCLUSIVE/NULL (`+1.70 pp`, `[-4.80, +8.30]`); Transfer A (`+6.67 pp`, `+20 pp` on both `dens100` cells); Transfer B (`0/0` regressions at `16.9K`); Both Short-Context Guards PASSED & Bit-Identical (IFEval `n=541` LB `-0.50 pp`, Short Tool `n=140` LB `-1.90 pp`). RunPod Permanently Terminated.**
 
 ---
 
@@ -156,6 +156,21 @@
 
 - **Gate E Selection & Mechanistic Alignment:** **`c = 0.10`** is selected as the single Phase 6 confirmation candidate: highest combined official gain (`+8.70 pp`), strictly positive 95% paired CI at **both** `64K` (`[+0.6, +17.8]`) and `128K` (`[+2.2, +16.2]`), **zero official task regressions** at either length (`cwe +15/+2 pp`, `qa_1 +10/+20 pp`, `qa_2 +10/+20 pp`, `mk_3 +10/0 pp`, `mk_2 0/0 pp`), and **zero prefill latency or VRAM overhead** (`0.0 MB` extra VRAM). As predicted by Phase 4, logit sharpening strongly lifts diffuse-attention tasks (`qa_1`, `qa_2`, `cwe`), while leaving extreme negative-margin dense-UUID crowding (`niah_multikey_3`) near floor (`0–10%`) and overshooting at `c = 0.20`.
 
+### 4I. Phase 6 Locked Holdout Confirmation & Gate F Decisions (`protocols/confirmation_v1.md`, `sha256 = 741fd8a2...`)
+- **Pre-Lock Discipline:** `protocols/confirmation_v1.md` was committed at `f803157` BEFORE generating any `confirm` RULER data (`PARTITION_SEED_BASE = 50,000`, `qa_pre_samples = 400`). All RunPod artifacts were pulled locally and SHA256-verified before pod termination; both short-context preservation guards ran locally on M1 Max MPS BF16.
+
+| Locked Endpoint (`c = 0.10, L0 = 8192`) | `n` | Base | Cand | Δ (pp) | 95% CI / 1-Sided LB | `b / c` | Gate F Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **H2: `128K` Primary RULER** (`official`) | 100 | `35.20%` | **`47.60%`** | **`+12.40`** | `[+3.10, +21.80]` | **`18 / 6`** | **CONFIRMED** (`p_Holm = 0.0208` boot / `0.0453` McNemar; all 5/5 tasks improved: `mk_2 +25`, `qa_1 +15`, `qa_2 +10`, `mk_3 +10`, `cwe +2`) |
+| H2 Secondary (`strict`) | 100 | `29.10%` | `35.00%` | `+5.90` | `[-3.20, +15.70]` | `15 / 9` | Positive secondary (`mk_3`/`cwe`/`qa_1` cap hits at `512`) |
+| **H1: `64K` Primary RULER** (`official`) | 100 | `49.00%` | `50.70%` | `+1.70` | `[-4.80, +8.30]` | `6 / 6` | **INCONCLUSIVE / NULL** (`mk_2 +10`, `mk_3 +10`, `cwe +8.5`; `qa_1 -15`, `qa_2 -5`) |
+| H1 Secondary (`strict`) | 100 | `36.00%` | `39.00%` | `+3.00` | `[-5.00, +11.00]` | `11 / 8` | Inconclusive secondary |
+| **Transfer A:** Unseen `ARCHIVE_ENTRY` | 60 | `51.67%` | **`58.33%`** | **`+6.67`** | `[+0.00, +13.33]` (cluster) | **`5 / 1`** | **Directional transfer** (`+20 pp` on both `16K` & `64K` `dens100`; `0` regressions) |
+| **Transfer B:** `16.9K` Agent History (`>L0`) | 30 | `90.00%` | `90.00%` | `+0.00` | Tango LB `-8.27 pp` | `0 / 0` | **Zero regressions** (descriptive at `n=30`) |
+| **Guard #1:** Official IFEval (`25/25`) | 541 | `66.17%` | `66.17%` | `+0.00` | Tango LB **`-0.50 pp`** | **`0 / 0`** | **PASSED** (`> -2.0 pp`; bit-identical `graded_jsonl_sha256 = 82b62635...`) |
+| **Guard #2:** Short Native Tool-Call | 140 | `99.29%` | `99.29%` | `+0.00` | Tango LB **`-1.90 pp`** | **`0 / 0`** | **PASSED** (`> -2.0 pp`; bit-identical `graded_jsonl_sha256 = da9b6f74...`) |
+| **Timing/VRAM (`64K`, 3× alternating)** | 5×3 | `4.6758s` | `4.7024s` | `+0.57%` | `5751.9` vs `5751.9 MB` | — | **`0.0 MB` extra VRAM**, `+27 ms` prefill (`+0.5 MB` / `+0.57%` at `128K`) |
+
 ## 5. Affected Runs, Superseded Smokes, & Audit Fixes (2026-12-12)
 Per `todo.md` §3, immutable run directories were **never overwritten**:
 - **`results/dev/ruler_16k_think_on_v1` & `results/dev/ruler_16k_think_off_ctrl_v1`:** Original `summary.json` recorded `0.0` for `peak_mps_allocated_mb`, `peak_mps_driver_mb`, `peak_rss_mb` due to a summary key-name bug fixed in `cb41b0c`. Derived `summary_v2.json` files were generated from immutable `raw/responses.jsonl` and `raw/graded.jsonl`, retaining `summary.json` untouched.
@@ -170,19 +185,19 @@ Per `todo.md` §3, immutable run directories were **never overwritten**:
   6. Strengthened mechanistic controls: full-vocab hook logit parity (`verify_hook_full_logit_parity`), non-overlapping post-divergence irrelevant-position selector (`select_irrelevant_position` + clean/corrupt L2 divergence guard), and leakage-free frozen head selection across semantic groups (`frozen_from_search_groups` default).
   7. Fixed custom exact-retrieval & multi-hop grader (`scoring.py`, `custom_strict_completion_v2`): explicit `Answer:`/`\boxed{}`/last-line extraction, strict alphanumeric boundary matching, multiple-conflicting-guess rejection, missing-evidence fabrication rejection, and multi-hop set precision/recall/F1 + root vs. downstream-hop breakdown.
 
-## 6. Budget & Compute Used So Far
-- **Local M1 Max compute used:** **`5.48` device-hours** (`2.52` hrs remaining in initial 8-hour local tranche; includes `+0.21h` `32K` multikey cliff check + `+0.01h` FP32 Gate A parity).
-- **RunPod RTX PRO 4500 Blackwell compute used:**
-  - Tranche 1 (`64K` & `128K` 13-task screens): `~1.5` pod-hours (terminated).
-  - Tranche 2 (Phase 4 + Phase 5 dev sweeps): `~2.3` pod-hours so far (`2 min` bootstrap + `22 min` Phase 4 + `5 min` RULER prep + `39 min` `64K` sweep + `74 min` `128K` sweep; pod currently active awaiting Phase 6 confirmation launch).
+## 6. Final Compute Ledger
+- **Local M1 Max compute used (`$0`):** **`~9.05` device-hours** total (`5.48h` Phases 0–3 + `0.14h` short tool preservation `2×140` + `1.88h` IFEval baseline `541` + `1.54h` IFEval `c=0.10` `541`).
+- **RunPod RTX PRO 4500 Blackwell compute used (ALL PODS PERMANENTLY TERMINATED):**
+  - Tranche 1 (`64K` & `128K` 13-task screens): `~1.5` pod-hours.
+  - Tranche 2 (Phase 4 + Phase 5 dev sweeps): `~2.3` pod-hours.
+  - Tranche 3 (Phase 6 locked confirmation: `64K` `2×100` + `128K` `2×100` + Transfer A `2×60` + Transfer B `2×30` + 3× counterbalanced timing): `~2.0` pod-hours.
+  - **Total cloud GPU time:** `~5.8` RTX PRO 4500 pod-hours.
 
-## 7. Next Steps & Gate B Options (Awaiting Owner Direction)
-Before Phase 4 attribution or Phase 5 intervention:
-1. **Complete Phase 2/3 Behavioral Grounding (Gate C):**
-   - Run a **matched-cap** (`max_new=2048`) `think=off` control on `16K` (resolving the `512`-cap confound) and generate/evaluate Phase 3 custom probes via `scripts/prepare_custom_probes.py` + `scripts/run_custom_probe_eval.py` (all variants: `factorial`, `short_evidence_control`, `missing_evidence_control`) to establish a clean, reproducible behavioral contrast (Gate C).
-2. **Gate B Compute Route:**
-   - **Option 1 — `$0` Local on M1 Max (`16K–64K`):** Escalate selected informative families to `32K`/`64K`, run Phase 3 behavioral controls + Phase 4 frozen-head mechanistic diagnosis on the 6 global layers, then select **one** Phase 5 intervention family (plus `no_change`) supported by the diagnosis (either causal-position global attention-logit scaling OR a bounded-thinking policy, not mixed together in the initial search). Scope of claims remains bounded to local MPS BF16 and the measured lengths (`<=64K`).
-   - **Option 2 — Capped RunPod GPU Tranche (requires owner quote approval before any spend):** Adds `64K–128K` coverage and faster PyTorch CUDA mechanistic runs; requires obtaining a live quote and verifying LFM3/kernel/memory support first.
+## 7. Final Deliverables & Next Optional Follow-Ups
+- **Completed Deliverables:** [`reports/final_report.md`](reports/final_report.md), [`reports/figures/fig1_ruler_screen.png`](reports/figures/fig1_ruler_screen.png), [`reports/figures/fig2_mechanistic_diagnosis.png`](reports/figures/fig2_mechanistic_diagnosis.png), [`reports/figures/fig3_paired_confirmation.png`](reports/figures/fig3_paired_confirmation.png), [`reports/tables/table1_ruler_screen.md`](reports/tables/table1_ruler_screen.md), [`reports/tables/table2_mechanistic.md`](reports/tables/table2_mechanistic.md), [`reports/tables/table3_confirmation.md`](reports/tables/table3_confirmation.md), [`protocols/confirmation_v1.md`](protocols/confirmation_v1.md), and `41/41` passing unit tests.
+- **Deferred Follow-Ups (Outside Inference-Only Study Scope):**
+  1. Multi-seed (`3+` seeds) and vLLM/FlashAttention/FP8 replication of `c = 0.10` at `128K` and `256K`.
+  2. Lightweight on-policy distillation / LoRA fine-tuning specifically targeting negative-NoPE-margin dense-UUID crowding (`niah_multikey_3`) and `cwe` on freshly isolated training data.
 
 ## 8. Decisions Log
 - **2026-12-12 (Gate A):** Verified native PyTorch BF16 (`sdpa`) on M1 Max MPS through `64K`; raised screen output cap to `2048`.

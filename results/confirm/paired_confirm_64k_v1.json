@@ -1,0 +1,232 @@
+{
+  "schema_version": "paired_sweep_analysis_v1",
+  "created_at_utc": "2026-12-14T17:04:55.308743+00:00",
+  "baseline_dir": "/workspace/lfm3_long_context/results/confirm/ruler_64k_baseline_v1",
+  "n_candidates": 1,
+  "comparisons": [
+    {
+      "schema_version": "paired_comparison_v1",
+      "created_at_utc": "2026-12-14T17:04:55.308316+00:00",
+      "n_paired_items": 100,
+      "baseline_dir": "/workspace/lfm3_long_context/results/confirm/ruler_64k_baseline_v1",
+      "candidate_dir": "/workspace/lfm3_long_context/results/confirm/ruler_64k_c0p10_v1",
+      "baseline_manifest_sha256": "ac61a8934cd27c515b4fd9784ed6d32008dc166a8e8646072f515ea466246e54",
+      "candidate_manifest_sha256": "c5ce0f8c8927c4d169a389fc3153d34dfb04c6b222efd1f73d55a586945d2010",
+      "metrics": {
+        "official_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 100,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 20,
+              "niah_multikey_2": 20,
+              "niah_multikey_3": 20,
+              "qa_1": 20,
+              "qa_2": 20
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.49,
+            "candidate_mean": 0.507,
+            "diff": 0.017,
+            "diff_pp": 1.7,
+            "se": 0.033464,
+            "ci_two_sided": [
+              -0.048,
+              0.083
+            ],
+            "ci_two_sided_pp": [
+              -4.8,
+              8.3
+            ],
+            "one_sided_lower": -0.038,
+            "one_sided_lower_pp": -3.8,
+            "per_stratum_diff_pp": {
+              "cwe": 8.5,
+              "niah_multikey_2": 10.0,
+              "niah_multikey_3": 10.0,
+              "qa_1": -15.0,
+              "qa_2": -5.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 100,
+            "improved_b": 6,
+            "regressed_c": 6,
+            "discordance_rate": 0.12,
+            "diff": 0.0,
+            "diff_pp": 0.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.075123,
+              0.075123
+            ],
+            "ci_two_sided_pp": [
+              -7.512,
+              7.512
+            ],
+            "one_sided_lower": -0.061415,
+            "one_sided_lower_pp": -6.141,
+            "exact_mcnemar_p": 1.0,
+            "non_inferiority": null,
+            "both_pass": 43,
+            "both_fail": 45
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 20,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 20,
+              "b": 3,
+              "c": 1,
+              "base_pass": 15,
+              "cand_pass": 17
+            },
+            "niah_multikey_3": {
+              "n": 20,
+              "b": 2,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 2
+            },
+            "qa_1": {
+              "n": 20,
+              "b": 0,
+              "c": 3,
+              "base_pass": 19,
+              "cand_pass": 16
+            },
+            "qa_2": {
+              "n": 20,
+              "b": 1,
+              "c": 2,
+              "base_pass": 15,
+              "cand_pass": 14
+            }
+          }
+        },
+        "strict_completion_score": {
+          "bootstrap": {
+            "method": "paired_stratified_bootstrap",
+            "macro_over_strata": true,
+            "n_pairs": 100,
+            "n_strata": 5,
+            "n_clusters_per_stratum": {
+              "cwe": 20,
+              "niah_multikey_2": 20,
+              "niah_multikey_3": 20,
+              "qa_1": 20,
+              "qa_2": 20
+            },
+            "n_boot": 10000,
+            "seed": 42,
+            "baseline_mean": 0.36,
+            "candidate_mean": 0.39,
+            "diff": 0.03,
+            "diff_pp": 3.0,
+            "se": 0.042578,
+            "ci_two_sided": [
+              -0.05,
+              0.11
+            ],
+            "ci_two_sided_pp": [
+              -5.0,
+              11.0
+            ],
+            "one_sided_lower": -0.04,
+            "one_sided_lower_pp": -4.0,
+            "per_stratum_diff_pp": {
+              "cwe": 0.0,
+              "niah_multikey_2": 10.0,
+              "niah_multikey_3": 10.0,
+              "qa_1": 5.0,
+              "qa_2": -10.0
+            }
+          },
+          "binary_exact_tango": {
+            "method": "tango_1998_paired_score",
+            "n_pairs": 100,
+            "improved_b": 11,
+            "regressed_c": 8,
+            "discordance_rate": 0.19,
+            "diff": 0.03,
+            "diff_pp": 3.0,
+            "alpha": 0.05,
+            "ci_two_sided": [
+              -0.059094,
+              0.120833
+            ],
+            "ci_two_sided_pp": [
+              -5.909,
+              12.083
+            ],
+            "one_sided_lower": -0.043722,
+            "one_sided_lower_pp": -4.372,
+            "exact_mcnemar_p": 0.647606,
+            "non_inferiority": null,
+            "both_pass": 28,
+            "both_fail": 53
+          },
+          "per_stratum_binary": {
+            "cwe": {
+              "n": 20,
+              "b": 0,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 0
+            },
+            "niah_multikey_2": {
+              "n": 20,
+              "b": 3,
+              "c": 1,
+              "base_pass": 15,
+              "cand_pass": 17
+            },
+            "niah_multikey_3": {
+              "n": 20,
+              "b": 2,
+              "c": 0,
+              "base_pass": 0,
+              "cand_pass": 2
+            },
+            "qa_1": {
+              "n": 20,
+              "b": 4,
+              "c": 3,
+              "base_pass": 12,
+              "cand_pass": 13
+            },
+            "qa_2": {
+              "n": 20,
+              "b": 2,
+              "c": 4,
+              "base_pass": 9,
+              "cand_pass": 7
+            }
+          }
+        }
+      },
+      "resource_comparison": {
+        "matched_hardware_and_device": true,
+        "baseline_device": "cuda",
+        "candidate_device": "cuda",
+        "mean_prefill_seconds_base": 4.638,
+        "mean_prefill_seconds_cand": 4.637,
+        "prefill_overhead_pct": -0.03,
+        "mean_total_seconds_base": 11.876,
+        "mean_total_seconds_cand": 12.34,
+        "mean_output_tokens_base": 248.0,
+        "mean_output_tokens_cand": 265.4
+      },
+      "holm_adjusted_mcnemar_p": 1.0
+    }
+  ]
+}

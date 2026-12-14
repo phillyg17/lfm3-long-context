@@ -1,0 +1,81 @@
+{
+  "schema_version": "tool_preservation_v1",
+  "completed_at_utc": "2026-12-14T17:13:15.870684+00:00",
+  "suite": "long_agent_tool_history",
+  "partition": "confirm",
+  "n_items": 30,
+  "strict_pass_pct": 90.0,
+  "raw_pass_pct": 90.0,
+  "schema_valid_pct": 100.0,
+  "tool_name_match_pct": 100.0,
+  "args_exact_match_pct": 90.0,
+  "cap_hit_rate_pct": 0.0,
+  "mean_input_tokens": 16931.0,
+  "mean_output_tokens": 45.8,
+  "mean_prefill_seconds": 0.779,
+  "total_seconds": 61.3,
+  "max_sampled_mps_allocated_mb": null,
+  "max_sampled_mps_driver_mb": null,
+  "peak_cuda_allocated_mb": 3956.0,
+  "peak_cuda_reserved_mb": 4238.0,
+  "process_lifetime_peak_rss_mb": 4244.2,
+  "memory_measurement_note": "CUDA metrics are per-request allocator peaks (reset before each request). MPS metrics are post-request sampled allocations (within-request MPS peaks unmeasured). RSS is process-lifetime peak.",
+  "binding_sha256": "123bad7623e3d21915e4b50698a7342637776a5c5aa26c06561dee7d5478f83a",
+  "binding": {
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/ruler_adapter.py": "db6c992abe1f5e91585860f68ee425cdd7bdd9c49ce24cf561ae20af3728566a",
+        "src/lfm3_lc/runner.py": "25fca11689c3e09dafd63d5358414477e218ef585e151ed50d737338963a4557",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "10ea0a830091487f9ffbaa884a12d09748931486ef585618f3548f55bf3ccb20",
+        "scripts/run_tool_preservation.py": "893f4fb8883935f6419cf9864ea43d62eecdf7d249520278541839daffc02e04"
+      },
+      "device": "cuda",
+      "host": "de2fb7580f89",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "packages": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+        "cuda_version": "13.2",
+        "capability": [
+          12,
+          0
+        ]
+      }
+    },
+    "schema_version": "tool_preservation_v1",
+    "suite": "long_agent_tool_history",
+    "partition": "confirm",
+    "num_items": 30,
+    "num_history_turns": 90,
+    "selected_items_sha256": "4b4fdaa4a32eb85becb2823b029f1f480052e6bf2992d7858f449b6990cb07ab",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "enable_thinking": false,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "intervention_mode": "none",
+    "logit_scale_c": 0.0,
+    "logit_scale_l0": 8192
+  },
+  "responses_jsonl_sha256": "e6aa401b27056d8b9b99eeeee2667ba65c9ee19f1134070af0653ca45cdf54de",
+  "graded_jsonl_sha256": "155cf4bf92f1cab306f312b9acecd6510f0ecdac6c86375ba5a240cdeab79c74"
+}

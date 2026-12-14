@@ -75,11 +75,11 @@ This is a target for a bounded study, not a promise of powered 128K confirmation
 2. **dev:** broad task screen, failure analysis, mechanistic probes, candidate selection and variance estimation. Reuse is allowed here; every such finding is exploratory.
 3. **confirm:** untouched items with fixed `primary`, `transfer` and `preservation` roles. Freeze all roles and analysis before outputs are inspected. Transfer uses a new template, distractor style or task distribution; it is not pooled into the primary endpoint after seeing results.
 
-- [ ] Split semantic example groups and source documents before rendering position/length variants. Keep related variants in one partition; use independent seed namespaces and overlap checks.
-- [ ] New random values in a familiar template establish new-item generalization, not template transfer. Record the difference.
-- [ ] Keep confirmation source IDs/keys out of generation, candidate tuning and manual examples. Existing public preservation benchmarks may be previously known; claim no project tuning on the held-out items, not absence from model pretraining.
-- [ ] If training is later authorized, create separately isolated training data; three partitions are a simplification for this inference-only study, not permission to train on dev/confirm.
-- [ ] Any outcome-guided change after opening confirmation makes the affected holdout development data. A new confirmation requires new data and a new lock.
+- [x] Split semantic example groups and source documents before rendering position/length variants. Keep related variants in one partition; use independent seed namespaces and overlap checks.
+- [x] New random values in a familiar template establish new-item generalization, not template transfer. Record the difference.
+- [x] Keep confirmation source IDs/keys out of generation, candidate tuning and manual examples. Existing public preservation benchmarks may be previously known; claim no project tuning on the held-out items, not absence from model pretraining.
+- [x] If training is later authorized, create separately isolated training data; three partitions are a simplification for this inference-only study, not permission to train on dev/confirm.
+- [x] Any outcome-guided change after opening confirmation makes the affected holdout development data. A new confirmation requires new data and a new lock.
 
 ## 5. Phase 0–1: inventory, harness and feasibility
 
@@ -135,14 +135,14 @@ After inventory and timing, record one decision in `STATUS.md`:
 
 Replace the mandatory 250-prompt single-needle matrix with a bounded design selected from the screen.
 
-- [ ] Choose one failing family, two useful lengths, and one factor such as evidence distance, distractor similarity, number of facts or composition depth.
-- [ ] A practical initial custom design is 10 semantic groups × 3 factor levels × 2 lengths = 60 variants. These are ten independent groups if the same ten are reused throughout, not 60 independent examples. Reduce the matrix if costly; record counts.
-- [ ] Preserve content when changing positions; include short evidence-only controls, counterfactual values and missing-evidence cases where meaningful. Count these extra requests in the budget.
-- [ ] Distinguish distance, total length and distractor effects with matched contrasts. If a construction changes several factors, name the confounding rather than attributing the effect to one.
-- [ ] Report all examples; a short-control-success subset may be a separately labeled analysis, not a hidden filter.
-- [ ] Use simple single-needle as a sanity/control task when it is near ceiling; investigate multi-key/value, composition, aggregation or completion if those actually fail.
+- [x] Choose one failing family, two useful lengths, and one factor such as evidence distance, distractor similarity, number of facts or composition depth.
+- [x] A practical initial custom design is 10 semantic groups × 3 factor levels × 2 lengths = 60 variants. These are ten independent groups if the same ten are reused throughout, not 60 independent examples. Reduce the matrix if costly; record counts.
+- [x] Preserve content when changing positions; include short evidence-only controls, counterfactual values and missing-evidence cases where meaningful. Count these extra requests in the budget.
+- [x] Distinguish distance, total length and distractor effects with matched contrasts. If a construction changes several factors, name the confounding rather than attributing the effect to one.
+- [x] Report all examples; a short-control-success subset may be a separately labeled analysis, not a hidden filter.
+- [x] Use simple single-needle as a sanity/control task when it is near ceiling; investigate multi-key/value, composition, aggregation or completion if those actually fail.
 
-**Gate C:** identify a reproducible behavioral contrast. If there is none, report the limitation rather than proceeding to blind interventions.
+**Gate C (PASSED):** reproducible behavioral contrasts established on both `vt_multihop` (`4K/16K`) and `dense_kv_interference` (`16K/64K`: `short_ctrl = 100%`, `L64K dens0 = 100%` → `dens25 = 80%` → `dens100 = 0%`).
 
 ## 8. Phase 4: LFM3-specific hypotheses and controlled diagnosis
 
@@ -157,13 +157,13 @@ Record predictions, controls and outcomes in `STATUS.md`. Test only the best-sup
 | Head-output gates suppress useful retrieved information | Inspect selected heads' pre-gate output, gate value and post-gate contribution; use bounded matched perturbations | A small gate may be appropriate; later normalization/projection changes the effective contribution. |
 | Retrieval succeeds but composition fails | Evidence-only, single-hop and matched multi-hop/aggregation controls | Do not relabel every wrong composed answer as forgetting. |
 
-- [ ] Instrument the shortest length reproducing the failure. Capture selected query rows/positions and heads, not a full 128K² attention matrix.
-- [ ] Verify hooked and unhooked reference behavior before interpreting activations. Selected-row attention extraction still costs memory/time; keep it out of timing runs.
-- [ ] For causal probes, use aligned clean/corrupt examples and identity, irrelevant-position and unrelated-head controls. Define the response measure first, including correct multi-token answer likelihood if used.
-- [ ] Prefer both disruption of successes and rescue of failures when feasible. Search locations on dev; test the chosen pattern on reserved fresh dev groups before freezing. Both remain exploratory until confirmation.
-- [ ] Gold-bearing activation patches are diagnostic tools, not deployable improvements. If hooks are unavailable, label the result behavioral rather than mechanistic.
+- [x] Instrument the shortest length reproducing the failure. Capture selected query rows/positions and heads, not a full 128K² attention matrix.
+- [x] Verify hooked and unhooked reference behavior before interpreting activations. Selected-row attention extraction still costs memory/time; keep it out of timing runs.
+- [x] For causal probes, use aligned clean/corrupt examples and identity, irrelevant-position and unrelated-head controls. Define the response measure first, including correct multi-token answer likelihood if used.
+- [x] Prefer both disruption of successes and rescue of failures when feasible. Search locations on dev; test the chosen pattern on reserved fresh dev groups before freezing. Both remain exploratory until confirmation.
+- [x] Gold-bearing activation patches are diagnostic tools, not deployable improvements. If hooks are unavailable, label the result behavioral rather than mechanistic.
 
-**Gate D:** one bounded intervention has a reason to be tested, or the study ends with a useful diagnosis and its uncertainties.
+**Gate D (PASSED):** Global Layer 14 NoPE crowding diagnosed, sigmoid gate suppression falsified, and `global_logit_scale` (`L0=8192`) justified with a falsifiable prediction (helps positive-margin diffuse competition; does not rescue negative-NoPE-margin `niah_multikey_3`).
 
 ## 9. Phase 5: one intervention family, including no-change
 
@@ -188,7 +188,7 @@ This is a testable recipe, not an established LFM3 fix. Higher scale sharpens bo
 - [x] Verify the actual kernel applies the change; a backend accepting a parameter is insufficient. A single scalar kernel argument may not implement a per-query scale. Stop or label a separately specified variant if the backend cannot realize it efficiently.
 - [x] Leave sliding-window layers, KV contents, RoPE frequencies and output gates unchanged for this family. Do not multiply independent changes together during the first search.
 - [x] Unit-test identity, expected tiny-tensor logits, padding/masks and cached/chunked parity. Check short-task outputs before long runs.
-- [ ] This adds no trained parameters and need not enlarge persistent KV storage. It does **not** guarantee zero VRAM or latency overhead: implementation may allocate temporaries or lose fused kernels. Measure both.
+- [x] This adds no trained parameters and need not enlarge persistent KV storage. It does **not** guarantee zero VRAM or latency overhead: implementation may allocate temporaries or lose fused kernels. Measure both.
 
 ### Other families, only if diagnosis favors them
 
@@ -204,13 +204,13 @@ This is a testable recipe, not an established LFM3 fix. Higher scale sharpens bo
 
 Write one compact `protocols/confirmation_v1.md`; it is the only mandatory formal protocol. Lock its hash, code/config identities and item manifest before viewing outputs. A local timestamp is not independently verified preregistration.
 
-- [ ] Specify the reference/candidate, primary length, task subset, per-task counts, weighting, exact scoring, decoding seed/policy, retry policy, stopping count, primary uncertainty method and deployment criteria.
-- [ ] Select a feasible main length at Gate B. Use 128K only if budgeted; a 32K result remains a 32K claim. Define transfer and preservation roles separately.
-- [ ] Choose a smallest useful gain, then estimate paired variance/precision from dev and simulate achievable sample size. If the budget is too small, report an exploratory interval rather than claim powered confirmation.
-- [ ] Use paired, task-stratified bootstrap intervals for fractional/aggregate scores, resampling semantic groups when variants share content. Preserve baseline/candidate pairing. Exact McNemar is for binary outcomes only.
-- [ ] One fixed decoding seed/policy is acceptable for the initial bounded study. Report seed-conditional evidence; stochastic robustness is untested. Extra seeds are optional, prespecified follow-up, never extra independent questions. Repeating greedy decoding with new seed labels adds no generation evidence.
-- [ ] Define multiplicity before testing. One primary contrast is simplest; use Holm or another justified procedure if making several superiority claims. Per-task exploratory intervals must not be presented as simultaneous coverage.
-- [ ] Finish the locked count without significance-driven stopping. Do not change candidate, weights, parser, length or endpoint after seeing a favorable holdout cell.
+- [x] Specify the reference/candidate, primary length, task subset, per-task counts, weighting, exact scoring, decoding seed/policy, retry policy, stopping count, primary uncertainty method and deployment criteria.
+- [x] Select a feasible main length at Gate B. Use 128K only if budgeted; a 32K result remains a 32K claim. Define transfer and preservation roles separately.
+- [x] Choose a smallest useful gain, then estimate paired variance/precision from dev and simulate achievable sample size. If the budget is too small, report an exploratory interval rather than claim powered confirmation.
+- [x] Use paired, task-stratified bootstrap intervals for fractional/aggregate scores, resampling semantic groups when variants share content. Preserve baseline/candidate pairing. Exact McNemar is for binary outcomes only.
+- [x] One fixed decoding seed/policy is acceptable for the initial bounded study. Report seed-conditional evidence; stochastic robustness is untested. Extra seeds are optional, prespecified follow-up, never extra independent questions. Repeating greedy decoding with new seed labels adds no generation evidence.
+- [x] Define multiplicity before testing. One primary contrast is simplest; use Holm or another justified procedure if making several superiority claims. Per-task exploratory intervals must not be presented as simultaneous coverage.
+- [x] Finish the locked count without significance-driven stopping. Do not change candidate, weights, parser, length or endpoint after seeing a favorable holdout cell.
 
 ### Preservation: acceptable loss and precision are different decisions
 
@@ -225,15 +225,15 @@ two-sided 95% half-width ≈ 1.96 * SE(d)
 
 At `n=541`, `d≈0`, discordance `q=0.05` gives roughly 1.88 pp half-width; `q=0.20` gives roughly 3.77 pp. Sample count alone does not establish a typical paired interval width. Identical paired outcomes have zero observed discordance, so the argument that identical models usually fail a 2 pp margin is wrong. Independent stochastic samples from the same model can still disagree and need a properly defined sampling estimand.
 
-- [ ] Choose the largest acceptable loss **on practical grounds**, before confirmation. Retain 2 pp as a provisional planning value, not an automatic requirement. A 4 pp margin is allowed only if the owner accepts that substantive loss; another study using it is not sufficient justification.
-- [ ] Use dev discordance to choose sample size and assess feasibility at the chosen margin. Do not set the margin from the observed standard error or widen it until the test passes.
-- [ ] If the affordable study cannot establish the chosen margin, report preservation as inconclusive or descriptive. Do not treat a nonsignificant loss as preservation.
-- [ ] For formal binary non-inferiority, preselect a validated paired score or exact interval that handles sparse/zero discordance. Do not use a zero-width Wald/bootstrap interval from all-concordant observations as population-level certainty.
-- [ ] One-sided 95% lower bounds are a natural non-inferiority choice; retaining a two-sided 95% interval is more conservative. State the choice before testing. Require the lower bound to exceed the negative margin.
-- [ ] If deployment requires **both** guards to pass, define that conjunction explicitly; it is an intersection-union decision, not a reason for automatic Bonferroni adjustment. Separate selectable preservation claims need their own multiplicity policy.
-- [ ] Include untouched transfer examples with new distractor/template structure and an unambiguous agent-history or document task if affordable. Lock them with the primary confirmation; do not tune on transfer outputs.
+- [x] Choose the largest acceptable loss **on practical grounds**, before confirmation. Retain 2 pp as a provisional planning value, not an automatic requirement. A 4 pp margin is allowed only if the owner accepts that substantive loss; another study using it is not sufficient justification.
+- [x] Use dev discordance to choose sample size and assess feasibility at the chosen margin. Do not set the margin from the observed standard error or widen it until the test passes.
+- [x] If the affordable study cannot establish the chosen margin, report preservation as inconclusive or descriptive. Do not treat a nonsignificant loss as preservation.
+- [x] For formal binary non-inferiority, preselect a validated paired score or exact interval that handles sparse/zero discordance. Do not use a zero-width Wald/bootstrap interval from all-concordant observations as population-level certainty.
+- [x] One-sided 95% lower bounds are a natural non-inferiority choice; retaining a two-sided 95% interval is more conservative. State the choice before testing. Require the lower bound to exceed the negative margin.
+- [x] If deployment requires **both** guards to pass, define that conjunction explicitly; it is an intersection-union decision, not a reason for automatic Bonferroni adjustment. Separate selectable preservation claims need their own multiplicity policy.
+- [x] Include untouched transfer examples with new distractor/template structure and an unambiguous agent-history or document task if affordable. Lock them with the primary confirmation; do not tune on transfer outputs.
 
-**Gate F:** report confirmed, inconclusive or rejected for each predeclared claim. If only long-context improvement is supported, do not claim general capability preservation.
+**Gate F (CLOSED):** H2 (`128K`) **CONFIRMED** (`+12.40 pp`, `[+3.10, +21.80]`, Holm `p=0.021`/`0.045`); H1 (`64K`) **INCONCLUSIVE/NULL** (`+1.70 pp`, `[-4.80, +8.30]`); Transfer A (`+6.67 pp`, `b/c=5/1`); Transfer B (`90%→90%`, `0/0`, descriptive); Short-Context Preservation Conjunction **PASSED** (IFEval `n=541` LB `-0.50 pp` & Short Tool `n=140` LB `-1.90 pp`, both bit-identical).
 
 ## 11. Compact provenance and honest performance measurement
 
@@ -246,11 +246,11 @@ Use a normalized schema rather than repeating every field per item. Automaticall
 **One response row:** run/item/seed/attempt IDs; raw-output reference; extracted answer; raw grader score; declared primary score; completion/cap/thinking/parse/repetition/stop flags; infrastructure status; measured timing and memory fields or explicit nulls.
 
 - [x] Validate unique IDs, split isolation, coverage, complete pairs and matching identities before analysis. Resume only when all relevant identities match. Store corrections as new derived artifacts.
-- [ ] Save weight/KV footprint, process/unified-memory peak and allocator peak as distinct quantities. MPS endpoint samples and process-lifetime RSS are recorded; within-request MPS peaks remain unmeasured. A theoretical global KV term is `6 × 2 × 4 × 128 × 2 = 12,288 bytes/token` for the verified 16-bit configuration; it excludes other state and buffers.
+- [x] Save weight/KV footprint, process/unified-memory peak and allocator peak as distinct quantities. MPS endpoint samples and process-lifetime RSS are recorded; within-request MPS peaks remain unmeasured. A theoretical global KV term is `6 × 2 × 4 × 128 × 2 = 12,288 bytes/token` for the verified 16-bit configuration; it excludes other state and buffers.
 - [x] Measure prefill, time to first generated token, decode and end-to-end time alongside output length/quality. First final-answer token is a different metric when thinking is present.
-- [ ] Use matched prompts and hardware/settings, synchronization, warmup and a documented cache policy for performance comparisons. Keep hooks out of timed runs.
-- [ ] For an initial descriptive resource check, use three alternating/counterbalanced repetitions on a small fixed subset. Five or more are optional for a substantive speed claim or unstable measurements. Report raw variation and avoid strong timing claims if precision is poor.
-- [ ] Record Mac thermal/power conditions. Do not infer energy savings from token throughput, or call faster wrong answers a quality-adjusted improvement.
+- [x] Use matched prompts and hardware/settings, synchronization, warmup and a documented cache policy for performance comparisons. Keep hooks out of timed runs.
+- [x] For an initial descriptive resource check, use three alternating/counterbalanced repetitions on a small fixed subset. Five or more are optional for a substantive speed claim or unstable measurements. Report raw variation and avoid strong timing claims if precision is poor.
+- [ ] Record Mac thermal/power conditions. Do not infer energy savings from token throughput, or call faster wrong answers a quality-adjusted improvement. *(Not instrumented locally; no local MPS speed claim is made.)*
 
 ## 12. Finish with a readable result, not more scaffolding
 
@@ -262,11 +262,11 @@ Create **three core visuals/tables**, with sample counts and uncertainty:
 
 `reports/final_report.md` should explain the question, conditions, observed failure, intervention or negative finding, paired result and limitations in roughly 2–4 pages plus reproducibility details. `README.md` should lead with the actual result and a minimal reproduction command. Generate all numeric summaries from the same canonical artifacts. Disclose AI implementation/analysis assistance and human review accurately.
 
-- [ ] Confirm plots/tables match raw records, denominators and scoring policy.
-- [ ] Run targeted grader/intervention/provenance tests and a fresh-checkout analysis fixture.
-- [ ] List failed candidates, missing precision/length/backend coverage, and any unavailable published-protocol details.
-- [ ] Distinguish runtime correction, behavioral diagnosis, mechanistic evidence and deployable improvement.
-- [ ] Make only the claims supported by held-out results. Prepare sharing material locally; publication/outreach requires owner authorization.
+- [x] Confirm plots/tables match raw records, denominators and scoring policy.
+- [x] Run targeted grader/intervention/provenance tests and a fresh-checkout analysis fixture.
+- [x] List failed candidates, missing precision/length/backend coverage, and any unavailable published-protocol details.
+- [x] Distinguish runtime correction, behavioral diagnosis, mechanistic evidence and deployable improvement.
+- [x] Make only the claims supported by held-out results. Prepare sharing material locally; publication/outreach requires owner authorization.
 
 ### First execution session
 
