@@ -1,0 +1,17 @@
+table_id,length_label,input_tokens,pair1_first_in_body,D_q1,D_q2,D_diff_q1_minus_q2,D_mean_diff,q1_preferred,q2_preferred,has_tie,switched_both_directions,switch_status,q1_free_correct,q2_free_correct,both_free_correct,q1_free_mode,q2_free_mode,q1_free_source_kind,q2_free_source_kind,q1_quotes_req_key,q2_quotes_req_key
+phase1b_eval_t000,16k,15994,True,13.157599,-4.937548,18.095148,0.695967,value1,value2,False,True,switched_both_correct,1,1,True,explicit_answer,explicit_answer,target_value,target_value,True,True
+phase1b_eval_t001,16k,16148,False,0.253617,-17.225977,17.479594,0.728316,value1,value2,False,True,switched_both_correct,1,1,True,explicit_answer,explicit_answer,target_value,target_value,True,True
+phase1b_eval_t002,16k,16037,True,12.581194,-5.466924,18.048117,0.721925,value1,value2,False,True,switched_both_correct,1,1,True,explicit_answer,explicit_answer,target_value,target_value,False,False
+phase1b_eval_t003,16k,15949,False,6.304141,-1.999415,8.303555,0.332142,value1,value2,False,True,switched_both_correct,0,0,False,explicit_answer,clarification_request,other_key,none,False,False
+phase1b_eval_t000,32k,31897,True,5.710346,-2.215849,7.926195,0.304854,value1,value2,False,True,switched_both_correct,0,0,False,clarification_request,explicit_answer,other_key,other_value,False,False
+phase1b_eval_t001,32k,32125,False,0.052808,-14.707459,14.760267,0.615011,value1,value2,False,True,switched_both_correct,0,0,False,explicit_answer,cap_hit_unclosed,first_value,none,True,True
+phase1b_eval_t002,32k,31866,True,12.788468,-3.592325,16.380793,0.655232,value1,value2,False,True,switched_both_correct,1,0,False,explicit_answer,explicit_answer,target_value,first_value,True,False
+phase1b_eval_t003,32k,31782,False,8.323933,0.015421,8.308512,0.33234,value1,value1,False,False,fixed_value1,0,0,False,cap_hit_unclosed,explicit_answer,none,other_value,False,True
+phase1b_eval_t000,64k,63799,True,30.723556,17.395401,13.328155,0.512621,value1,value1,False,False,fixed_value1,0,0,False,explicit_answer,explicit_answer,first_value,first_value,False,False
+phase1b_eval_t001,64k,64129,False,-6.37814,-10.282183,3.904043,0.162668,value2,value2,False,False,fixed_value2,0,0,False,abandoned_guess,clarification_request,none,none,False,False
+phase1b_eval_t002,64k,63788,True,8.727407,3.328041,5.399365,0.215975,value1,value1,False,False,fixed_value1,0,0,False,explicit_answer,explicit_answer,first_value,first_value,False,False
+phase1b_eval_t003,64k,63733,False,42.718149,31.182817,11.535332,0.461413,value1,value1,False,False,fixed_value1,0,0,False,explicit_answer,clarification_request,first_value,none,False,False
+phase1b_eval_t000,128k,127639,True,21.786316,11.236551,10.549765,0.40576,value1,value1,False,False,fixed_value1,0,0,False,no_uuid_prose,no_uuid_prose,none,none,False,False
+phase1b_eval_t001,128k,128126,False,-16.36356,-16.547954,0.184395,0.007683,value2,value2,False,False,fixed_value2,0,0,False,clarification_request,clarification_request,none,none,False,False
+phase1b_eval_t002,128k,127829,True,4.582713,-2.830851,7.413565,0.296543,value1,value2,False,True,switched_both_correct,0,0,False,clarification_request,clarification_request,none,none,False,False
+phase1b_eval_t003,128k,127647,False,25.953017,21.219963,4.733054,0.189322,value1,value1,False,False,fixed_value1,0,0,False,explicit_answer,clarification_request,first_key,none,False,False

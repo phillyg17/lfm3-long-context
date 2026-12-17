@@ -1,0 +1,219 @@
+{
+  "schema_version": "retrieval_v3_phase2c1_control_manifest_v1",
+  "created_at_utc": "2026-12-16T18:06:33.030116+00:00",
+  "binding_sha256": "89c9ebfe55a7768376c6246b751090a9e55d7907689c98572de295a8d1af5927",
+  "binding": {
+    "schema_version": "retrieval_v3_phase2c1_control_eval_v1",
+    "protocol_path": "retrieval_v3_phase2c1_control.md",
+    "protocol_sha256": "1ca0e1738caf3f87fa12b28a3528756acdb54b1c4f4253256d47cb60af222534",
+    "pilot_report_sha256": "fe8b994d78da948ee86851a2c69c9f59dad8975152357326fe06d54aad7332bb",
+    "allocation_audit_sha256": "062ef9eee00be568b9bc56911a0c9178db540a6b6933a05da5e77f73d6e3b1b9",
+    "items_manifest_sha256": "58d5cfb8cd31b078d4a90da512e7c88c460db69bba8f6ffc98b30d04ec5d2f72",
+    "prompts_gz_sha256": "9b4e72ca7fda591cf6bb5b0099d57d9760e32cb006df85fbbd9892f63455a8d1",
+    "schedule_sha256": "2c676df07c911db1dfab9228d51d6612affe9c12f5388dada8ef57c4e5038a91",
+    "mask_manifest_sha256": "857dfab739e8d22de0e09912d1aa4b89600cacfa402cd1bc460e40773ea7d1ff",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "assistant_prefix": "",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_new_tokens": 4096,
+    "global_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "condition": "mid_0",
+    "arms": [
+      "baseline_unhooked",
+      "mask_prose_keep_two"
+    ],
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/phase1b.py": "2fa98fb47d04867e697f172db34e6aee2f8e6430bbaccf5e5e362f7551fb4bbd",
+        "src/lfm3_lc/phase2a.py": "b15844f30d973a1077b72a27d1e5bbb4b5ba40bea9b5a3daf9ef077d5ef920e4",
+        "src/lfm3_lc/phase2b.py": "2405ac864ff1d25bafea229f4d3eee5f96bf439e2f48b571bd8fa59b412223b2",
+        "src/lfm3_lc/phase2b1.py": "17664d6f3158d2ce0d642e2cca3b3bae41f788e758977c0ea2466d7108dcb79c",
+        "src/lfm3_lc/phase2c.py": "830f7d0468a93851de48c49024afe2878e3764ea23afe70c894b655d52032fdc",
+        "src/lfm3_lc/phase2c1_control.py": "9f9129c163a92768ec3be96912d5b20a1645392d0706fff2c528541acc91b67a",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "476297196ef3a464a5a75ae5b3637e92ba61f0a247f460c80ce83e5757bb65dc",
+        "scripts/run_retrieval_v3_phase2c1_control_eval.py": "82dd065c741938111c1fce98d9d24316566445d47a200e0dfb6680360d012f23"
+      },
+      "device": "cuda",
+      "machine": "x86_64",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+      "packages": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1",
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA A10",
+        "cuda_version": "13.2",
+        "capability": [
+          8,
+          6
+        ]
+      }
+    }
+  },
+  "worker_host": "modal",
+  "shard": "shard_1",
+  "suppress_live_scores": true,
+  "scheduled_cells": [
+    "phase2b1_dev_64k_t000_mid_0_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t000_mid_0_q1__mask_prose_keep_two",
+    "phase2b1_dev_64k_t000_mid_0_q2__mask_prose_keep_two",
+    "phase2b1_dev_64k_t000_mid_0_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_0_q1__mask_prose_keep_two",
+    "phase2b1_dev_64k_t001_mid_0_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_0_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_0_q2__mask_prose_keep_two",
+    "phase2b1_dev_64k_t002_mid_0_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t002_mid_0_q2__mask_prose_keep_two",
+    "phase2b1_dev_64k_t002_mid_0_q1__mask_prose_keep_two",
+    "phase2b1_dev_64k_t002_mid_0_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t003_mid_0_q2__mask_prose_keep_two",
+    "phase2b1_dev_64k_t003_mid_0_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t003_mid_0_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t003_mid_0_q1__mask_prose_keep_two"
+  ],
+  "mask_summary": {
+    "phase2b1_dev_64k_t000_mid_0_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 63874,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t000_mid_0_q1__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63684,
+      "n_visible_prompt_tokens": 190,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t000_mid_0_q2__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63684,
+      "n_visible_prompt_tokens": 190,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t000_mid_0_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 63874,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t001_mid_0_q1__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63746,
+      "n_visible_prompt_tokens": 183,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t001_mid_0_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 63929,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t001_mid_0_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 63929,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t001_mid_0_q2__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63746,
+      "n_visible_prompt_tokens": 183,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t002_mid_0_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 63918,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t002_mid_0_q2__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63716,
+      "n_visible_prompt_tokens": 202,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t002_mid_0_q1__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63716,
+      "n_visible_prompt_tokens": 202,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t002_mid_0_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 63918,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t003_mid_0_q2__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63831,
+      "n_visible_prompt_tokens": 192,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t003_mid_0_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 64023,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q2"
+    },
+    "phase2b1_dev_64k_t003_mid_0_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_tokens": 0,
+      "n_visible_prompt_tokens": 64023,
+      "mask_sha256": null,
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q1"
+    },
+    "phase2b1_dev_64k_t003_mid_0_q1__mask_prose_keep_two": {
+      "arm": "mask_prose_keep_two",
+      "n_masked_tokens": 63831,
+      "n_visible_prompt_tokens": 192,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q1"
+    }
+  }
+}

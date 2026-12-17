@@ -464,6 +464,8 @@ def generate_long_agent_tool_history_items(
     partition: str = "confirm",
     num_items: int = 30,
     num_history_turns: int = 90,
+    generator_seed: int | None = None,
+    id_prefix: str | None = None,
 ) -> list[dict[str, Any]]:
     """
     Generate `num_items` untouched multi-turn agent tool-history transfer/preservation items
@@ -474,7 +476,7 @@ def generate_long_agent_tool_history_items(
     `archive_record` with the exact `record_id`, `checksum`, and `retention_days` for a
     specified project codename from earlier in the session!
     """
-    seed = {"pilot": 8100, "dev": 8200, "confirm": 8500}[partition]
+    seed = int(generator_seed) if generator_seed is not None else {"pilot": 8100, "dev": 8200, "confirm": 8500}[partition]
     rng = random.Random(seed)
     sys_prompt = (
         "You are an operations agent reviewing prior tool-execution logs in this session. "
@@ -485,8 +487,9 @@ def generate_long_agent_tool_history_items(
     nouns = ["atlas", "beacon", "cedar", "falcon", "glacier", "kestrel", "lantern", "nexus", "ridge", "zephyr"]
 
     items: list[dict[str, Any]] = []
+    prefix = id_prefix or f"agent_hist_{partition}"
     for i in range(num_items):
-        iid = f"agent_hist_{partition}_{i:04d}"
+        iid = f"{prefix}_{i:04d}"
         target_turn = max(4, int(round(0.25 * num_history_turns)))
         messages: list[dict[str, Any]] = [{"role": "system", "content": sys_prompt}]
 

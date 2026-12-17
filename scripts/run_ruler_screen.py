@@ -179,6 +179,8 @@ def main() -> None:
     p.add_argument("--logit-scale-l0", type=int, default=8192)
     p.add_argument("--think-budget-tokens", type=int, default=None)
     p.add_argument("--close-think-on-repeat", action="store_true")
+    p.add_argument("--save-token-ids", action="store_true", help="Save generated_token_ids in raw/responses.jsonl for exact cap-view verification")
+    p.add_argument("--suppress-live-scores", action="store_true", help="Hide per-item, task and macro scores from stdout. Save grades and summary on disk.")
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
 
@@ -331,6 +333,10 @@ def main() -> None:
                     track="ruler",
                 )
 
+                out_to_save = dict(out)
+                if not args.save_token_ids:
+                    out_to_save.pop("generated_token_ids", None)
+
                 resp_row = {
                     "item_id": iid,
                     "task": it["task"],
@@ -341,13 +347,14 @@ def main() -> None:
                     "infrastructure_error": None,
                     "seed_used": item_seed,
                     "hook_call_counts": hook_calls,
-                    **out,
+                    **out_to_save,
                 }
                 grade_row = {
                     "item_id": iid,
                     "task": it["task"],
                     "family": it["family"],
                     "metric": it["metric"],
+                    "source_group": it.get("source_group"),
                     "references": it["references"],
                     "scoring_policy_id": grade["scoring_policy_id"],
                     "official_score": grade["grader_score"],
@@ -374,15 +381,24 @@ def main() -> None:
                 elapsed = time.perf_counter() - t_loop_start
                 avg_per_item = elapsed / completed_this_session
                 eta_min = (avg_per_item * (len(selected_items) - done_total)) / 60.0
-                print(
-                    f"[{done_total:3d}/{len(selected_items)}] {it['task']:15s} #{it['index']:02d} | "
-                    f"off={grade_row['official_score']:.2f} str={grade_row['strict_completion_score']:.2f} "
-                    f"closed={int(grade_row['closed_think'])} cap={int(out['hit_cap'])} "
-                    f"in={out['input_tokens']} out={out['output_tokens']:4d} "
-                    f"pre={out['prefill_seconds']:5.1f}s dec={out['decode_tok_per_s']:4.1f}t/s "
-                    f"eta={eta_min:5.1f}m",
-                    flush=True,
-                )
+                if args.suppress_live_scores:
+                    print(
+                        f"[{done_total:3d}/{len(selected_items)}] {it['task']:15s} #{it['index']:02d} | "
+                        f"cap={int(out['hit_cap'])} in={out['input_tokens']} out={out['output_tokens']:4d} "
+                        f"pre={out['prefill_seconds']:5.1f}s dec={out['decode_tok_per_s']:4.1f}t/s "
+                        f"eta={eta_min:5.1f}m",
+                        flush=True,
+                    )
+                else:
+                    print(
+                        f"[{done_total:3d}/{len(selected_items)}] {it['task']:15s} #{it['index']:02d} | "
+                        f"off={grade_row['official_score']:.2f} str={grade_row['strict_completion_score']:.2f} "
+                        f"closed={int(grade_row['closed_think'])} cap={int(out['hit_cap'])} "
+                        f"in={out['input_tokens']} out={out['output_tokens']:4d} "
+                        f"pre={out['prefill_seconds']:5.1f}s dec={out['decode_tok_per_s']:4.1f}t/s "
+                        f"eta={eta_min:5.1f}m",
+                        flush=True,
+                    )
 
     # Final strict provenance validation before writing summary.json
     validate_response_rows(
@@ -399,6 +415,14 @@ def main() -> None:
     summary["responses_jsonl_sha256"] = sha256_file(responses_path)
     summary["graded_jsonl_sha256"] = sha256_file(graded_path)
     write_new_json(summary_path, summary)
+    print_screen_summary(summary, suppress_live_scores=args.suppress_live_scores)
+
+
+def print_screen_summary(summary: dict[str, Any], *, suppress_live_scores: bool) -> None:
+    # A shard ends before the paired screen is complete. Its scores must stay offline.
+    if suppress_live_scores:
+        print("[RULER screen] Complete. Saved verified run summary.", flush=True)
+        return
 
     print("\n=== SCREEN SUMMARY ===", flush=True)
     print(

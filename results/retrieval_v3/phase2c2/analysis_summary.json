@@ -1,0 +1,137 @@
+{
+  "utc": "20261216T184411Z",
+  "decision": "INVALID_OR_INCOMPLETE",
+  "stop": {
+    "reason": "ValueError",
+    "message": "HARD STOP: insufficient time or credits"
+  },
+  "reason": "Forecast with contingency exceeded the locked second-shard timeout before submission.",
+  "scheduled": 32,
+  "exported": 16,
+  "graded": 0,
+  "pilot_exported": 4,
+  "pilot_passed": true,
+  "second_shard_forecast": {
+    "cells": {
+      "baseline_dense": {
+        "output": 1250,
+        "setup_prefill": 11,
+        "decode": 0.031,
+        "seconds": 199.0
+      },
+      "baseline_other": {
+        "output": 1502.75,
+        "setup_prefill": 3,
+        "decode": 0.031,
+        "seconds": 198.341
+      },
+      "window_dense": {
+        "output": 1250,
+        "setup_prefill": 3,
+        "decode": 0.031,
+        "seconds": 167.0
+      },
+      "window_other": {
+        "output": 1510.75,
+        "setup_prefill": 3,
+        "decode": 0.031,
+        "seconds": 199.333
+      }
+    },
+    "shard_seconds": 1029.5925
+  },
+  "second_shard_timeout_s": 820,
+  "partial_operations_only": {
+    "dense_baseline": {
+      "n": 4,
+      "mean_elapsed": 21.030732805499998,
+      "mean_prefill": 9.20885,
+      "mean_input": 63923,
+      "mean_output": 468.5,
+      "decode_ms_per_token": 24.59669156883671,
+      "peak_allocated_mib": 5404.2,
+      "peak_reserved_mib": 7828.0,
+      "caps": 0
+    },
+    "dense_window": {
+      "n": 4,
+      "mean_elapsed": 1.081626473,
+      "mean_prefill": 0.369325,
+      "mean_input": 4704.75,
+      "mean_output": 21.5,
+      "decode_ms_per_token": 24.47093023255814,
+      "peak_allocated_mib": 3649.9,
+      "peak_reserved_mib": 3766.0,
+      "caps": 0
+    },
+    "controls_baseline": {
+      "n": 4,
+      "mean_elapsed": 36.85575914825001,
+      "mean_prefill": 1.01335,
+      "mean_input": 11399.25,
+      "mean_output": 1502.75,
+      "decode_ms_per_token": 23.743536849109965,
+      "peak_allocated_mib": 3863.0,
+      "peak_reserved_mib": 4052.0,
+      "caps": 1
+    },
+    "controls_window": {
+      "n": 4,
+      "mean_elapsed": 36.50822265925001,
+      "mean_prefill": 0.585025,
+      "mean_input": 6867.75,
+      "mean_output": 1510.75,
+      "decode_ms_per_token": 23.67090848916101,
+      "peak_allocated_mib": 3863.0,
+      "peak_reserved_mib": 4052.0,
+      "caps": 1
+    },
+    "all_baseline": {
+      "n": 8,
+      "mean_elapsed": 28.943245976875005,
+      "mean_prefill": 5.1111,
+      "mean_input": 37661.125,
+      "mean_output": 985.625,
+      "decode_ms_per_token": 23.946303107165505,
+      "peak_allocated_mib": 5404.2,
+      "peak_reserved_mib": 7828.0,
+      "caps": 1
+    },
+    "all_window": {
+      "n": 8,
+      "mean_elapsed": 18.794924566125005,
+      "mean_prefill": 0.477175,
+      "mean_input": 5786.25,
+      "mean_output": 766.125,
+      "decode_ms_per_token": 23.682134116495348,
+      "peak_allocated_mib": 3863.0,
+      "peak_reserved_mib": 4052.0,
+      "caps": 1
+    }
+  },
+  "protocol_sha256": "20f5cc325cb1b7cad7b93cf6b5cd1c26f33388c1bbd5c12ac374f7f44371e6c7",
+  "binding": "d5971e8ef3e865d4e4e6d790598940c0e59e3d0b66959c703cc60e4c24776d12",
+  "receipts": [
+    {
+      "job_id": "phase2_phase2c2_pilot_00fd4f3c",
+      "wall": 38.39606116712093,
+      "estimated_usd": 0.012933075829529312,
+      "sha256": "e12725c0669e712333c2373ec2edeb7529c47eb3aa1967ff56e55139f50978dc",
+      "worker_sha256": "d558eab52ba5ecc6c56cf0c1f83309a348a511d871de8a015180b553faa39e76",
+      "binding": "d5971e8ef3e865d4e4e6d790598940c0e59e3d0b66959c703cc60e4c24776d12"
+    },
+    {
+      "job_id": "phase2_phase2c2_shard_0_91d944bd",
+      "wall": 397.2003118339926,
+      "estimated_usd": 0.13379033151610398,
+      "sha256": "d72529be61ab4e6b8191e748c99feeecea528d768102c86964786aedf596f510",
+      "worker_sha256": "d558eab52ba5ecc6c56cf0c1f83309a348a511d871de8a015180b553faa39e76",
+      "binding": "d5971e8ef3e865d4e4e6d790598940c0e59e3d0b66959c703cc60e4c24776d12"
+    }
+  ],
+  "preflight_sha256": "603971d31f26167b0d09e4f4ce58b4ae5be80675ce205e4899855f04f1e37bf1",
+  "verified_pins": 21,
+  "verified_generations": 20,
+  "confirmation_or_training_authorized": false,
+  "stop_for_review": true
+}

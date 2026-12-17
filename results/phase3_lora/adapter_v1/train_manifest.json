@@ -1,0 +1,81 @@
+{
+  "mode": "train",
+  "created_at_utc": "2026-12-16T21:07:05.271336+00:00",
+  "train_jsonl_gz_sha256": "10bda7c80be1559bd0ad03c5e2a3a9bfbf33e005e9c61af7ea67dedcf825cbbd",
+  "lora_config": {
+    "r": 16,
+    "alpha": 32.0,
+    "dropout": 0.05,
+    "layer_indices": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22
+    ],
+    "target_projections": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "init_seed": 42,
+    "backbone_fingerprint": "877972c76376710f377f06b5",
+    "schema_version": "lfm3_lora_v1"
+  },
+  "hparams": {
+    "seed": 42,
+    "epochs": 2,
+    "grad_accum": 8,
+    "lr": 0.00015,
+    "min_lr": 1.5e-05,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0
+  },
+  "result": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "torch": "2.15.0+cu132",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "param_stats": {
+      "total_params": 1731144448,
+      "trainable_params": 2342912,
+      "frozen_params": 1728801536,
+      "trainable_pct": 0.135339,
+      "num_lora_modules": 44
+    },
+    "off_after_diff": 0.0,
+    "on_after_diff": 2.171875,
+    "peak_allocated_mb": 23389.76,
+    "peak_reserved_mb": 24920.0,
+    "wall_seconds": 2467.485,
+    "opt_steps": 80,
+    "lora_state_fingerprint": "854f46f76be6f72b25a7ac193da2d9fb227219b565a5bb637b246d7309b37965",
+    "adapter_safetensors_sha256": "ea5bfe2f7add73a060ae957124a0c6ba835db4a9cf74d6538e237a75ec7bc90f"
+  },
+  "adapter_safetensors_sha256": "ea5bfe2f7add73a060ae957124a0c6ba835db4a9cf74d6538e237a75ec7bc90f",
+  "adapter_config_sha256": "c43ced7bb21ccc627392504d59915373e07e2cd7b80e1e98fe4e2e8c601a95a6",
+  "train_log_sha256": "fb8ab8b6ad66268ffa825898e510446dc4ecffd1f085fb585a33af9965328e3a",
+  "billing_before": {
+    "utc": "2026-12-16T20:25:41.045752+00:00",
+    "monthly_itemized_usd": 13.59045432,
+    "estimated_remaining_promo_usd": 16.409546,
+    "usable_above_reserve_usd": 12.409546,
+    "n_report_rows": 29
+  },
+  "billing_after": {
+    "utc": "2026-12-16T21:07:04.890394+00:00",
+    "monthly_itemized_usd": 15.1729632,
+    "estimated_remaining_promo_usd": 14.827037,
+    "usable_above_reserve_usd": 10.827037,
+    "n_report_rows": 30
+  },
+  "posted_delta_usd": 1.582509,
+  "est_wall_usd": 1.653626,
+  "active_containers_after": 1
+}

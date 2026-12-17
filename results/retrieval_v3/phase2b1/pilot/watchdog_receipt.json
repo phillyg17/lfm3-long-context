@@ -1,0 +1,17 @@
+{
+  "schema_version": "phase2a_watchdog_receipt_v1",
+  "pod_id": "su9xxgsi6fshzr",
+  "pod_name": "inevitable_harlequin_marten",
+  "cost_per_hr_gpu": 0.72,
+  "container_disk_gb": 50,
+  "volume_gb": 0,
+  "rate_per_hr_conservative": 0.73,
+  "authorized_limit_usd": 1.25,
+  "uptime_seconds_at_arm": 275,
+  "max_total_uptime_seconds": 6104,
+  "watchdog_rem_seconds": 5829,
+  "watchdog_pid": 402,
+  "flock_verified": true,
+  "armed_at_utc": "2026-12-16T03:32:09.569672+00:00",
+  "hard_deadline_utc": "2026-12-16T05:09:18.569672+00:00"
+}

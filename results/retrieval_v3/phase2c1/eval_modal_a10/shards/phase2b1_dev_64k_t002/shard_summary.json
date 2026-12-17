@@ -1,0 +1,13 @@
+{
+  "shard_completed": true,
+  "stage": "stage2",
+  "table_id": "phase2b1_dev_64k_t002",
+  "binding_sha256": "742e081642d0649e54c6fb0a0866ba783cec1db522647f436f4d313b449b49e3",
+  "worker_host": "modal",
+  "n_stage2_cells": 10,
+  "responses_jsonl_sha256": "f2ba5d699ac20a2db36ac2fe3e82602c0b11c4c768712a797e0c704708368f89",
+  "candidate_scores_jsonl_sha256": "2c6f837a755e844ccd4e39b42182ebef3f3ba0fb75f0a4b3b64a1ea7623a6b21",
+  "total_output_tokens": 14291,
+  "total_generation_seconds": 441.03,
+  "total_candidate_seconds": 92.64
+}

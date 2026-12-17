@@ -1,0 +1,333 @@
+{
+  "start_utc": "20261216T184458Z",
+  "draft_sha256": "ce1ffc82dbcd598f85aa4952ec1094b19109e0bfe4e25c9223abb08c3db47186",
+  "pins": 23,
+  "ledger_sha256": "f8111e7949043e89dd7f25a2d7023bfba004af6d4e6f1cfa6752e591be2970bc",
+  "v3": {
+    "total_usd": 2.0139,
+    "completed_usd": 1.9703,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.4895
+    },
+    "counts": {
+      "completed": 15,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "profile": [
+    {
+      "name": "pgoeckel11",
+      "workspace": "pgoeckel11",
+      "active": true
+    }
+  ],
+  "env": [
+    {
+      "name": "main",
+      "web_suffix": "",
+      "image_builder_version": null,
+      "active": "True"
+    }
+  ],
+  "containers": [],
+  "apps": [
+    {
+      "app_id": "ap-NhUP6KxRK717Nky1TgB7Tu",
+      "description": "lfm3-retrieval-v3-phase2c2",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-16 13:35:08-05:00",
+      "stopped_at": "2026-12-16 13:43:13-05:00"
+    },
+    {
+      "app_id": "ap-vH9WvBXBAwfBrRry7cl0iR",
+      "description": "lfm3-retrieval-v3-phase2c1-control",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-16 13:02:27-05:00",
+      "stopped_at": "2026-12-16 13:09:23-05:00"
+    },
+    {
+      "app_id": "ap-cdHMkbqdPcgxlnqHJokeGq",
+      "description": "lfm3-retrieval-v3-phase2c1-control",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-16 12:49:47-05:00",
+      "stopped_at": "2026-12-16 12:52:33-05:00"
+    }
+  ],
+  "rates": {
+    "cpu_hour_cost": "0.04730",
+    "cpu_hour_cost_sandbox": "0.141900",
+    "cpu_hour_cost_windows_sandbox": "0.212850",
+    "egress_gib_cost": "0.04000",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_cached_prompt_mtok_cost": "0.005",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_completion_mtok_cost": "1.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_eu_cached_prompt_mtok_cost": "0.0075",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_eu_completion_mtok_cost": "1.50",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_eu_prompt_mtok_cost": "0.375",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_eu_reasoning_mtok_cost": "1.50",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_fast_cached_prompt_mtok_cost": "0.01",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_fast_completion_mtok_cost": "2.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_fast_prompt_mtok_cost": "0.50",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_fast_reasoning_mtok_cost": "2.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_prompt_mtok_cost": "0.25",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1017_reasoning_mtok_cost": "1.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_cached_prompt_mtok_cost": "0.005",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_completion_mtok_cost": "1.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_fast_cached_prompt_mtok_cost": "0.01",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_fast_completion_mtok_cost": "2.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_fast_prompt_mtok_cost": "0.50",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_fast_reasoning_mtok_cost": "2.00",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_prompt_mtok_cost": "0.25",
+    "endpoints_deepseek_ai_deepseek_v4.1_flash_1214_reasoning_mtok_cost": "1.00",
+    "endpoints_moonshotai_kimi_k3.1_pro_cached_prompt_mtok_cost": "0.20",
+    "endpoints_moonshotai_kimi_k3.1_pro_completion_mtok_cost": "10.00",
+    "endpoints_moonshotai_kimi_k3.1_pro_prompt_mtok_cost": "2.00",
+    "endpoints_moonshotai_kimi_k3.1_pro_reasoning_mtok_cost": "10.00",
+    "endpoints_moonshotai_kimi_k3_cached_prompt_mtok_cost": "0.30",
+    "endpoints_moonshotai_kimi_k3_completion_mtok_cost": "15.00",
+    "endpoints_moonshotai_kimi_k3_prompt_mtok_cost": "3.00",
+    "endpoints_moonshotai_kimi_k3_reasoning_mtok_cost": "15.00",
+    "endpoints_nvidia_glm_5.2_nvfp4_cached_prompt_mtok_cost": "1",
+    "endpoints_nvidia_glm_5.2_nvfp4_completion_mtok_cost": "1",
+    "endpoints_nvidia_glm_5.2_nvfp4_prompt_mtok_cost": "1",
+    "endpoints_nvidia_glm_5.2_nvfp4_reasoning_mtok_cost": "1",
+    "endpoints_qwen_qwen3.8_2.4t_a95b_cached_prompt_mtok_cost": "0.25",
+    "endpoints_qwen_qwen3.8_2.4t_a95b_completion_mtok_cost": "6.00",
+    "endpoints_qwen_qwen3.8_2.4t_a95b_prompt_mtok_cost": "2.00",
+    "endpoints_qwen_qwen3.8_2.4t_a95b_reasoning_mtok_cost": "6.00",
+    "endpoints_qwen_qwen4_35b_a3b_cached_prompt_mtok_cost": "0.003",
+    "endpoints_qwen_qwen4_35b_a3b_completion_mtok_cost": "0.36",
+    "endpoints_qwen_qwen4_35b_a3b_prompt_mtok_cost": "0.06",
+    "endpoints_qwen_qwen4_35b_a3b_reasoning_mtok_cost": "0.36",
+    "endpoints_thinkingmachines_inkling_2_small_cached_prompt_mtok_cost": "0.03",
+    "endpoints_thinkingmachines_inkling_2_small_completion_mtok_cost": "1.00",
+    "endpoints_thinkingmachines_inkling_2_small_prompt_mtok_cost": "0.30",
+    "endpoints_thinkingmachines_inkling_2_small_reasoning_mtok_cost": "1.00",
+    "endpoints_thinkingmachines_inkling_nvfp4_cached_prompt_mtok_cost": "0.27",
+    "endpoints_thinkingmachines_inkling_nvfp4_completion_mtok_cost": "5",
+    "endpoints_thinkingmachines_inkling_nvfp4_prompt_mtok_cost": "1.20",
+    "endpoints_thinkingmachines_inkling_nvfp4_reasoning_mtok_cost": "5",
+    "endpoints_zai_org_glm_5.3_cached_prompt_mtok_cost": "0.26",
+    "endpoints_zai_org_glm_5.3_completion_mtok_cost": "4.40",
+    "endpoints_zai_org_glm_5.3_flash_cached_prompt_mtok_cost": "0.09",
+    "endpoints_zai_org_glm_5.3_flash_completion_mtok_cost": "1.50",
+    "endpoints_zai_org_glm_5.3_flash_prompt_mtok_cost": "0.45",
+    "endpoints_zai_org_glm_5.3_flash_reasoning_mtok_cost": "1.50",
+    "endpoints_zai_org_glm_5.3_prompt_mtok_cost": "1.40",
+    "endpoints_zai_org_glm_5.3_reasoning_mtok_cost": "4.40",
+    "endpoints_zai_org_glm_5.4_cached_prompt_mtok_cost": "0.26",
+    "endpoints_zai_org_glm_5.4_completion_mtok_cost": "4.40",
+    "endpoints_zai_org_glm_5.4_prompt_mtok_cost": "1.40",
+    "endpoints_zai_org_glm_5.4_reasoning_mtok_cost": "4.40",
+    "gpu_hour_cost_a100_40gb": "2.19000",
+    "gpu_hour_cost_a100_80gb": "2.69000",
+    "gpu_hour_cost_a10g": "0.99000",
+    "gpu_hour_cost_b200": "7.49000",
+    "gpu_hour_cost_b300": "8.99000",
+    "gpu_hour_cost_h100": "4.29000",
+    "gpu_hour_cost_h200": "4.99000",
+    "gpu_hour_cost_l4": "0.74000",
+    "gpu_hour_cost_l40s": "1.99000",
+    "gpu_hour_cost_rtx6000": "3.39000",
+    "gpu_hour_cost_t4": "0.54000",
+    "mem_gib_hour_cost": "0.00800",
+    "mem_gib_hour_cost_sandbox": "0.024000",
+    "mem_gib_hour_cost_windows_sandbox": "0.024000",
+    "volume_storage_gib_month_cost": "0.09000"
+  },
+  "summary": {
+    "metered_cost": "13.41099293",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "free_storage": "-0E-8",
+      "credits": "-13.41000000",
+      "network_egress_allowance": "-0.00099293",
+      "plan_cost": "0E-8",
+      "reservation_adjustment": "-0E-8"
+    },
+    "metered_cost_breakdown": {
+      "network_egress": "0.00099293",
+      "llm_tokens": "0E-8",
+      "ephemeral_apps": "13.41374866",
+      "volumes": "0E-8"
+    }
+  },
+  "report": [
+    {
+      "object_id": "ap-T5iW6dPxfyTj9Y7amTfIOU",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-14T00:00:00",
+      "cost": "0.71606700"
+    },
+    {
+      "object_id": "ap-YCDBVV59VM0a8h3eBSvWCC",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-14T00:00:00",
+      "cost": "0.19097074"
+    },
+    {
+      "object_id": "ap-k54bi8l6ZG3Vd1zgAO0Sz4",
+      "description": "lfm3-gpu-check",
+      "environment": "main",
+      "interval_start": "2026-12-14T00:00:00",
+      "cost": "0.00563201"
+    },
+    {
+      "object_id": "ap-kBCXyQ2CfSCXd44Y106k6H",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-14T00:00:00",
+      "cost": "0.23690654"
+    },
+    {
+      "object_id": "ap-rvpTssgDcIa6HoHaEcdQBU",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-14T00:00:00",
+      "cost": "0.14950652"
+    },
+    {
+      "object_id": "ap-tZ75qZeHXTcEyVBF3YBR4K",
+      "description": "lfm3-ruler-pilot",
+      "environment": "main",
+      "interval_start": "2026-12-14T00:00:00",
+      "cost": "0.30258309"
+    },
+    {
+      "object_id": "ap-6eKrd8RRXPCviDHFzhbuiN",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "0.41766615"
+    },
+    {
+      "object_id": "ap-7WAapUzs3dluFJqLRTEEZA",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "2.06222756"
+    },
+    {
+      "object_id": "ap-7jKe8roZjHP2Vknnqk1aO6",
+      "description": "lfm3-retrieval-v3",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "0.37969227"
+    },
+    {
+      "object_id": "ap-GKhBYHjrcXYskOf4kLNAzA",
+      "description": "lfm3-retrieval-v3",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "0.00748693"
+    },
+    {
+      "object_id": "ap-SOD8E5KOWEsEwYNhB3ZEHY",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "1.88563266"
+    },
+    {
+      "object_id": "ap-T5iW6dPxfyTj9Y7amTfIOU",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "1.24068445"
+    },
+    {
+      "object_id": "ap-qVhwOZIP9p2VR52rd1RWQw",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "1.87225710"
+    },
+    {
+      "object_id": "ap-qwC8pOmaEs16z0WQ9APGNa",
+      "description": "lfm3-retrieval-v3",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "0.13651719"
+    },
+    {
+      "object_id": "ap-s5X0JWdbWpGDStFVOPrXku",
+      "description": "lfm3-validation-v2",
+      "environment": "main",
+      "interval_start": "2026-12-15T00:00:00",
+      "cost": "2.20221693"
+    },
+    {
+      "object_id": "ap-3MYckHnAjfj0D4yvBhHAZh",
+      "description": "lfm3-retrieval-v3-phase2c1",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.12867046"
+    },
+    {
+      "object_id": "ap-COF7iFv6lrzpcnsyOEXXKS",
+      "description": "lfm3-retrieval-v3-phase2c1",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.21781706"
+    },
+    {
+      "object_id": "ap-NhUP6KxRK717Nky1TgB7Tu",
+      "description": "lfm3-retrieval-v3-phase2c2",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.15844483"
+    },
+    {
+      "object_id": "ap-ZZQ263G6tIGkKPLJIgZNo6",
+      "description": "lfm3-retrieval-v3-phase2c1",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.11336194"
+    },
+    {
+      "object_id": "ap-cdHMkbqdPcgxlnqHJokeGq",
+      "description": "lfm3-retrieval-v3-phase2c1-control",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.05407063"
+    },
+    {
+      "object_id": "ap-e0SV7PqGJBAG81Qp0YvXRM",
+      "description": "lfm3-retrieval-v3-phase2c1",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.03340705"
+    },
+    {
+      "object_id": "ap-gxyCwaZ9t5amqqqcGFszLV",
+      "description": "lfm3-retrieval-v3-phase2c1",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.61707883"
+    },
+    {
+      "object_id": "ap-h9Z0XopPzwbwPHVENFEmR9",
+      "description": "lfm3-retrieval-v3-phase2c1",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.03536477"
+    },
+    {
+      "object_id": "ap-vH9WvBXBAwfBrRry7cl0iR",
+      "description": "lfm3-retrieval-v3-phase2c1-control",
+      "environment": "main",
+      "interval_start": "2026-12-16T00:00:00",
+      "cost": "0.13608066"
+    }
+  ],
+  "end_utc": "20261216T184502Z"
+}

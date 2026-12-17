@@ -1,0 +1,26 @@
+--- a/scripts/run_ruler_screen.py
++++ b/scripts/run_ruler_screen.py
+@@ -180,7 +180,7 @@
+     p.add_argument("--think-budget-tokens", type=int, default=None)
+     p.add_argument("--close-think-on-repeat", action="store_true")
+     p.add_argument("--save-token-ids", action="store_true", help="Save generated_token_ids in raw/responses.jsonl for exact cap-view verification")
+-    p.add_argument("--suppress-live-scores", action="store_true", help="Suppress per-item scores from live progress logs (operational telemetry only)")
++    p.add_argument("--suppress-live-scores", action="store_true", help="Hide per-item, task and macro scores from stdout. Save grades and summary on disk.")
+     p.add_argument("--resume", action="store_true")
+     args = p.parse_args()
+ 
+@@ -415,6 +415,14 @@
+     summary["responses_jsonl_sha256"] = sha256_file(responses_path)
+     summary["graded_jsonl_sha256"] = sha256_file(graded_path)
+     write_new_json(summary_path, summary)
++    print_screen_summary(summary, suppress_live_scores=args.suppress_live_scores)
++
++
++def print_screen_summary(summary: dict[str, Any], *, suppress_live_scores: bool) -> None:
++    # A shard ends before the paired screen is complete. Its scores must stay offline.
++    if suppress_live_scores:
++        print("[RULER screen] Complete. Saved verified run summary.", flush=True)
++        return
+ 
+     print("\n=== SCREEN SUMMARY ===", flush=True)
+     print(

@@ -1,0 +1,817 @@
+{
+  "Phase6_64K": {
+    "n": 100,
+    "metrics": {
+      "official_score": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 20,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.49,
+          "candidate_mean": 0.507,
+          "diff": 0.017,
+          "diff_pp": 1.7,
+          "se": 0.033464,
+          "ci_two_sided": [
+            -0.048,
+            0.083
+          ],
+          "ci_two_sided_pp": [
+            -4.8,
+            8.3
+          ],
+          "one_sided_lower": -0.038,
+          "one_sided_lower_pp": -3.8,
+          "per_stratum_diff_pp": {
+            "cwe": 8.5,
+            "niah_multikey_2": 10.0,
+            "niah_multikey_3": 10.0,
+            "qa_1": -15.0,
+            "qa_2": -5.0
+          }
+        },
+        "wins": 15,
+        "losses": 6,
+        "exact_mcnemar_p": null
+      },
+      "strict_completion_score": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 20,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.36,
+          "candidate_mean": 0.39,
+          "diff": 0.03,
+          "diff_pp": 3.0,
+          "se": 0.042578,
+          "ci_two_sided": [
+            -0.05,
+            0.11
+          ],
+          "ci_two_sided_pp": [
+            -5.0,
+            11.0
+          ],
+          "one_sided_lower": -0.04,
+          "one_sided_lower_pp": -4.0,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "niah_multikey_2": 10.0,
+            "niah_multikey_3": 10.0,
+            "qa_1": 5.0,
+            "qa_2": -10.0
+          }
+        },
+        "wins": 11,
+        "losses": 8,
+        "exact_mcnemar_p": null
+      },
+      "final_answer_correct": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 20,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.3,
+          "candidate_mean": 0.35,
+          "diff": 0.05,
+          "diff_pp": 5.0,
+          "se": 0.042613,
+          "ci_two_sided": [
+            -0.03,
+            0.13
+          ],
+          "ci_two_sided_pp": [
+            -3.0,
+            13.0
+          ],
+          "one_sided_lower": -0.02,
+          "one_sided_lower_pp": -2.0,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "niah_multikey_2": 10.0,
+            "niah_multikey_3": 10.0,
+            "qa_1": 10.0,
+            "qa_2": -5.0
+          }
+        },
+        "wins": 12,
+        "losses": 7,
+        "exact_mcnemar_p": 0.359283447265625
+      }
+    },
+    "per_task": {
+      "cwe": {
+        "n": 20,
+        "base_off": 0.0,
+        "cand_off": 8.5,
+        "diff_off": 8.5,
+        "base_str": 0.0,
+        "cand_str": 0.0,
+        "diff_str": 0.0,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 7,
+        "cand_cap": 14,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multikey_2": {
+        "n": 20,
+        "base_off": 75.0,
+        "cand_off": 85.0,
+        "diff_off": 10.0,
+        "base_str": 75.0,
+        "cand_str": 85.0,
+        "diff_str": 10.0,
+        "base_fac": 75.0,
+        "cand_fac": 85.0,
+        "diff_fac": 10.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 3,
+        "fac_losses": 1
+      },
+      "niah_multikey_3": {
+        "n": 20,
+        "base_off": 0.0,
+        "cand_off": 10.0,
+        "diff_off": 10.0,
+        "base_str": 0.0,
+        "cand_str": 10.0,
+        "diff_str": 10.0,
+        "base_fac": 0.0,
+        "cand_fac": 10.0,
+        "diff_fac": 10.0,
+        "base_cap": 12,
+        "cand_cap": 16,
+        "fac_wins": 2,
+        "fac_losses": 0
+      },
+      "qa_1": {
+        "n": 20,
+        "base_off": 95.0,
+        "cand_off": 80.0,
+        "diff_off": -15.0,
+        "base_str": 60.0,
+        "cand_str": 65.0,
+        "diff_str": 5.0,
+        "base_fac": 40.0,
+        "cand_fac": 50.0,
+        "diff_fac": 10.0,
+        "base_cap": 7,
+        "cand_cap": 4,
+        "fac_wins": 4,
+        "fac_losses": 2
+      },
+      "qa_2": {
+        "n": 20,
+        "base_off": 75.0,
+        "cand_off": 70.0,
+        "diff_off": -5.0,
+        "base_str": 45.0,
+        "cand_str": 35.0,
+        "diff_str": -10.0,
+        "base_fac": 35.0,
+        "cand_fac": 30.0,
+        "diff_fac": -5.0,
+        "base_cap": 6,
+        "cand_cap": 7,
+        "fac_wins": 3,
+        "fac_losses": 4
+      }
+    }
+  },
+  "Phase6_128K": {
+    "n": 100,
+    "metrics": {
+      "official_score": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 20,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.352,
+          "candidate_mean": 0.476,
+          "diff": 0.124,
+          "diff_pp": 12.4,
+          "se": 0.047496,
+          "ci_two_sided": [
+            0.031,
+            0.218025
+          ],
+          "ci_two_sided_pp": [
+            3.1,
+            21.802
+          ],
+          "one_sided_lower": 0.045,
+          "one_sided_lower_pp": 4.5,
+          "per_stratum_diff_pp": {
+            "cwe": 2.0,
+            "niah_multikey_2": 25.0,
+            "niah_multikey_3": 10.0,
+            "qa_1": 15.0,
+            "qa_2": 10.0
+          }
+        },
+        "wins": 22,
+        "losses": 8,
+        "exact_mcnemar_p": null
+      },
+      "strict_completion_score": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 20,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.291,
+          "candidate_mean": 0.35,
+          "diff": 0.059,
+          "diff_pp": 5.9,
+          "se": 0.048274,
+          "ci_two_sided": [
+            -0.032,
+            0.157
+          ],
+          "ci_two_sided_pp": [
+            -3.2,
+            15.7
+          ],
+          "one_sided_lower": -0.021,
+          "one_sided_lower_pp": -2.1,
+          "per_stratum_diff_pp": {
+            "cwe": -0.5,
+            "niah_multikey_2": 25.0,
+            "niah_multikey_3": 5.0,
+            "qa_1": 0.0,
+            "qa_2": 0.0
+          }
+        },
+        "wins": 15,
+        "losses": 10,
+        "exact_mcnemar_p": null
+      },
+      "final_answer_correct": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 20,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.16,
+          "candidate_mean": 0.28,
+          "diff": 0.12,
+          "diff_pp": 12.0,
+          "se": 0.044669,
+          "ci_two_sided": [
+            0.03,
+            0.21
+          ],
+          "ci_two_sided_pp": [
+            3.0,
+            21.0
+          ],
+          "one_sided_lower": 0.05,
+          "one_sided_lower_pp": 5.0,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "niah_multikey_2": 25.0,
+            "niah_multikey_3": 0.0,
+            "qa_1": 20.0,
+            "qa_2": 15.0
+          }
+        },
+        "wins": 17,
+        "losses": 5,
+        "exact_mcnemar_p": 0.01690053939819336
+      }
+    },
+    "per_task": {
+      "cwe": {
+        "n": 20,
+        "base_off": 1.0,
+        "cand_off": 3.0,
+        "diff_off": 2.0,
+        "base_str": 0.5,
+        "cand_str": 0.0,
+        "diff_str": -0.5,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 9,
+        "cand_cap": 15,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multikey_2": {
+        "n": 20,
+        "base_off": 40.0,
+        "cand_off": 65.0,
+        "diff_off": 25.0,
+        "base_str": 40.0,
+        "cand_str": 65.0,
+        "diff_str": 25.0,
+        "base_fac": 40.0,
+        "cand_fac": 65.0,
+        "diff_fac": 25.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 8,
+        "fac_losses": 3
+      },
+      "niah_multikey_3": {
+        "n": 20,
+        "base_off": 0.0,
+        "cand_off": 10.0,
+        "diff_off": 10.0,
+        "base_str": 0.0,
+        "cand_str": 5.0,
+        "diff_str": 5.0,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 4,
+        "cand_cap": 18,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "qa_1": {
+        "n": 20,
+        "base_off": 75.0,
+        "cand_off": 90.0,
+        "diff_off": 15.0,
+        "base_str": 70.0,
+        "cand_str": 70.0,
+        "diff_str": 0.0,
+        "base_fac": 25.0,
+        "cand_fac": 45.0,
+        "diff_fac": 20.0,
+        "base_cap": 1,
+        "cand_cap": 4,
+        "fac_wins": 4,
+        "fac_losses": 0
+      },
+      "qa_2": {
+        "n": 20,
+        "base_off": 60.0,
+        "cand_off": 70.0,
+        "diff_off": 10.0,
+        "base_str": 35.0,
+        "cand_str": 35.0,
+        "diff_str": 0.0,
+        "base_fac": 15.0,
+        "cand_fac": 30.0,
+        "diff_fac": 15.0,
+        "base_cap": 9,
+        "cand_cap": 8,
+        "fac_wins": 5,
+        "fac_losses": 2
+      }
+    }
+  },
+  "Modal_Pilot_128K": {
+    "n": 13,
+    "metrics": {
+      "official_score": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 13,
+          "n_strata": 13,
+          "n_clusters_per_stratum": {
+            "cwe": 1,
+            "fwe": 1,
+            "niah_multikey_1": 1,
+            "niah_multikey_2": 1,
+            "niah_multikey_3": 1,
+            "niah_multiquery": 1,
+            "niah_multivalue": 1,
+            "niah_single_1": 1,
+            "niah_single_2": 1,
+            "niah_single_3": 1,
+            "qa_1": 1,
+            "qa_2": 1,
+            "vt": 1
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.846154,
+          "candidate_mean": 0.846154,
+          "diff": 0.0,
+          "diff_pp": 0.0,
+          "se": 0.0,
+          "ci_two_sided": [
+            0.0,
+            0.0
+          ],
+          "ci_two_sided_pp": [
+            0.0,
+            0.0
+          ],
+          "one_sided_lower": 0.0,
+          "one_sided_lower_pp": 0.0,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "fwe": 0.0,
+            "niah_multikey_1": 0.0,
+            "niah_multikey_2": 0.0,
+            "niah_multikey_3": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "qa_1": 0.0,
+            "qa_2": 0.0,
+            "vt": 0.0
+          }
+        },
+        "wins": 0,
+        "losses": 0,
+        "exact_mcnemar_p": null
+      },
+      "strict_completion_score": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 13,
+          "n_strata": 13,
+          "n_clusters_per_stratum": {
+            "cwe": 1,
+            "fwe": 1,
+            "niah_multikey_1": 1,
+            "niah_multikey_2": 1,
+            "niah_multikey_3": 1,
+            "niah_multiquery": 1,
+            "niah_multivalue": 1,
+            "niah_single_1": 1,
+            "niah_single_2": 1,
+            "niah_single_3": 1,
+            "qa_1": 1,
+            "qa_2": 1,
+            "vt": 1
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.769231,
+          "candidate_mean": 0.692308,
+          "diff": -0.076923,
+          "diff_pp": -7.692,
+          "se": 0.0,
+          "ci_two_sided": [
+            -0.076923,
+            -0.076923
+          ],
+          "ci_two_sided_pp": [
+            -7.692,
+            -7.692
+          ],
+          "one_sided_lower": -0.076923,
+          "one_sided_lower_pp": -7.692,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "fwe": 0.0,
+            "niah_multikey_1": 0.0,
+            "niah_multikey_2": 0.0,
+            "niah_multikey_3": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "qa_1": 0.0,
+            "qa_2": 0.0,
+            "vt": -100.0
+          }
+        },
+        "wins": 0,
+        "losses": 1,
+        "exact_mcnemar_p": null
+      },
+      "final_answer_correct": {
+        "bootstrap": {
+          "method": "paired_stratified_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 13,
+          "n_strata": 13,
+          "n_clusters_per_stratum": {
+            "cwe": 1,
+            "fwe": 1,
+            "niah_multikey_1": 1,
+            "niah_multikey_2": 1,
+            "niah_multikey_3": 1,
+            "niah_multiquery": 1,
+            "niah_multivalue": 1,
+            "niah_single_1": 1,
+            "niah_single_2": 1,
+            "niah_single_3": 1,
+            "qa_1": 1,
+            "qa_2": 1,
+            "vt": 1
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.615385,
+          "candidate_mean": 0.692308,
+          "diff": 0.076923,
+          "diff_pp": 7.692,
+          "se": 0.0,
+          "ci_two_sided": [
+            0.076923,
+            0.076923
+          ],
+          "ci_two_sided_pp": [
+            7.692,
+            7.692
+          ],
+          "one_sided_lower": 0.076923,
+          "one_sided_lower_pp": 7.692,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "fwe": 0.0,
+            "niah_multikey_1": 0.0,
+            "niah_multikey_2": 0.0,
+            "niah_multikey_3": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "qa_1": 100.0,
+            "qa_2": 0.0,
+            "vt": 0.0
+          }
+        },
+        "wins": 1,
+        "losses": 0,
+        "exact_mcnemar_p": 1.0
+      }
+    },
+    "per_task": {
+      "cwe": {
+        "n": 1,
+        "base_off": 0.0,
+        "cand_off": 0.0,
+        "diff_off": 0.0,
+        "base_str": 0.0,
+        "cand_str": 0.0,
+        "diff_str": 0.0,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 1,
+        "cand_cap": 1,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "fwe": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multikey_1": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multikey_2": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multikey_3": {
+        "n": 1,
+        "base_off": 0.0,
+        "cand_off": 0.0,
+        "diff_off": 0.0,
+        "base_str": 0.0,
+        "cand_str": 0.0,
+        "diff_str": 0.0,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 1,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multiquery": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_multivalue": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_single_1": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_single_2": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "niah_single_3": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 100.0,
+        "cand_fac": 100.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "qa_1": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 100.0,
+        "diff_str": 0.0,
+        "base_fac": 0.0,
+        "cand_fac": 100.0,
+        "diff_fac": 100.0,
+        "base_cap": 0,
+        "cand_cap": 0,
+        "fac_wins": 1,
+        "fac_losses": 0
+      },
+      "qa_2": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 0.0,
+        "cand_str": 0.0,
+        "diff_str": 0.0,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 1,
+        "cand_cap": 1,
+        "fac_wins": 0,
+        "fac_losses": 0
+      },
+      "vt": {
+        "n": 1,
+        "base_off": 100.0,
+        "cand_off": 100.0,
+        "diff_off": 0.0,
+        "base_str": 100.0,
+        "cand_str": 0.0,
+        "diff_str": -100.0,
+        "base_fac": 0.0,
+        "cand_fac": 0.0,
+        "diff_fac": 0.0,
+        "base_cap": 0,
+        "cand_cap": 1,
+        "fac_wins": 0,
+        "fac_losses": 0
+      }
+    }
+  }
+}

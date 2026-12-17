@@ -1,0 +1,30 @@
+{
+  "shard_completed": true,
+  "shard": "shard_1",
+  "tables": [
+    "phase2b1_dev_64k_t002",
+    "phase2b1_dev_64k_t003"
+  ],
+  "binding_sha256": "89c9ebfe55a7768376c6246b751090a9e55d7907689c98572de295a8d1af5927",
+  "worker_host": "modal",
+  "n_cells": 8,
+  "responses_jsonl_sha256": "155208c98f0a8114547acb4cd7ed86279f8bad6be58fc205c44ee0592f65ea5c",
+  "candidate_scores_jsonl_sha256": "f3448a4579773730d7666cf186b7d29a8fc5fb88669d1fea6d0298d976c96b12",
+  "observed_output_tokens_by_arm": {
+    "baseline_unhooked": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "mask_prose_keep_two": [
+      105,
+      92,
+      36,
+      75
+    ]
+  },
+  "total_output_tokens": 404,
+  "total_generation_seconds": 82.67,
+  "total_candidate_seconds": 72.64
+}

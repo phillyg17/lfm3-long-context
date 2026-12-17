@@ -1,0 +1,26 @@
+[
+  {
+    "shard": "phase2b1_dev_64k_t001",
+    "wall_seconds": 664.64,
+    "subprocess_seconds": 657.68,
+    "est_usd": 0.2238,
+    "total_output_tokens": 17706,
+    "promo_rem_usd": 17.4592
+  },
+  {
+    "shard": "phase2b1_dev_64k_t002",
+    "wall_seconds": 566.77,
+    "subprocess_seconds": 563.15,
+    "est_usd": 0.1908,
+    "total_output_tokens": 14291,
+    "promo_rem_usd": 17.2699
+  },
+  {
+    "shard": "phase2b1_dev_64k_t003",
+    "wall_seconds": 602.48,
+    "subprocess_seconds": 598.98,
+    "est_usd": 0.2029,
+    "total_output_tokens": 15495,
+    "promo_rem_usd": 17.0678
+  }
+]

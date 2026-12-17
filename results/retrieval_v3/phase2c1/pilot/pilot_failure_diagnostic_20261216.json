@@ -1,0 +1,70 @@
+{
+  "recorded_at_utc": "2026-12-16T14:27:33.814669+00:00",
+  "modal_app_id": "ap-h9Z0XopPzwbwPHVENFEmR9",
+  "gpu": "NVIDIA A10G (Modal A10)",
+  "condition_failed": "mid_0",
+  "status": "STOPPED_ON_EMPTY_MASK_DECODE_PARITY_FAILURE",
+  "actual_modal_billed_usd": 0.03166232,
+  "six_layer_probe_mid_0": {
+    "max_abs_diff": 0.0,
+    "top1_agree": true,
+    "est_single_probe_seconds": 9.52,
+    "peak_cuda_allocated_mb": 5362.3,
+    "passed": true
+  },
+  "empty_mask_mid_0": {
+    "max_prefill_logit_diff": 0.0,
+    "prefill_top1_agree": true,
+    "decode_steps_checked": 128,
+    "max_decode_step_logit_diff": 0.71875,
+    "all_decode_top1_agree": true,
+    "max_cand_logp_diff_vs_sdpa": 0.0,
+    "max_cand_order_reversal_diff_baseline": 0.0,
+    "max_cand_order_reversal_diff_empty_mask": 0.0,
+    "cache_integrity": {
+      "n_conv_layers_checked": 13,
+      "n_sliding_layers_checked": 5,
+      "n_mixed_body_rows_checked": 2305,
+      "prefix_only_max_kv_diff": 0.0,
+      "prefix_only_max_sliding_kv_diff": 0.0,
+      "prefix_only_max_conv_diff": 0.0,
+      "prefix_only_max_logit_diff": 0.0,
+      "mixed_chunk_max_pre_kv_diff": 0.0,
+      "mixed_chunk_max_pre_sliding_kv_diff": 0.0,
+      "mixed_chunk_max_body_hidden_diff": 0.0,
+      "single_update_per_layer_ok": true,
+      "full_last_seq_lengths": {
+        "2": 63789,
+        "6": 63789,
+        "10": 63789,
+        "14": 63789,
+        "18": 63789,
+        "22": 63789
+      },
+      "passed": true
+    },
+    "hooks_restored": true,
+    "active_path_fired_all_stages": true,
+    "mixed_chunk_calls": {
+      "2": 1,
+      "6": 1,
+      "10": 1,
+      "14": 1,
+      "18": 1,
+      "22": 1
+    },
+    "tail_only_calls": {
+      "2": 132,
+      "6": 132,
+      "10": 132,
+      "14": 132,
+      "18": 132,
+      "22": 132
+    },
+    "tolerance": 0.0001,
+    "passed": false,
+    "peak_cuda_allocated_mb": 7759.5,
+    "peak_cuda_reserved_mb": 9386.0
+  },
+  "verified_root_cause": "For past_len>0 and q_len>1 (mixed-chunk prefill & multi-token candidates), transformers passes a 4D boolean attention_mask on the unhooked path, so both unhooked and composed-mask paths invoke the identical Memory-Efficient CUDA SDPA kernel (0.00e+00 diff). For single-token decode (q_len==1), transformers passes attention_mask=None on the unhooked path (dispatching to FlashAttention-2), whereas passing an explicit 4D boolean mask [1, 1, 1, 63790] disables FlashAttention-2 and forces PyTorch CUDA SDPA onto Memory-Efficient/Math attention, causing BF16 reduction-order drift across 63,790 keys and 128 autoregressive steps (max_decode_step_logit_diff=0.71875, all 128 top-1 identical)."
+}

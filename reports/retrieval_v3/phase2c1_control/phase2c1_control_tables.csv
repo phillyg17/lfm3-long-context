@@ -1,0 +1,9 @@
+table_id,condition,arm,n_masked_tokens,n_visible_prompt_tokens,free_q1,free_q2,free_sum,free_both,caps,exact_key_mentions,scorer_query_key_labels,mean_out_tokens,mean_gen_s,mean_cand_s,k1_switch,k1_tie,k1_D_diff,k2_switch,k2_tie,k2_D_diff,k5_switch,k5_tie,k5_D_diff,all_switch,all_tie,all_D_diff
+phase2b1_dev_64k_t000,mid_0,baseline_unhooked,0,63874,1,1,2,1,0,0,0,23.0,10.31,8.93,1,0,38.125,1,0,38.198314,1,0,38.203718,1,0,38.205457
+phase2b1_dev_64k_t001,mid_0,baseline_unhooked,0,63929,1,1,2,1,0,0,0,22.0,9.37,9.02,1,0,34.593751,1,0,34.735021,1,0,34.78498,1,0,34.787475
+phase2b1_dev_64k_t002,mid_0,baseline_unhooked,0,63918,1,1,2,1,0,0,0,24.0,9.96,8.98,1,0,35.304688,1,0,35.305746,1,0,35.30594,1,0,35.306719
+phase2b1_dev_64k_t003,mid_0,baseline_unhooked,0,64023,1,1,2,1,0,0,0,24.0,9.52,9.1,1,0,28.437499,1,0,29.157803,1,0,29.163661,1,0,29.165686
+phase2b1_dev_64k_t000,mid_0,mask_prose_keep_two,63684,190,1,1,2,1,0,2,0,89.5,11.07,9.0,1,0,13.8125,1,0,13.860055,1,0,13.868666,1,0,13.869027
+phase2b1_dev_64k_t001,mid_0,mask_prose_keep_two,63746,183,0,1,1,0,0,2,0,119.0,11.81,9.08,1,0,17.312501,1,0,17.433412,1,0,17.697417,1,0,17.699659
+phase2b1_dev_64k_t002,mid_0,mask_prose_keep_two,63716,202,1,1,2,1,0,2,0,98.5,11.44,9.05,1,0,13.257812,1,0,13.259045,1,0,13.259337,1,0,13.260018
+phase2b1_dev_64k_t003,mid_0,mask_prose_keep_two,63831,192,1,1,2,1,0,1,0,55.5,10.41,9.18,0,0,9.8125,0,0,9.847153,0,0,9.847257,0,0,9.847337

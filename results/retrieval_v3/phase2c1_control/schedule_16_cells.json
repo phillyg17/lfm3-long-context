@@ -1,0 +1,542 @@
+{
+  "schema_version": "retrieval_v3_phase2c1_control_schedule_v1",
+  "n_unique_cells": 16,
+  "n_tables": 4,
+  "shards": {
+    "shard_0": [
+      "phase2b1_dev_64k_t000_mid_0_q1__baseline_unhooked",
+      "phase2b1_dev_64k_t000_mid_0_q1__mask_prose_keep_two",
+      "phase2b1_dev_64k_t000_mid_0_q2__mask_prose_keep_two",
+      "phase2b1_dev_64k_t000_mid_0_q2__baseline_unhooked",
+      "phase2b1_dev_64k_t001_mid_0_q1__mask_prose_keep_two",
+      "phase2b1_dev_64k_t001_mid_0_q1__baseline_unhooked",
+      "phase2b1_dev_64k_t001_mid_0_q2__baseline_unhooked",
+      "phase2b1_dev_64k_t001_mid_0_q2__mask_prose_keep_two"
+    ],
+    "shard_1": [
+      "phase2b1_dev_64k_t002_mid_0_q2__baseline_unhooked",
+      "phase2b1_dev_64k_t002_mid_0_q2__mask_prose_keep_two",
+      "phase2b1_dev_64k_t002_mid_0_q1__mask_prose_keep_two",
+      "phase2b1_dev_64k_t002_mid_0_q1__baseline_unhooked",
+      "phase2b1_dev_64k_t003_mid_0_q2__mask_prose_keep_two",
+      "phase2b1_dev_64k_t003_mid_0_q2__baseline_unhooked",
+      "phase2b1_dev_64k_t003_mid_0_q1__baseline_unhooked",
+      "phase2b1_dev_64k_t003_mid_0_q1__mask_prose_keep_two"
+    ]
+  },
+  "schedule_sha256": "2c676df07c911db1dfab9228d51d6612affe9c12f5388dada8ef57c4e5038a91",
+  "cells": [
+    {
+      "execution_index": 1,
+      "cell_id": "phase2b1_dev_64k_t000_mid_0_q1__baseline_unhooked",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t000",
+      "table_index": 0,
+      "generator_seed": 322100,
+      "item_id": "phase2b1_dev_64k_t000_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q1",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t000_64k",
+      "sampling_seed": 99524272,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "6f913d463810419723017b05fab6f776833b6d771c89e6e53a370d96356e2a79",
+      "rendered_sha256": "281d1202a7be8308a489b17a9eb5d356eb151a3a0da840db4c5b8c061e520ef0",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 63874
+    },
+    {
+      "execution_index": 2,
+      "cell_id": "phase2b1_dev_64k_t000_mid_0_q1__mask_prose_keep_two",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t000",
+      "table_index": 0,
+      "generator_seed": 322100,
+      "item_id": "phase2b1_dev_64k_t000_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q1",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t000_64k",
+      "sampling_seed": 99524272,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "6f913d463810419723017b05fab6f776833b6d771c89e6e53a370d96356e2a79",
+      "rendered_sha256": "281d1202a7be8308a489b17a9eb5d356eb151a3a0da840db4c5b8c061e520ef0",
+      "expected_mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "expected_visible_prompt_tokens": 190
+    },
+    {
+      "execution_index": 3,
+      "cell_id": "phase2b1_dev_64k_t000_mid_0_q2__mask_prose_keep_two",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t000",
+      "table_index": 0,
+      "generator_seed": 322100,
+      "item_id": "phase2b1_dev_64k_t000_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q2",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t000_64k",
+      "sampling_seed": 99524272,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "6050959e41620278637d36b93e887537bcc8bc616726b56a0772ec438f6aaf41",
+      "rendered_sha256": "323a314754a524a318985526b5caf99d4d4ff7a215c115356e2163c073db7572",
+      "expected_mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "expected_visible_prompt_tokens": 190
+    },
+    {
+      "execution_index": 4,
+      "cell_id": "phase2b1_dev_64k_t000_mid_0_q2__baseline_unhooked",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t000",
+      "table_index": 0,
+      "generator_seed": 322100,
+      "item_id": "phase2b1_dev_64k_t000_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q2",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t000_64k",
+      "sampling_seed": 99524272,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "6050959e41620278637d36b93e887537bcc8bc616726b56a0772ec438f6aaf41",
+      "rendered_sha256": "323a314754a524a318985526b5caf99d4d4ff7a215c115356e2163c073db7572",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 63874
+    },
+    {
+      "execution_index": 5,
+      "cell_id": "phase2b1_dev_64k_t001_mid_0_q1__mask_prose_keep_two",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t001",
+      "table_index": 1,
+      "generator_seed": 322101,
+      "item_id": "phase2b1_dev_64k_t001_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q1",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t001_64k",
+      "sampling_seed": 57725569,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "4ce1ab534ccc034fa17a2ff37fed30ba103dc3103035f7b88d7a6834fff12f8f",
+      "rendered_sha256": "3e9a94db82e9ae1039dcefb4f3841552cd30dac34a088adad53778622660d99e",
+      "expected_mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "expected_visible_prompt_tokens": 183
+    },
+    {
+      "execution_index": 6,
+      "cell_id": "phase2b1_dev_64k_t001_mid_0_q1__baseline_unhooked",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t001",
+      "table_index": 1,
+      "generator_seed": 322101,
+      "item_id": "phase2b1_dev_64k_t001_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q1",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t001_64k",
+      "sampling_seed": 57725569,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "4ce1ab534ccc034fa17a2ff37fed30ba103dc3103035f7b88d7a6834fff12f8f",
+      "rendered_sha256": "3e9a94db82e9ae1039dcefb4f3841552cd30dac34a088adad53778622660d99e",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 63929
+    },
+    {
+      "execution_index": 7,
+      "cell_id": "phase2b1_dev_64k_t001_mid_0_q2__baseline_unhooked",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t001",
+      "table_index": 1,
+      "generator_seed": 322101,
+      "item_id": "phase2b1_dev_64k_t001_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q2",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t001_64k",
+      "sampling_seed": 57725569,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "555741423b50e7c43aecdcb692480e82a98ccc36b3d324b3896a88224f10368f",
+      "rendered_sha256": "f26f670b5df74ac378c724cb3ce745488b9d4c09b41386dcc8d385c6ae8287fb",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 63929
+    },
+    {
+      "execution_index": 8,
+      "cell_id": "phase2b1_dev_64k_t001_mid_0_q2__mask_prose_keep_two",
+      "shard_id": "shard_0",
+      "table_id": "phase2b1_dev_64k_t001",
+      "table_index": 1,
+      "generator_seed": 322101,
+      "item_id": "phase2b1_dev_64k_t001_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q2",
+      "query_order": [
+        "q1",
+        "q2"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t001_64k",
+      "sampling_seed": 57725569,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "555741423b50e7c43aecdcb692480e82a98ccc36b3d324b3896a88224f10368f",
+      "rendered_sha256": "f26f670b5df74ac378c724cb3ce745488b9d4c09b41386dcc8d385c6ae8287fb",
+      "expected_mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "expected_visible_prompt_tokens": 183
+    },
+    {
+      "execution_index": 9,
+      "cell_id": "phase2b1_dev_64k_t002_mid_0_q2__baseline_unhooked",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t002",
+      "table_index": 2,
+      "generator_seed": 322102,
+      "item_id": "phase2b1_dev_64k_t002_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q2",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t002_64k",
+      "sampling_seed": 492078089,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "8796afc97b3ce9ed94d9fc67f715c8da7afe89a922b2bb0d1889a41138e2c16f",
+      "rendered_sha256": "66db751b2aa416e84a77a56925a9265407a966fde4de05ca0783c6c7a30feb7a",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 63918
+    },
+    {
+      "execution_index": 10,
+      "cell_id": "phase2b1_dev_64k_t002_mid_0_q2__mask_prose_keep_two",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t002",
+      "table_index": 2,
+      "generator_seed": 322102,
+      "item_id": "phase2b1_dev_64k_t002_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q2",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t002_64k",
+      "sampling_seed": 492078089,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "8796afc97b3ce9ed94d9fc67f715c8da7afe89a922b2bb0d1889a41138e2c16f",
+      "rendered_sha256": "66db751b2aa416e84a77a56925a9265407a966fde4de05ca0783c6c7a30feb7a",
+      "expected_mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "expected_visible_prompt_tokens": 202
+    },
+    {
+      "execution_index": 11,
+      "cell_id": "phase2b1_dev_64k_t002_mid_0_q1__mask_prose_keep_two",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t002",
+      "table_index": 2,
+      "generator_seed": 322102,
+      "item_id": "phase2b1_dev_64k_t002_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q1",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t002_64k",
+      "sampling_seed": 492078089,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "7420f0006eeb8742b66d6a7ba949f8571832f651b683b0a864c9e5d4c7913af8",
+      "rendered_sha256": "462dd6e38f12cb266d74f8ec81a7675eef34e1b892c8aa52a5918449974ad689",
+      "expected_mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "expected_visible_prompt_tokens": 202
+    },
+    {
+      "execution_index": 12,
+      "cell_id": "phase2b1_dev_64k_t002_mid_0_q1__baseline_unhooked",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t002",
+      "table_index": 2,
+      "generator_seed": 322102,
+      "item_id": "phase2b1_dev_64k_t002_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q1",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": true,
+      "base_group_id": "phase2b1_dev_64k_t002_64k",
+      "sampling_seed": 492078089,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "7420f0006eeb8742b66d6a7ba949f8571832f651b683b0a864c9e5d4c7913af8",
+      "rendered_sha256": "462dd6e38f12cb266d74f8ec81a7675eef34e1b892c8aa52a5918449974ad689",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 63918
+    },
+    {
+      "execution_index": 13,
+      "cell_id": "phase2b1_dev_64k_t003_mid_0_q2__mask_prose_keep_two",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t003",
+      "table_index": 3,
+      "generator_seed": 322103,
+      "item_id": "phase2b1_dev_64k_t003_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q2",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t003_64k",
+      "sampling_seed": 1149432156,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "ccb3d2f1673e30d4f7a9d026aed45fdd9aeeda38e2b498b36e0aa46d8c3d8e49",
+      "rendered_sha256": "3adfc40b2d1f857477e2650cf6b03a403c35260a2db1a5d25c52786d0e16925c",
+      "expected_mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "expected_visible_prompt_tokens": 192
+    },
+    {
+      "execution_index": 14,
+      "cell_id": "phase2b1_dev_64k_t003_mid_0_q2__baseline_unhooked",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t003",
+      "table_index": 3,
+      "generator_seed": 322103,
+      "item_id": "phase2b1_dev_64k_t003_mid_0_q2",
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q2",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q2",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "mask_prose_keep_two",
+        "baseline_unhooked"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t003_64k",
+      "sampling_seed": 1149432156,
+      "candidate_score_order": [
+        "v1",
+        "v2"
+      ],
+      "prompt_sha256": "ccb3d2f1673e30d4f7a9d026aed45fdd9aeeda38e2b498b36e0aa46d8c3d8e49",
+      "rendered_sha256": "3adfc40b2d1f857477e2650cf6b03a403c35260a2db1a5d25c52786d0e16925c",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 64023
+    },
+    {
+      "execution_index": 15,
+      "cell_id": "phase2b1_dev_64k_t003_mid_0_q1__baseline_unhooked",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t003",
+      "table_index": 3,
+      "generator_seed": 322103,
+      "item_id": "phase2b1_dev_64k_t003_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "query_tag": "q1",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t003_64k",
+      "sampling_seed": 1149432156,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "0739b472f87405db222dbb67174cace7cd0e037fa67694dc17abaffb95088e50",
+      "rendered_sha256": "a7f974d99d5da49b7e73c5bfa70a5ea14f6312ba891ae191dfc9dca9d11ca8c6",
+      "expected_mask_sha256": null,
+      "expected_visible_prompt_tokens": 64023
+    },
+    {
+      "execution_index": 16,
+      "cell_id": "phase2b1_dev_64k_t003_mid_0_q1__mask_prose_keep_two",
+      "shard_id": "shard_1",
+      "table_id": "phase2b1_dev_64k_t003",
+      "table_index": 3,
+      "generator_seed": 322103,
+      "item_id": "phase2b1_dev_64k_t003_mid_0_q1",
+      "reference_dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q1",
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "query_tag": "q1",
+      "query_order": [
+        "q2",
+        "q1"
+      ],
+      "arm_order_for_query": [
+        "baseline_unhooked",
+        "mask_prose_keep_two"
+      ],
+      "pair1_first_in_body": false,
+      "base_group_id": "phase2b1_dev_64k_t003_64k",
+      "sampling_seed": 1149432156,
+      "candidate_score_order": [
+        "v2",
+        "v1"
+      ],
+      "prompt_sha256": "0739b472f87405db222dbb67174cace7cd0e037fa67694dc17abaffb95088e50",
+      "rendered_sha256": "a7f974d99d5da49b7e73c5bfa70a5ea14f6312ba891ae191dfc9dca9d11ca8c6",
+      "expected_mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "expected_visible_prompt_tokens": 192
+    }
+  ]
+}

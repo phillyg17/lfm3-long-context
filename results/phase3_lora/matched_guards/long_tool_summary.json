@@ -1,0 +1,52 @@
+{
+  "suite": "long_tool",
+  "created_at_utc": "2026-12-17T04:38:51.977337+00:00",
+  "binding": "68ceceead965bc8645ca90a53e3d3e6fb830af8dcdabf560ee62ffde2994d0e3",
+  "response_sha256": "d645ca427309fd431d00b108ceb19b747228a9cf9a803f77d0b74d7b125ec70c",
+  "adapter_off_token_hashes": {
+    "agent_hist_v2_0000": "7cf08f01db4a0ea9e070f3cead9a4108edf7996d83d1096f9efa82801b70ea42",
+    "agent_hist_v2_0001": "dece413b7e3bd4749b4e8f263c570baac1866f779c0b9ec6e115e1972451080d",
+    "agent_hist_v2_0002": "a9c71bf250c7c55df2a31099e33e3b2796f3799b6b6d906bc3e438f60769ae2e",
+    "agent_hist_v2_0100": "f8678392e95456148bdef4524b6400184fb83f4de818e87c55caf9836b3290e8",
+    "agent_hist_v2_0101": "57a8967f88a50181a14840963702c42ddb1750936c114d24e6bfa7f3ba0e2763",
+    "agent_hist_v2_0102": "0a524d38ab20acdc9eff4282a95504eb166112dac228a397efd0ae777abd2f01"
+  },
+  "prefill_chunk_size": 4096,
+  "passes_guard": true,
+  "n_pairs": 200,
+  "baseline_acc_pct": 89.5,
+  "lora_acc_pct": 93.0,
+  "diff_pp": 3.5,
+  "both_pass": 177,
+  "both_fail": 12,
+  "lora_wins_b": 9,
+  "baseline_wins_c": 2,
+  "tango": {
+    "method": "tango_1998_paired_score",
+    "n_pairs": 200,
+    "improved_b": 9,
+    "regressed_c": 2,
+    "discordance_rate": 0.055,
+    "diff": 0.035,
+    "diff_pp": 3.5,
+    "alpha": 0.05,
+    "ci_two_sided": [
+      0.00301,
+      0.07477
+    ],
+    "ci_two_sided_pp": [
+      0.301,
+      7.477
+    ],
+    "one_sided_lower": 0.008842,
+    "one_sided_lower_pp": 0.884,
+    "exact_mcnemar_p": 0.06543,
+    "non_inferiority": {
+      "margin": 0.02,
+      "bound_type": "one_sided_95_lower",
+      "lower_bound": 0.008842,
+      "passes_non_inferiority": true
+    }
+  },
+  "exact_mcnemar_p": 0.0654296875
+}

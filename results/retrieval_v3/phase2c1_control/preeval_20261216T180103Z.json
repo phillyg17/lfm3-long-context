@@ -1,0 +1,38 @@
+{
+  "account_file": "account_preeval_20261216T180054Z.json",
+  "account_sha256": "844415b10356f25a9dc399656da54f62ac10dbca519fa104eb250a3353a7beaf",
+  "rate_per_hour": "1.21260",
+  "rate_per_sec": "0.0003368334",
+  "monthly_report_usd": "13.00581788",
+  "itemized_compute_usd": "13.00482495",
+  "metered_compute_usd": "13.03770952",
+  "pending_compute_usd": "0.0329",
+  "prior_ledger": {
+    "total_usd": 1.729,
+    "completed_usd": 1.6854,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.2046
+    },
+    "counts": {
+      "completed": 11,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "active_containers": 0,
+  "active_jobs": 0,
+  "workspace": "pgoeckel11",
+  "environment": "main",
+  "utc": "20261216T180103Z",
+  "credit_source": "Refreshed workspace Starter credit popover, no change in monthly costs since refresh",
+  "billing_cycle": "Dec 1 \u2013 Dec 31, 2026",
+  "remaining_credit_usd": 17.0,
+  "paid_usd": 0,
+  "pilot_usd": "0.05407063",
+  "worst_with_pilot_wall_estimate_and_pending_and_extra_pilot_overhead_usd": 0.6323,
+  "reserve_usd": 4
+}

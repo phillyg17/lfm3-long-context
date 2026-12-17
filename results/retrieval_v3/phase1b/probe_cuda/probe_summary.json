@@ -1,0 +1,22 @@
+{
+  "schema_version": "retrieval_v3_phase1b_probe_summary_v1",
+  "completed_at_utc": "2026-12-16T00:15:07.851977+00:00",
+  "n_passes": 32,
+  "lengths": [
+    "16k",
+    "32k",
+    "64k",
+    "128k"
+  ],
+  "logit_parity": {
+    "max_abs_diff": 0.0,
+    "top1_agree": true,
+    "top10_agree": true,
+    "n_captured_keys": 12,
+    "passed": true
+  },
+  "total_seconds": 230.86,
+  "binding_sha256": "5af4acbf9b03c161b8ed3e798d84dd2dceefa4c8e9c60b19648cab6b7df6182f",
+  "records_sha256": "59ad0fcf2b3199520c88f0415c92b3608b45875d5246b05723b7886f4ece6fea",
+  "medians_sha256": "586e3d538ccd5d32f84f7e663eb3a3e0c29921fba62b09820e81764c90e9ab43"
+}

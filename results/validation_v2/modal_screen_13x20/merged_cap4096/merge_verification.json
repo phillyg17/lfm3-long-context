@@ -1,0 +1,77 @@
+{
+  "schema_version": "validation_v2_merged_shards_v1",
+  "created_at_utc": "2026-12-15T16:37:37.908167+00:00",
+  "shards_manifest_sha256": "c3ffcd01356a841273a33868fc3ed38b6fcfc56cf119d1de5771df045372deaa",
+  "stage": "modal_screen_13x20",
+  "seed": 42,
+  "cap": 4096,
+  "n_shards_merged": 40,
+  "n_pairs": 260,
+  "gpu_identity": {
+    "cuda_gpu": {
+      "capability": [
+        8,
+        9
+      ],
+      "cuda_version": "13.2",
+      "gpu_name": "NVIDIA L4"
+    },
+    "device": "cuda"
+  },
+  "selected_attempts": {
+    "shard_000": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_000",
+    "shard_001": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_001",
+    "shard_002": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_002",
+    "shard_003": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_003",
+    "shard_004": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_004",
+    "shard_005": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_005",
+    "shard_006": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_006",
+    "shard_007": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_007",
+    "shard_008": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_008",
+    "shard_009": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_009",
+    "shard_010": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_010",
+    "shard_011": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_011",
+    "shard_012": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_012",
+    "shard_013": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_013",
+    "shard_014": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_014",
+    "shard_015": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_015",
+    "shard_016": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_016",
+    "shard_017": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_017",
+    "shard_018": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_018",
+    "shard_019": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_019",
+    "shard_020": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_020",
+    "shard_021": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_021",
+    "shard_022": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_022",
+    "shard_023": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_023",
+    "shard_024": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_024",
+    "shard_025": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_025",
+    "shard_026": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_026",
+    "shard_027": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_027",
+    "shard_028": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_028",
+    "shard_029": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_029",
+    "shard_030": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_030",
+    "shard_031": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_031",
+    "shard_032": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_032",
+    "shard_033": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_033",
+    "shard_034": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_034",
+    "shard_035": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_035",
+    "shard_036": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_036",
+    "shard_037": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_037",
+    "shard_038": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_038",
+    "shard_039": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_039"
+  },
+  "arms": {
+    "baseline": {
+      "macro_official_score_pct": 70.31,
+      "macro_strict_completion_pct": 68.85,
+      "responses_jsonl_sha256": "0dd16444d5482a061544b00d589e76bbe4072264b81111180b9a0f174473964f",
+      "graded_jsonl_sha256": "6e28cf3d0e0e35374f31ab3f777636f80da5956dcdb230720983550b77d494b0"
+    },
+    "scaled": {
+      "macro_official_score_pct": 72.27,
+      "macro_strict_completion_pct": 71.38,
+      "responses_jsonl_sha256": "eb5d673e014cab3a73ea66d21b87902a50cedc8ced92fc6a6c885c927c1d4e05",
+      "graded_jsonl_sha256": "970501613b2dbdbc92f568836855b1dad4af59c0459a1f4bdede9d5b35581f8f"
+    }
+  }
+}

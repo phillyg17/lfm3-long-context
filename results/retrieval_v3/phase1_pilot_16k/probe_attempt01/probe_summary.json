@@ -1,0 +1,35 @@
+{
+  "schema_version": "retrieval_v3_phase1_probe_summary_v1",
+  "completed_at_utc": "2026-12-15T20:06:48.254802+00:00",
+  "n_passes": 4,
+  "total_seconds": 71.92,
+  "frozen_layer14_heads": [
+    15,
+    12,
+    9,
+    2,
+    5,
+    14
+  ],
+  "logit_parity": {
+    "baseline": {
+      "logit_scale_c": 0.0,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "top10_agree": true,
+      "tolerance": 0.0001,
+      "passed": true
+    },
+    "scaled": {
+      "logit_scale_c": 0.1,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "top10_agree": true,
+      "tolerance": 0.0001,
+      "passed": true
+    }
+  },
+  "records_path": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase1_pilot_16k/probe_attempt01/probe_records.jsonl"
+}

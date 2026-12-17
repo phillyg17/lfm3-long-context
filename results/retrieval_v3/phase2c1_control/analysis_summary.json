@@ -1,0 +1,497 @@
+{
+  "schema_version": "retrieval_v3_phase2c1_control_analysis_v1",
+  "generated_at_utc": "2026-12-16T18:09:35.556906+00:00",
+  "data_root": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/data/retrieval_v3/phase2b1",
+  "run_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/eval_modal_a10",
+  "device": "cuda",
+  "protocol_sha256": "1ca0e1738caf3f87fa12b28a3528756acdb54b1c4f4253256d47cb60af222534",
+  "pilot_report_sha256": "fe8b994d78da948ee86851a2c69c9f59dad8975152357326fe06d54aad7332bb",
+  "binding_sha256": "89c9ebfe55a7768376c6246b751090a9e55d7907689c98572de295a8d1af5927",
+  "responses_jsonl_sha256": "591a21523575cc83c30f71b8dc132a201f7ef8140509c2a8e95565807277dc1d",
+  "candidate_scores_jsonl_sha256": "1120a7a73ff694d97c2e4f98a496067b4556475a2f67dd4cb733af0be78f1a6a",
+  "n_expected_cells": 16,
+  "n_scored_cells": 16,
+  "n_complete_pairs": 8,
+  "n_recomputed_prefix_gaps": 64,
+  "prefix_gap_mismatches": 0,
+  "partial_records_retained": true,
+  "pilot_verification": {
+    "pilot_path": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/pilot/cuda_pilot_report.json",
+    "pilot_sha256": "fe8b994d78da948ee86851a2c69c9f59dad8975152357326fe06d54aad7332bb",
+    "all_passed": true,
+    "refusal_reasons": []
+  },
+  "budget_reconciliation": {
+    "journal_path": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/budget_journal.json",
+    "journal_sha256": "c1ba0c035feaa91d662748f71367f0dff3cffb1ed18c0a3b5b105e3797d46236",
+    "run_id": "phase2c1_control_v1",
+    "policy_sha256": "1c79ec12c2f01a1d1481be8e3d92d24d61e877bc4c6c57e856642b2401ec79d7",
+    "stop_flag": false,
+    "stop_event": null,
+    "spend_summary": {
+      "entries_total_usd": 0.1925,
+      "completed_usd": 0.1925,
+      "failed_or_interrupted_usd": 0.0,
+      "in_progress_reserved_usd": 0.0,
+      "posted_study_delta_usd": 0.1814,
+      "pending_charges_usd": 0.0329,
+      "elapsed_study_usd": 0.2254,
+      "counts": {
+        "completed": 3,
+        "failed": 0,
+        "interrupted": 0,
+        "in_progress": 0
+      }
+    },
+    "n_entries": 3,
+    "n_reconciliations": 5
+  },
+  "by_arm": {
+    "baseline_unhooked": {
+      "condition": "mid_0",
+      "arm": "baseline_unhooked",
+      "n_items": 8,
+      "n_tables_complete": 4,
+      "free_correct": 8,
+      "free_rate_pct": 100.0,
+      "free_both_tables": 4,
+      "cap_hits": 0,
+      "exact_key_mentions": 0,
+      "scorer_query_key_labels": 0,
+      "mentions_gold_val": 8,
+      "mentions_alt_val": 0,
+      "first_value_errors": 0,
+      "alternate_value_errors": 0,
+      "gold_mention_then_explicit_wrong": 0,
+      "gold_mention_then_cap": 0,
+      "gold_mention_then_absent_final": 0,
+      "response_modes": {
+        "explicit_answer": 8
+      },
+      "source_kinds": {
+        "target_value": 8
+      },
+      "output_tokens": {
+        "mean": 23.25,
+        "median": 23.5,
+        "min": 22,
+        "max": 24,
+        "total": 186
+      },
+      "latency_seconds": {
+        "mean_gen": 9.79,
+        "median_gen": 9.48,
+        "total_gen": 78.31,
+        "mean_cand": 9.01,
+        "total_cand": 72.07
+      },
+      "memory_mb": {
+        "peak_cuda_allocated_mb": 5415.7,
+        "peak_cuda_reserved_mb": 7828.0,
+        "process_peak_rss_mb": 7192.6
+      },
+      "prefix_gaps": {
+        "k1": {
+          "prompts_correct_pref": 8,
+          "prompts_tie": 0,
+          "tables_switched_both": 4,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 34.9492,
+          "mean_table_D_diff": 34.1152,
+          "mean_signed_D_target_minus_alt": 17.0576
+        },
+        "k2": {
+          "prompts_correct_pref": 8,
+          "prompts_tie": 0,
+          "tables_switched_both": 4,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 35.0204,
+          "mean_table_D_diff": 34.3492,
+          "mean_signed_D_target_minus_alt": 17.1746
+        },
+        "k5": {
+          "prompts_correct_pref": 8,
+          "prompts_tie": 0,
+          "tables_switched_both": 4,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 35.0455,
+          "mean_table_D_diff": 34.3646,
+          "mean_signed_D_target_minus_alt": 17.1823
+        },
+        "all": {
+          "prompts_correct_pref": 8,
+          "prompts_tie": 0,
+          "tables_switched_both": 4,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 35.0471,
+          "mean_table_D_diff": 34.3663,
+          "mean_signed_D_target_minus_alt": 17.1832
+        }
+      },
+      "conditional_suffix_logps_mean": {
+        "k1_target": -0.000764,
+        "k1_alt": -17.058382,
+        "k1_target_minus_alt": 17.057617,
+        "tok1_end_target": -2.6e-05,
+        "tok1_end_alt": -0.125576,
+        "tok2_end_target": -2.5e-05,
+        "tok2_end_alt": -0.008582,
+        "all_target": -0.000791,
+        "all_alt": -17.183958,
+        "all_target_minus_alt": 17.183167
+      }
+    },
+    "mask_prose_keep_two": {
+      "condition": "mid_0",
+      "arm": "mask_prose_keep_two",
+      "n_items": 8,
+      "n_tables_complete": 4,
+      "free_correct": 7,
+      "free_rate_pct": 87.5,
+      "free_both_tables": 3,
+      "cap_hits": 0,
+      "exact_key_mentions": 7,
+      "scorer_query_key_labels": 0,
+      "mentions_gold_val": 8,
+      "mentions_alt_val": 1,
+      "first_value_errors": 0,
+      "alternate_value_errors": 0,
+      "gold_mention_then_explicit_wrong": 0,
+      "gold_mention_then_cap": 0,
+      "gold_mention_then_absent_final": 1,
+      "response_modes": {
+        "explicit_answer": 7,
+        "unresolved_conflict": 1
+      },
+      "source_kinds": {
+        "target_value": 7,
+        "unresolved_conflict_multi_uuid": 1
+      },
+      "output_tokens": {
+        "mean": 90.62,
+        "median": 83.5,
+        "min": 36,
+        "max": 181,
+        "total": 725
+      },
+      "latency_seconds": {
+        "mean_gen": 11.18,
+        "median_gen": 11.12,
+        "total_gen": 89.47,
+        "mean_cand": 9.08,
+        "total_cand": 72.63
+      },
+      "memory_mb": {
+        "peak_cuda_allocated_mb": 5573.9,
+        "peak_cuda_reserved_mb": 7828.0,
+        "process_peak_rss_mb": 7192.6
+      },
+      "prefix_gaps": {
+        "k1": {
+          "prompts_correct_pref": 7,
+          "prompts_tie": 0,
+          "tables_switched_both": 3,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 13.5352,
+          "mean_table_D_diff": 13.5488,
+          "mean_signed_D_target_minus_alt": 6.7744
+        },
+        "k2": {
+          "prompts_correct_pref": 7,
+          "prompts_tie": 0,
+          "tables_switched_both": 3,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 13.5595,
+          "mean_table_D_diff": 13.5999,
+          "mean_signed_D_target_minus_alt": 6.8
+        },
+        "k5": {
+          "prompts_correct_pref": 7,
+          "prompts_tie": 0,
+          "tables_switched_both": 3,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 13.564,
+          "mean_table_D_diff": 13.6682,
+          "mean_signed_D_target_minus_alt": 6.8341
+        },
+        "all": {
+          "prompts_correct_pref": 7,
+          "prompts_tie": 0,
+          "tables_switched_both": 3,
+          "tables_with_tie": 0,
+          "median_table_D_diff": 13.5645,
+          "mean_table_D_diff": 13.669,
+          "mean_signed_D_target_minus_alt": 6.8345
+        }
+      },
+      "conditional_suffix_logps_mean": {
+        "k1_target": -5.477894,
+        "k1_alt": -12.252308,
+        "k1_target_minus_alt": 6.774414,
+        "tok1_end_target": -9.5e-05,
+        "tok1_end_alt": -0.060186,
+        "tok2_end_target": -9.4e-05,
+        "tok2_end_alt": -0.034641,
+        "all_target": -5.477989,
+        "all_alt": -12.312494,
+        "all_target_minus_alt": 6.834505
+      }
+    }
+  },
+  "primary_contrast_masked_minus_baseline": {
+    "contrast": "mask_prose_keep_two - baseline_unhooked",
+    "baseline_correct": 8,
+    "masked_correct": 7,
+    "n_pairs": 8,
+    "net_diff": -1,
+    "item_wins": 0,
+    "item_losses": 1,
+    "item_both_1": 7,
+    "item_both_0": 0,
+    "tables_improved": 0,
+    "tables_declined": 1,
+    "tables_tied": 3,
+    "per_table": {
+      "phase2b1_dev_64k_t000": {
+        "baseline_correct": 2,
+        "masked_correct": 2,
+        "net_diff": 0,
+        "direction": "tied",
+        "complete": true
+      },
+      "phase2b1_dev_64k_t001": {
+        "baseline_correct": 2,
+        "masked_correct": 1,
+        "net_diff": -1,
+        "direction": "declined",
+        "complete": true
+      },
+      "phase2b1_dev_64k_t002": {
+        "baseline_correct": 2,
+        "masked_correct": 2,
+        "net_diff": 0,
+        "direction": "tied",
+        "complete": true
+      },
+      "phase2b1_dev_64k_t003": {
+        "baseline_correct": 2,
+        "masked_correct": 2,
+        "net_diff": 0,
+        "direction": "tied",
+        "complete": true
+      }
+    },
+    "per_pair": [
+      {
+        "item_id": "phase2b1_dev_64k_t000_mid_0_q1",
+        "table_id": "phase2b1_dev_64k_t000",
+        "query_tag": "q1",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 23,
+        "masked_output_tokens": 74,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t000_mid_0_q2",
+        "table_id": "phase2b1_dev_64k_t000",
+        "query_tag": "q2",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 23,
+        "masked_output_tokens": 105,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t001_mid_0_q1",
+        "table_id": "phase2b1_dev_64k_t001",
+        "query_tag": "q1",
+        "baseline_correct": 1,
+        "masked_correct": 0,
+        "net_diff": -1,
+        "pair_outcome": "loss",
+        "baseline_output_tokens": 22,
+        "masked_output_tokens": 181,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t001_mid_0_q2",
+        "table_id": "phase2b1_dev_64k_t001",
+        "query_tag": "q2",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 22,
+        "masked_output_tokens": 57,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t002_mid_0_q1",
+        "table_id": "phase2b1_dev_64k_t002",
+        "query_tag": "q1",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 24,
+        "masked_output_tokens": 92,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t002_mid_0_q2",
+        "table_id": "phase2b1_dev_64k_t002",
+        "query_tag": "q2",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 24,
+        "masked_output_tokens": 105,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t003_mid_0_q1",
+        "table_id": "phase2b1_dev_64k_t003",
+        "query_tag": "q1",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 24,
+        "masked_output_tokens": 75,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": true,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      },
+      {
+        "item_id": "phase2b1_dev_64k_t003_mid_0_q2",
+        "table_id": "phase2b1_dev_64k_t003",
+        "query_tag": "q2",
+        "baseline_correct": 1,
+        "masked_correct": 1,
+        "net_diff": 0,
+        "pair_outcome": "both_1",
+        "baseline_output_tokens": 24,
+        "masked_output_tokens": 36,
+        "baseline_hit_cap": false,
+        "masked_hit_cap": false,
+        "baseline_mentions_key": false,
+        "masked_mentions_key": false,
+        "baseline_scorer_query_key": false,
+        "masked_scorer_query_key": false
+      }
+    ],
+    "diff_pp": -12.5,
+    "boot_ci95_pp": [
+      -37.5,
+      0.0
+    ],
+    "n_tables": 4,
+    "n_boot": 10000,
+    "seed": 42
+  },
+  "decision": {
+    "valid_and_complete": true,
+    "invalid_reasons": [],
+    "baseline_correct": 8,
+    "masked_correct": 7,
+    "net_diff_masked_minus_baseline": -1,
+    "item_wins": 0,
+    "item_losses": 1,
+    "item_both_1": 7,
+    "item_both_0": 0,
+    "tables_improved": 0,
+    "tables_declined": 1,
+    "tables_tied": 3,
+    "thresholds": {
+      "baseline_ge_7": true,
+      "net_loss_ge_4": false,
+      "tables_declined_ge_3": false,
+      "both_arms_ge_7": true,
+      "paired_losses_le_1": true
+    },
+    "decision": "PROSE_RETRIEVAL_PRESERVED",
+    "interpretation": "Both prose arms reached >=7/8 with at most one paired loss. Motivates investigating how earlier body context influences retrieval; cannot separate cache representations, convolution, and sliding-window effects.",
+    "development_diagnostic_note": "Descriptive development diagnostic on four reused Phase 2B.1 tables (n=4 tables, 8 prompt pairs). No secondary metric can override the primary interpretation.",
+    "stop_for_owner_review": true,
+    "authorizes_training_or_deployment": false,
+    "authorizes_phase2c2": false
+  },
+  "manual_missing_text_judgments": {
+    "is_manual_diagnostic": true,
+    "overrides_primary_interpretation": false,
+    "source_path": null,
+    "n_judgments": 0,
+    "judgments": []
+  },
+  "historical_context_only": {
+    "available": true,
+    "context_only_never_paired_with_fresh_control_arms": true,
+    "source_path": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1/analysis_summary.json",
+    "source_sha256": "5b9125495a4f5f978db92fa6f9a29cc91fa3efe3fd53c2eda6a1ec85198a0aba",
+    "matches_reviewed_sha256": true,
+    "parent_protocol_status": "INVALID_OR_INCOMPLETE",
+    "parent_behavioral_descriptive_outcome": "NO_DEMONSTRATED_RESCUE",
+    "dense_mid1118_mask_all_1118_context": {
+      "free_correct": 0,
+      "n_items": 8,
+      "mean_output_tokens": 2089.5,
+      "k1_switches": 1,
+      "all_switches": 2
+    },
+    "dense_mid1118_baseline_context": {
+      "free_correct": 0,
+      "n_items": 8,
+      "mean_output_tokens": 908.6
+    },
+    "historical_phase2b1_mid0_rtx4500_context": {
+      "free_correct": 8,
+      "n_items": 8,
+      "mean_output_tokens": 23.25,
+      "note": "Historical Phase 2B.1 unmasked prose on RTX PRO 4500 (different GPU; context only)."
+    }
+  },
+  "artifacts": {
+    "items_csv": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/reports/retrieval_v3/phase2c1_control/phase2c1_control_items.csv",
+    "tables_csv": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/reports/retrieval_v3/phase2c1_control/phase2c1_control_tables.csv",
+    "figure_png": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/reports/retrieval_v3/phase2c1_control/figures/phase2c1_control_summary.png"
+  }
+}

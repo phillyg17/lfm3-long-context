@@ -1,0 +1,226 @@
+[
+  {
+    "object_id": "ap-T5iW6dPxfyTj9Y7amTfIOU",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "cost": "0.71606700"
+  },
+  {
+    "object_id": "ap-YCDBVV59VM0a8h3eBSvWCC",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "cost": "0.19097074"
+  },
+  {
+    "object_id": "ap-k54bi8l6ZG3Vd1zgAO0Sz4",
+    "description": "lfm3-gpu-check",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "cost": "0.00563201"
+  },
+  {
+    "object_id": "ap-kBCXyQ2CfSCXd44Y106k6H",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "cost": "0.23690654"
+  },
+  {
+    "object_id": "ap-rvpTssgDcIa6HoHaEcdQBU",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "cost": "0.14950652"
+  },
+  {
+    "object_id": "ap-tZ75qZeHXTcEyVBF3YBR4K",
+    "description": "lfm3-ruler-pilot",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "cost": "0.30258309"
+  },
+  {
+    "object_id": "ap-6eKrd8RRXPCviDHFzhbuiN",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "0.41766615"
+  },
+  {
+    "object_id": "ap-7WAapUzs3dluFJqLRTEEZA",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "2.06222756"
+  },
+  {
+    "object_id": "ap-7jKe8roZjHP2Vknnqk1aO6",
+    "description": "lfm3-retrieval-v3",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "0.37969227"
+  },
+  {
+    "object_id": "ap-GKhBYHjrcXYskOf4kLNAzA",
+    "description": "lfm3-retrieval-v3",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "0.00748693"
+  },
+  {
+    "object_id": "ap-SOD8E5KOWEsEwYNhB3ZEHY",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "1.88563266"
+  },
+  {
+    "object_id": "ap-T5iW6dPxfyTj9Y7amTfIOU",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "1.24068445"
+  },
+  {
+    "object_id": "ap-qVhwOZIP9p2VR52rd1RWQw",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "1.87225710"
+  },
+  {
+    "object_id": "ap-qwC8pOmaEs16z0WQ9APGNa",
+    "description": "lfm3-retrieval-v3",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "0.13651719"
+  },
+  {
+    "object_id": "ap-s5X0JWdbWpGDStFVOPrXku",
+    "description": "lfm3-validation-v2",
+    "environment": "main",
+    "interval_start": "2026-12-15T00:00:00",
+    "cost": "2.20221693"
+  },
+  {
+    "object_id": "ap-3MYckHnAjfj0D4yvBhHAZh",
+    "description": "lfm3-retrieval-v3-phase2c1",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.12867046"
+  },
+  {
+    "object_id": "ap-4O9m9YwAeqYgnnJGVSpYfH",
+    "description": "lfm3-phase3-lora-train",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.01340332"
+  },
+  {
+    "object_id": "ap-62YPn1c3jEzDxTGrQj0z4D",
+    "description": "lfm3-phase3-lora-train",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.02379260"
+  },
+  {
+    "object_id": "ap-AIxWMY7H6Ad7Knb7zLXGsa",
+    "description": "lfm3-phase3-lora-train",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.02638176"
+  },
+  {
+    "object_id": "ap-COF7iFv6lrzpcnsyOEXXKS",
+    "description": "lfm3-retrieval-v3-phase2c1",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.21781706"
+  },
+  {
+    "object_id": "ap-GqfXaMVRGn2B4gIT9dv5zV",
+    "description": "lfm3-phase3-lora-train",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "1.66439630"
+  },
+  {
+    "object_id": "ap-LgQTBX05393mUxgSzaySKW",
+    "description": "lfm3-phase3-lora-train",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.00418366"
+  },
+  {
+    "object_id": "ap-NhUP6KxRK717Nky1TgB7Tu",
+    "description": "lfm3-retrieval-v3-phase2c2",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.15844483"
+  },
+  {
+    "object_id": "ap-Oakt5DP8gNNnhhxIsReMRQ",
+    "description": "lfm3-retrieval-v3-phase2c2-followup",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.22728622"
+  },
+  {
+    "object_id": "ap-ZZQ263G6tIGkKPLJIgZNo6",
+    "description": "lfm3-retrieval-v3-phase2c1",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.11336194"
+  },
+  {
+    "object_id": "ap-cdHMkbqdPcgxlnqHJokeGq",
+    "description": "lfm3-retrieval-v3-phase2c1-control",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.05407063"
+  },
+  {
+    "object_id": "ap-e0SV7PqGJBAG81Qp0YvXRM",
+    "description": "lfm3-retrieval-v3-phase2c1",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.03340705"
+  },
+  {
+    "object_id": "ap-gxyCwaZ9t5amqqqcGFszLV",
+    "description": "lfm3-retrieval-v3-phase2c1",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.61707883"
+  },
+  {
+    "object_id": "ap-h9Z0XopPzwbwPHVENFEmR9",
+    "description": "lfm3-retrieval-v3-phase2c1",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.03536477"
+  },
+  {
+    "object_id": "ap-vH9WvBXBAwfBrRry7cl0iR",
+    "description": "lfm3-retrieval-v3-phase2c1-control",
+    "environment": "main",
+    "interval_start": "2026-12-16T00:00:00",
+    "cost": "0.13608066"
+  },
+  {
+    "object_id": "ap-KqqMTGCb8SgI8jAAsCok0p",
+    "description": "lfm3-phase3-lora-eval",
+    "environment": "main",
+    "interval_start": "2026-12-17T00:00:00",
+    "cost": "0.19359133"
+  },
+  {
+    "object_id": "ap-jpn3V3POEhX4ezjvYMEEnn",
+    "description": "lfm3-phase3-lora-eval",
+    "environment": "main",
+    "interval_start": "2026-12-17T00:00:00",
+    "cost": "4.68799564"
+  }
+]

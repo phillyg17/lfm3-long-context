@@ -403,6 +403,7 @@ class Lfm3LocalRunner:
             "input_tokens": input_len,
             "output_tokens": len(generated_ids),
             "raw_generation": raw_text,
+            "generated_token_ids": generated_ids,
             "stop_reason": stop_reason,
             "hit_cap": stop_reason == "length",
             "forced_think_close_reason": forced_close_reason,

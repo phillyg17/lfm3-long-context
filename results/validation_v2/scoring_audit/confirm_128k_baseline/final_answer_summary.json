@@ -1,0 +1,92 @@
+{
+  "schema_version": "final_answer_audit_v1",
+  "scorer_version": "final_answer_correct_v1",
+  "scorer_sha256": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+  "created_at_utc": "2026-12-14T22:26:05.371114+00:00",
+  "source_run_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/confirm/ruler_128k_baseline_v1",
+  "arm": "baseline",
+  "seed": 42,
+  "cap": 512,
+  "n_items": 100,
+  "n_tasks": 5,
+  "macro_official_score_pct": 35.2,
+  "macro_strict_completion_pct": 29.1,
+  "macro_final_answer_correct_pct": 16.0,
+  "total_final_answer_correct": 16,
+  "total_cap_hits": 23,
+  "per_task": {
+    "cwe": {
+      "n": 20,
+      "official_score_pct": 1.0,
+      "strict_completion_pct": 0.5,
+      "final_answer_correct_pct": 0.0,
+      "final_answer_correct_count": 0,
+      "cap_hit_count": 9,
+      "reasons": {
+        "cap_hit": 9,
+        "unparseable_verbose_prose": 2,
+        "wrong_or_partial_set": 9
+      }
+    },
+    "niah_multikey_2": {
+      "n": 20,
+      "official_score_pct": 40.0,
+      "strict_completion_pct": 40.0,
+      "final_answer_correct_pct": 40.0,
+      "final_answer_correct_count": 8,
+      "cap_hit_count": 0,
+      "reasons": {
+        "correct": 8,
+        "unparseable_answer": 1,
+        "wrong_value": 11
+      }
+    },
+    "niah_multikey_3": {
+      "n": 20,
+      "official_score_pct": 0.0,
+      "strict_completion_pct": 0.0,
+      "final_answer_correct_pct": 0.0,
+      "final_answer_correct_count": 0,
+      "cap_hit_count": 4,
+      "reasons": {
+        "cap_hit": 4,
+        "unparseable_answer": 16
+      }
+    },
+    "qa_1": {
+      "n": 20,
+      "official_score_pct": 75.0,
+      "strict_completion_pct": 70.0,
+      "final_answer_correct_pct": 25.0,
+      "final_answer_correct_count": 5,
+      "cap_hit_count": 1,
+      "reasons": {
+        "cap_hit": 1,
+        "copied_paragraph_or_unextracted": 5,
+        "correct": 5,
+        "wrong_qa_answer": 9
+      }
+    },
+    "qa_2": {
+      "n": 20,
+      "official_score_pct": 60.0,
+      "strict_completion_pct": 35.0,
+      "final_answer_correct_pct": 15.0,
+      "final_answer_correct_count": 3,
+      "cap_hit_count": 9,
+      "reasons": {
+        "cap_hit": 9,
+        "correct": 3,
+        "wrong_qa_answer": 8
+      }
+    }
+  },
+  "input_hashes": {
+    "responses_jsonl_sha256": "03e4af62d1f3a7cbe51fd233f528efa4eee25d957aaed5278795b969383ea0b1",
+    "graded_jsonl_sha256": "1b9637ff0b57d275b0ccb7b8989664c97a4def5f1354687bc71d6712cd5f7acd",
+    "summary_json_sha256": "5055186075ba2ba5da884fc58d623fc6797b2a01b4e57ed9f3f5d976f8027f23",
+    "run_manifest_json_sha256": "9539b9d24013c55c45e3c9415a88b5f4c542a1b6106ee12f63a649341981f91c",
+    "dataset_prompts_loaded": false
+  },
+  "derived_scored_jsonl_sha256": "8c6ad68a8711385a92a5835eaa92b4f6a24a89ad556334ae777178a8cd4fa96f"
+}

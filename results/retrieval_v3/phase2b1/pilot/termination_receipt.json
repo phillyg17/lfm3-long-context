@@ -1,0 +1,25 @@
+{
+  "schema_version": "phase2b1_termination_receipt_v1",
+  "pod_id": "su9xxgsi6fshzr",
+  "pod_name": "inevitable_harlequin_marten",
+  "gpu": "NVIDIA RTX PRO 4500 Blackwell (32,623 MiB)",
+  "cost_per_hr_gpu": 0.72,
+  "container_disk_gb": 50,
+  "volume_gb": 0,
+  "rate_per_hr_conservative": 0.73,
+  "authorized_limit_usd": 1.25,
+  "final_uptime_seconds": 2979,
+  "final_uptime_minutes": 49.65,
+  "estimated_gpu_spend_usd": 0.5958,
+  "estimated_all_in_spend_usd": 0.6041,
+  "invoice_status": "estimated_pending_console_confirmation",
+  "pod_terminate_graphql_response": {"data": {"podTerminate": null}},
+  "ssh_post_termination_probe": "ssh: connect to host 213.173.102.26 port 20638: Connection refused",
+  "terminated_at_utc": "2026-12-16T04:17:00Z",
+  "local_exports_verified_before_termination": {
+    "protocol_sha256": "f7639e40aea4539d65ce4b6ff1b3ed84cac45cce1d0bac1ecaa21779c646144c",
+    "responses_jsonl_sha256": "c393eed3391f17f76b73c222d716b4173fee4b1f31dd763fe095a70d205aa685",
+    "candidate_scores_jsonl_sha256": "40e65e395f901c00361bb880b7c5c74e7939499579059a5c36b0403d665ca08b",
+    "layer14_probe_jsonl_sha256": "863ccfd3d02e77048ed36b17aee8b1b25497e1b064e4da093a03e5d4fd0fa598"
+  }
+}

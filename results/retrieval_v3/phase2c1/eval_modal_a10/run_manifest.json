@@ -1,0 +1,623 @@
+{
+  "schema_version": "retrieval_v3_phase2c1_manifest_v1",
+  "created_at_utc": "2026-12-16T14:51:58.370435+00:00",
+  "binding_sha256": "742e081642d0649e54c6fb0a0866ba783cec1db522647f436f4d313b449b49e3",
+  "binding": {
+    "schema_version": "retrieval_v3_phase2c1_eval_v1",
+    "protocol_path": "retrieval_v3_phase2c1.md",
+    "protocol_sha256": "405892ff77128b344c6fd6ecedfb7fc891b60ae3760d6dcce81fdd4f8dedfacb",
+    "allocation_audit_sha256": "062ef9eee00be568b9bc56911a0c9178db540a6b6933a05da5e77f73d6e3b1b9",
+    "items_manifest_sha256": "58d5cfb8cd31b078d4a90da512e7c88c460db69bba8f6ffc98b30d04ec5d2f72",
+    "prompts_gz_sha256": "9b4e72ca7fda591cf6bb5b0099d57d9760e32cb006df85fbbd9892f63455a8d1",
+    "stage1_schedule_sha256": "63e007ed021023a56664f294dd3091974d98911895d59323e7a38f7499506426",
+    "stage2_schedule_sha256": "cca93d7e87c05b44068365406de71e2446360523d7c44114b78d61c5526a8188",
+    "mask_manifest_sha256": "4a1346bd1bfb816da101139f5205150c544a099bb197c5298bb6e0b0fa42ffe3",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_new_tokens": 4096,
+    "global_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "stage2_cells": [
+      [
+        "mid_1118",
+        "baseline_unhooked"
+      ],
+      [
+        "mid_1118",
+        "mask_all_1118"
+      ],
+      [
+        "mid_1118",
+        "mask_558_keep_560"
+      ],
+      [
+        "mid_structured",
+        "baseline_unhooked"
+      ],
+      [
+        "mid_structured",
+        "mask_all_1118"
+      ]
+    ],
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/phase1b.py": "2fa98fb47d04867e697f172db34e6aee2f8e6430bbaccf5e5e362f7551fb4bbd",
+        "src/lfm3_lc/phase2a.py": "b15844f30d973a1077b72a27d1e5bbb4b5ba40bea9b5a3daf9ef077d5ef920e4",
+        "src/lfm3_lc/phase2b.py": "2405ac864ff1d25bafea229f4d3eee5f96bf439e2f48b571bd8fa59b412223b2",
+        "src/lfm3_lc/phase2b1.py": "17664d6f3158d2ce0d642e2cca3b3bae41f788e758977c0ea2466d7108dcb79c",
+        "src/lfm3_lc/phase2c.py": "830f7d0468a93851de48c49024afe2878e3764ea23afe70c894b655d52032fdc",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "476297196ef3a464a5a75ae5b3637e92ba61f0a247f460c80ce83e5757bb65dc",
+        "scripts/run_retrieval_v3_phase2c1_eval.py": "155dba420b2691bf2ecc9b90e988c411700b8d0a6a250e8628d4ec995a7aebc6"
+      },
+      "device": "cuda",
+      "machine": "x86_64",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+      "packages": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1",
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA A10",
+        "cuda_version": "13.2",
+        "capability": [
+          8,
+          6
+        ]
+      }
+    },
+    "addendum_path": "retrieval_v3_phase2c1_addendum_20261216_cross_gpu_l14.md",
+    "addendum_sha256": "1c79b490519fa1c7461f469d373ec4e20467bba638bb04b45e27f09042490416"
+  },
+  "worker_host": "modal",
+  "shard_stage": "all_assembled",
+  "shard_table_id": null,
+  "suppress_live_scores": true,
+  "stage1_items": [
+    "phase2b1_dev_64k_t000_mid_0_q1",
+    "phase2b1_dev_64k_t000_mid_560_q1",
+    "phase2b1_dev_64k_t000_mid_1118_q1",
+    "phase2b1_dev_64k_t000_mid_structured_q1",
+    "phase2b1_dev_64k_t000_mid_structured_q2",
+    "phase2b1_dev_64k_t000_mid_1118_q2",
+    "phase2b1_dev_64k_t000_mid_560_q2",
+    "phase2b1_dev_64k_t000_mid_0_q2",
+    "phase2b1_dev_64k_t001_mid_560_q1",
+    "phase2b1_dev_64k_t001_mid_1118_q1",
+    "phase2b1_dev_64k_t001_mid_structured_q1",
+    "phase2b1_dev_64k_t001_mid_0_q1",
+    "phase2b1_dev_64k_t001_mid_0_q2",
+    "phase2b1_dev_64k_t001_mid_structured_q2",
+    "phase2b1_dev_64k_t001_mid_1118_q2",
+    "phase2b1_dev_64k_t001_mid_560_q2",
+    "phase2b1_dev_64k_t002_mid_560_q2",
+    "phase2b1_dev_64k_t002_mid_1118_q2",
+    "phase2b1_dev_64k_t002_mid_structured_q2",
+    "phase2b1_dev_64k_t002_mid_0_q2",
+    "phase2b1_dev_64k_t002_mid_0_q1",
+    "phase2b1_dev_64k_t002_mid_structured_q1",
+    "phase2b1_dev_64k_t002_mid_1118_q1",
+    "phase2b1_dev_64k_t002_mid_560_q1",
+    "phase2b1_dev_64k_t003_mid_560_q2",
+    "phase2b1_dev_64k_t003_mid_1118_q2",
+    "phase2b1_dev_64k_t003_mid_structured_q2",
+    "phase2b1_dev_64k_t003_mid_0_q2",
+    "phase2b1_dev_64k_t003_mid_0_q1",
+    "phase2b1_dev_64k_t003_mid_structured_q1",
+    "phase2b1_dev_64k_t003_mid_1118_q1",
+    "phase2b1_dev_64k_t003_mid_560_q1"
+  ],
+  "stage2_cells": [
+    "phase2b1_dev_64k_t000_mid_1118_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t000_mid_1118_q1__mask_all_1118",
+    "phase2b1_dev_64k_t000_mid_1118_q1__mask_558_keep_560",
+    "phase2b1_dev_64k_t000_mid_structured_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t000_mid_structured_q1__mask_all_1118",
+    "phase2b1_dev_64k_t000_mid_structured_q2__mask_all_1118",
+    "phase2b1_dev_64k_t000_mid_structured_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t000_mid_1118_q2__mask_558_keep_560",
+    "phase2b1_dev_64k_t000_mid_1118_q2__mask_all_1118",
+    "phase2b1_dev_64k_t000_mid_1118_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_1118_q1__mask_all_1118",
+    "phase2b1_dev_64k_t001_mid_1118_q1__mask_558_keep_560",
+    "phase2b1_dev_64k_t001_mid_structured_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_structured_q1__mask_all_1118",
+    "phase2b1_dev_64k_t001_mid_1118_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_1118_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_structured_q2__mask_all_1118",
+    "phase2b1_dev_64k_t001_mid_structured_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t001_mid_1118_q2__mask_558_keep_560",
+    "phase2b1_dev_64k_t001_mid_1118_q2__mask_all_1118",
+    "phase2b1_dev_64k_t002_mid_1118_q2__mask_558_keep_560",
+    "phase2b1_dev_64k_t002_mid_structured_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t002_mid_structured_q2__mask_all_1118",
+    "phase2b1_dev_64k_t002_mid_1118_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t002_mid_1118_q2__mask_all_1118",
+    "phase2b1_dev_64k_t002_mid_1118_q1__mask_all_1118",
+    "phase2b1_dev_64k_t002_mid_1118_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t002_mid_structured_q1__mask_all_1118",
+    "phase2b1_dev_64k_t002_mid_structured_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t002_mid_1118_q1__mask_558_keep_560",
+    "phase2b1_dev_64k_t003_mid_structured_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t003_mid_structured_q2__mask_all_1118",
+    "phase2b1_dev_64k_t003_mid_1118_q2__baseline_unhooked",
+    "phase2b1_dev_64k_t003_mid_1118_q2__mask_all_1118",
+    "phase2b1_dev_64k_t003_mid_1118_q2__mask_558_keep_560",
+    "phase2b1_dev_64k_t003_mid_1118_q1__mask_558_keep_560",
+    "phase2b1_dev_64k_t003_mid_1118_q1__mask_all_1118",
+    "phase2b1_dev_64k_t003_mid_1118_q1__baseline_unhooked",
+    "phase2b1_dev_64k_t003_mid_structured_q1__mask_all_1118",
+    "phase2b1_dev_64k_t003_mid_structured_q1__baseline_unhooked"
+  ],
+  "mask_summary": {
+    "phase2b1_dev_64k_t000_mid_1118_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t000_mid_1118_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63684,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce"
+    },
+    "phase2b1_dev_64k_t000_mid_1118_q1__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31839,
+      "mask_sha256": "07d6f598a4d7114afcf82bf319a924920264d143fd329a5195e385b249346128"
+    },
+    "phase2b1_dev_64k_t000_mid_structured_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t000_mid_structured_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63684,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce"
+    },
+    "phase2b1_dev_64k_t000_mid_structured_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63684,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce"
+    },
+    "phase2b1_dev_64k_t000_mid_structured_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t000_mid_1118_q2__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31839,
+      "mask_sha256": "07d6f598a4d7114afcf82bf319a924920264d143fd329a5195e385b249346128"
+    },
+    "phase2b1_dev_64k_t000_mid_1118_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63684,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce"
+    },
+    "phase2b1_dev_64k_t000_mid_1118_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t001_mid_1118_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63746,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5"
+    },
+    "phase2b1_dev_64k_t001_mid_1118_q1__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31743,
+      "mask_sha256": "e59fa05e23bebaf0b9b01d33d2ca73f3eaf4701bebe087bf9f180a55fb031801"
+    },
+    "phase2b1_dev_64k_t001_mid_structured_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t001_mid_structured_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63746,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5"
+    },
+    "phase2b1_dev_64k_t001_mid_1118_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t001_mid_1118_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t001_mid_structured_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63746,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5"
+    },
+    "phase2b1_dev_64k_t001_mid_structured_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t001_mid_1118_q2__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31743,
+      "mask_sha256": "e59fa05e23bebaf0b9b01d33d2ca73f3eaf4701bebe087bf9f180a55fb031801"
+    },
+    "phase2b1_dev_64k_t001_mid_1118_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63746,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5"
+    },
+    "phase2b1_dev_64k_t002_mid_1118_q2__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31838,
+      "mask_sha256": "612a822c3545cb3444ee282a9242ba14737ad40ad8bb697aa4cb4d16b6bb318f"
+    },
+    "phase2b1_dev_64k_t002_mid_structured_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t002_mid_structured_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63716,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85"
+    },
+    "phase2b1_dev_64k_t002_mid_1118_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t002_mid_1118_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63716,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85"
+    },
+    "phase2b1_dev_64k_t002_mid_1118_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63716,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85"
+    },
+    "phase2b1_dev_64k_t002_mid_1118_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t002_mid_structured_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63716,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85"
+    },
+    "phase2b1_dev_64k_t002_mid_structured_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t002_mid_1118_q1__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31838,
+      "mask_sha256": "612a822c3545cb3444ee282a9242ba14737ad40ad8bb697aa4cb4d16b6bb318f"
+    },
+    "phase2b1_dev_64k_t003_mid_structured_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t003_mid_structured_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63831,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706"
+    },
+    "phase2b1_dev_64k_t003_mid_1118_q2__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t003_mid_1118_q2__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63831,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706"
+    },
+    "phase2b1_dev_64k_t003_mid_1118_q2__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31866,
+      "mask_sha256": "55112182bb72e3e0257a1ac93b83fcaf6dbe7817ea451fdc30a8d7cc95d056b2"
+    },
+    "phase2b1_dev_64k_t003_mid_1118_q1__mask_558_keep_560": {
+      "arm": "mask_558_keep_560",
+      "n_masked_lines": 558,
+      "n_masked_tokens": 31866,
+      "mask_sha256": "55112182bb72e3e0257a1ac93b83fcaf6dbe7817ea451fdc30a8d7cc95d056b2"
+    },
+    "phase2b1_dev_64k_t003_mid_1118_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63831,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706"
+    },
+    "phase2b1_dev_64k_t003_mid_1118_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    },
+    "phase2b1_dev_64k_t003_mid_structured_q1__mask_all_1118": {
+      "arm": "mask_all_1118",
+      "n_masked_lines": 1118,
+      "n_masked_tokens": 63831,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706"
+    },
+    "phase2b1_dev_64k_t003_mid_structured_q1__baseline_unhooked": {
+      "arm": "baseline_unhooked",
+      "n_masked_lines": 0,
+      "n_masked_tokens": 0,
+      "mask_sha256": null
+    }
+  },
+  "assembled_at_utc": "2026-12-16T16:03:59.472469+00:00",
+  "stage1_binding_sha256": "141d07660a592f6ed282f5bb8eb32089bc82617afda8adf230b2e26d09219f2f",
+  "stage1_binding": {
+    "schema_version": "retrieval_v3_phase2c1_eval_v1",
+    "protocol_path": "retrieval_v3_phase2c1.md",
+    "protocol_sha256": "405892ff77128b344c6fd6ecedfb7fc891b60ae3760d6dcce81fdd4f8dedfacb",
+    "allocation_audit_sha256": "062ef9eee00be568b9bc56911a0c9178db540a6b6933a05da5e77f73d6e3b1b9",
+    "items_manifest_sha256": "58d5cfb8cd31b078d4a90da512e7c88c460db69bba8f6ffc98b30d04ec5d2f72",
+    "prompts_gz_sha256": "9b4e72ca7fda591cf6bb5b0099d57d9760e32cb006df85fbbd9892f63455a8d1",
+    "stage1_schedule_sha256": "63e007ed021023a56664f294dd3091974d98911895d59323e7a38f7499506426",
+    "stage2_schedule_sha256": "cca93d7e87c05b44068365406de71e2446360523d7c44114b78d61c5526a8188",
+    "mask_manifest_sha256": "4a1346bd1bfb816da101139f5205150c544a099bb197c5298bb6e0b0fa42ffe3",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_new_tokens": 4096,
+    "global_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "stage2_cells": [
+      [
+        "mid_1118",
+        "baseline_unhooked"
+      ],
+      [
+        "mid_1118",
+        "mask_all_1118"
+      ],
+      [
+        "mid_1118",
+        "mask_558_keep_560"
+      ],
+      [
+        "mid_structured",
+        "baseline_unhooked"
+      ],
+      [
+        "mid_structured",
+        "mask_all_1118"
+      ]
+    ],
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/phase1b.py": "2fa98fb47d04867e697f172db34e6aee2f8e6430bbaccf5e5e362f7551fb4bbd",
+        "src/lfm3_lc/phase2a.py": "b15844f30d973a1077b72a27d1e5bbb4b5ba40bea9b5a3daf9ef077d5ef920e4",
+        "src/lfm3_lc/phase2b.py": "2405ac864ff1d25bafea229f4d3eee5f96bf439e2f48b571bd8fa59b412223b2",
+        "src/lfm3_lc/phase2b1.py": "17664d6f3158d2ce0d642e2cca3b3bae41f788e758977c0ea2466d7108dcb79c",
+        "src/lfm3_lc/phase2c.py": "830f7d0468a93851de48c49024afe2878e3764ea23afe70c894b655d52032fdc",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "476297196ef3a464a5a75ae5b3637e92ba61f0a247f460c80ce83e5757bb65dc",
+        "scripts/run_retrieval_v3_phase2c1_eval.py": "5c28a6a8b09971fb3d26eae1d68488769f5ab0a8e70e93d07bc07136e2cff07e"
+      },
+      "device": "cuda",
+      "machine": "x86_64",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+      "packages": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1",
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA A10",
+        "cuda_version": "13.2",
+        "capability": [
+          8,
+          6
+        ]
+      }
+    }
+  },
+  "stage2_binding_sha256": "742e081642d0649e54c6fb0a0866ba783cec1db522647f436f4d313b449b49e3",
+  "stage2_binding": {
+    "schema_version": "retrieval_v3_phase2c1_eval_v1",
+    "protocol_path": "retrieval_v3_phase2c1.md",
+    "protocol_sha256": "405892ff77128b344c6fd6ecedfb7fc891b60ae3760d6dcce81fdd4f8dedfacb",
+    "allocation_audit_sha256": "062ef9eee00be568b9bc56911a0c9178db540a6b6933a05da5e77f73d6e3b1b9",
+    "items_manifest_sha256": "58d5cfb8cd31b078d4a90da512e7c88c460db69bba8f6ffc98b30d04ec5d2f72",
+    "prompts_gz_sha256": "9b4e72ca7fda591cf6bb5b0099d57d9760e32cb006df85fbbd9892f63455a8d1",
+    "stage1_schedule_sha256": "63e007ed021023a56664f294dd3091974d98911895d59323e7a38f7499506426",
+    "stage2_schedule_sha256": "cca93d7e87c05b44068365406de71e2446360523d7c44114b78d61c5526a8188",
+    "mask_manifest_sha256": "4a1346bd1bfb816da101139f5205150c544a099bb197c5298bb6e0b0fa42ffe3",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_new_tokens": 4096,
+    "global_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "stage2_cells": [
+      [
+        "mid_1118",
+        "baseline_unhooked"
+      ],
+      [
+        "mid_1118",
+        "mask_all_1118"
+      ],
+      [
+        "mid_1118",
+        "mask_558_keep_560"
+      ],
+      [
+        "mid_structured",
+        "baseline_unhooked"
+      ],
+      [
+        "mid_structured",
+        "mask_all_1118"
+      ]
+    ],
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/phase1b.py": "2fa98fb47d04867e697f172db34e6aee2f8e6430bbaccf5e5e362f7551fb4bbd",
+        "src/lfm3_lc/phase2a.py": "b15844f30d973a1077b72a27d1e5bbb4b5ba40bea9b5a3daf9ef077d5ef920e4",
+        "src/lfm3_lc/phase2b.py": "2405ac864ff1d25bafea229f4d3eee5f96bf439e2f48b571bd8fa59b412223b2",
+        "src/lfm3_lc/phase2b1.py": "17664d6f3158d2ce0d642e2cca3b3bae41f788e758977c0ea2466d7108dcb79c",
+        "src/lfm3_lc/phase2c.py": "830f7d0468a93851de48c49024afe2878e3764ea23afe70c894b655d52032fdc",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "476297196ef3a464a5a75ae5b3637e92ba61f0a247f460c80ce83e5757bb65dc",
+        "scripts/run_retrieval_v3_phase2c1_eval.py": "155dba420b2691bf2ecc9b90e988c411700b8d0a6a250e8628d4ec995a7aebc6"
+      },
+      "device": "cuda",
+      "machine": "x86_64",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+      "packages": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1",
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA A10",
+        "cuda_version": "13.2",
+        "capability": [
+          8,
+          6
+        ]
+      }
+    },
+    "addendum_path": "retrieval_v3_phase2c1_addendum_20261216_cross_gpu_l14.md",
+    "addendum_sha256": "1c79b490519fa1c7461f469d373ec4e20467bba638bb04b45e27f09042490416"
+  },
+  "worker_hosts": {
+    "stage1": "modal",
+    "phase2b1_dev_64k_t000": "modal",
+    "phase2b1_dev_64k_t001": "modal",
+    "phase2b1_dev_64k_t002": "modal",
+    "phase2b1_dev_64k_t003": "modal"
+  }
+}

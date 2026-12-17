@@ -1,0 +1,42 @@
+{
+  "suite": "ifeval",
+  "created_at_utc": "2026-12-17T00:26:24.753310+00:00",
+  "adapter_off_5item_parity": 5,
+  "passes_guard": true,
+  "n_pairs": 541,
+  "baseline_acc_pct": 66.174,
+  "lora_acc_pct": 74.492,
+  "diff_pp": 8.318,
+  "both_pass": 325,
+  "both_fail": 105,
+  "lora_wins_b": 78,
+  "baseline_wins_c": 33,
+  "tango": {
+    "method": "tango_1998_paired_score",
+    "n_pairs": 541,
+    "improved_b": 78,
+    "regressed_c": 33,
+    "discordance_rate": 0.205176,
+    "diff": 0.083179,
+    "diff_pp": 8.318,
+    "alpha": 0.05,
+    "ci_two_sided": [
+      0.045866,
+      0.121597
+    ],
+    "ci_two_sided_pp": [
+      4.587,
+      12.16
+    ],
+    "one_sided_lower": 0.051884,
+    "one_sided_lower_pp": 5.188,
+    "exact_mcnemar_p": 2.3e-05,
+    "non_inferiority": {
+      "margin": 0.02,
+      "bound_type": "one_sided_95_lower",
+      "lower_bound": 0.051884,
+      "passes_non_inferiority": true
+    }
+  },
+  "exact_mcnemar_p": 2.32626705010725e-05
+}

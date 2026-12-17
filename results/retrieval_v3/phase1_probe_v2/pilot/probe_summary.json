@@ -1,0 +1,29 @@
+{
+  "schema_version": "retrieval_v3_phase1_probe_v2",
+  "n_passes": 4,
+  "logit_parity": {
+    "baseline": {
+      "logit_scale_c": 0.0,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "top10_agree": true,
+      "tolerance": 0.0001,
+      "passed": true
+    },
+    "scaled": {
+      "logit_scale_c": 0.1,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "top1_agree": true,
+      "top10_agree": true,
+      "tolerance": 0.0001,
+      "passed": true
+    }
+  },
+  "total_seconds": 126.73,
+  "binding_sha256": "161e967da491fef963f442b9db74f90c6738a323be061560643e755868e8d03f",
+  "records_sha256": "93231e17efc16ec97d70d118c70604891dfa7a30a3e66988b296d27033a89c8f",
+  "medians_sha256": "fcd80a8a19a0f85290665814ca39df5f589f9e8995434d1836c53b1308325406",
+  "completed_at_utc": "2026-12-15T21:41:29.893089+00:00"
+}

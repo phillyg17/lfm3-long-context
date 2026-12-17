@@ -1,0 +1,2441 @@
+{
+  "schema_version": "validation_v2_screen_analysis_v1",
+  "protocol_path": "protocols/benchmark_validation_v2.md",
+  "protocol_sha256": "9fa4dcb650608422ed299627cbb6807f9cd3e4da1ad83f93827e84795ffcd922",
+  "billing": {
+    "monthly_total_billed_usd": 11.2786,
+    "v2_total_billed_usd": 10.9704,
+    "screen_billed_usd": 8.0186,
+    "screen_allocated_baseline_usd": 3.8066,
+    "screen_allocated_scaled_usd": 4.212,
+    "verified_remaining_promo_usd": 18.7214,
+    "runpod_spent_usd": 0.0,
+    "apps": {
+      "lfm3-gpu-check": 0.00563201,
+      "lfm3-ruler-pilot": 0.30258309,
+      "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+      "lfm3-validation-v2_modal1_cap512": 0.14950652,
+      "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+      "lfm3-validation-v2_modal2_run1_day1": 0.716067,
+      "lfm3-validation-v2_modal2_run1_day2": 1.24068445,
+      "lfm3-validation-v2_modal2_run2": 0.41766615,
+      "lfm3-validation-v2_screen_wave1": 1.88563266,
+      "lfm3-validation-v2_screen_wave2": 2.20221693,
+      "lfm3-validation-v2_screen_wave3": 2.06222756,
+      "lfm3-validation-v2_screen_wave4": 1.86851369
+    }
+  },
+  "predeclared_screen_checks": {
+    "primary_strict_diff_pp": 2.538,
+    "primary_strict_ci_pp": [
+      -0.872,
+      5.949
+    ],
+    "primary_meets_3pp_and_ci_gt_0": false,
+    "primary_ci_gt_0": false,
+    "secondary_fac_diff_pp": 3.077,
+    "secondary_fac_ci_pp": [
+      -0.769,
+      7.308
+    ],
+    "secondary_fac_ci_gt_0": false,
+    "sequential_gate_passed": false
+  },
+  "all_13": {
+    "schema_version": "validation_v2_paired_analysis_v1",
+    "created_at_utc": "2026-12-15T16:38:18.577870+00:00",
+    "n_pairs": 260,
+    "n_tasks": 13,
+    "tasks": [
+      "cwe",
+      "fwe",
+      "niah_multikey_1",
+      "niah_multikey_2",
+      "niah_multikey_3",
+      "niah_multiquery",
+      "niah_multivalue",
+      "niah_single_1",
+      "niah_single_2",
+      "niah_single_3",
+      "qa_1",
+      "qa_2",
+      "vt"
+    ],
+    "metrics": {
+      "strict_completion_score": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 260,
+          "n_strata": 13,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "fwe": 20,
+            "niah_multikey_1": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "niah_multiquery": 20,
+            "niah_multivalue": 20,
+            "niah_single_1": 20,
+            "niah_single_2": 20,
+            "niah_single_3": 20,
+            "qa_1": 5,
+            "qa_2": 20,
+            "vt": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.688462,
+          "candidate_mean": 0.713846,
+          "diff": 0.025385,
+          "diff_pp": 2.538,
+          "se": 0.017324,
+          "ci_two_sided": [
+            -0.008718,
+            0.059487
+          ],
+          "ci_two_sided_pp": [
+            -0.872,
+            5.949
+          ],
+          "one_sided_lower": -0.003077,
+          "one_sided_lower_pp": -0.308,
+          "per_stratum_diff_pp": {
+            "cwe": 1.0,
+            "fwe": 10.0,
+            "niah_multikey_1": 0.0,
+            "niah_multikey_2": 20.0,
+            "niah_multikey_3": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "qa_1": 5.0,
+            "qa_2": -5.0,
+            "vt": 2.0
+          }
+        },
+        "wins": 21,
+        "losses": 16,
+        "ties": 223,
+        "exact_mcnemar_p": null,
+        "tango_binary": null
+      },
+      "final_answer_correct": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 260,
+          "n_strata": 13,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "fwe": 20,
+            "niah_multikey_1": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "niah_multiquery": 20,
+            "niah_multivalue": 20,
+            "niah_single_1": 20,
+            "niah_single_2": 20,
+            "niah_single_3": 20,
+            "qa_1": 5,
+            "qa_2": 20,
+            "vt": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.592308,
+          "candidate_mean": 0.623077,
+          "diff": 0.030769,
+          "diff_pp": 3.077,
+          "se": 0.020726,
+          "ci_two_sided": [
+            -0.007692,
+            0.073077
+          ],
+          "ci_two_sided_pp": [
+            -0.769,
+            7.308
+          ],
+          "one_sided_lower": -0.003846,
+          "one_sided_lower_pp": -0.385,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "fwe": -15.0,
+            "niah_multikey_1": 0.0,
+            "niah_multikey_2": 20.0,
+            "niah_multikey_3": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "qa_1": 10.0,
+            "qa_2": 5.0,
+            "vt": 20.0
+          }
+        },
+        "wins": 19,
+        "losses": 11,
+        "ties": 230,
+        "exact_mcnemar_p": 0.20048842206597334,
+        "tango_binary": {
+          "method": "tango_1998_paired_score",
+          "n_pairs": 260,
+          "improved_b": 19,
+          "regressed_c": 11,
+          "discordance_rate": 0.115385,
+          "diff": 0.030769,
+          "diff_pp": 3.077,
+          "alpha": 0.05,
+          "ci_two_sided": [
+            -0.011112,
+            0.074837
+          ],
+          "ci_two_sided_pp": [
+            -1.111,
+            7.484
+          ],
+          "one_sided_lower": -0.004039,
+          "one_sided_lower_pp": -0.404,
+          "exact_mcnemar_p": 0.200488,
+          "non_inferiority": null
+        }
+      },
+      "official_score": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 260,
+          "n_strata": 13,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "fwe": 20,
+            "niah_multikey_1": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "niah_multiquery": 20,
+            "niah_multivalue": 20,
+            "niah_single_1": 20,
+            "niah_single_2": 20,
+            "niah_single_3": 20,
+            "qa_1": 5,
+            "qa_2": 20,
+            "vt": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.703077,
+          "candidate_mean": 0.722692,
+          "diff": 0.019615,
+          "diff_pp": 1.962,
+          "se": 0.018883,
+          "ci_two_sided": [
+            -0.017824,
+            0.055772
+          ],
+          "ci_two_sided_pp": [
+            -1.782,
+            5.577
+          ],
+          "one_sided_lower": -0.01141,
+          "one_sided_lower_pp": -1.141,
+          "per_stratum_diff_pp": {
+            "cwe": 3.5,
+            "fwe": 0.0,
+            "niah_multikey_1": 0.0,
+            "niah_multikey_2": 20.0,
+            "niah_multikey_3": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "qa_1": 10.0,
+            "qa_2": -10.0,
+            "vt": 2.0
+          }
+        },
+        "wins": 24,
+        "losses": 20,
+        "ties": 216,
+        "exact_mcnemar_p": null,
+        "tango_binary": null
+      }
+    },
+    "per_task": {
+      "cwe": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 5.0,
+        "cand_official_pct": 8.5,
+        "diff_official_pp": 3.5,
+        "base_strict_pct": 1.0,
+        "cand_strict_pct": 2.0,
+        "diff_strict_pp": 1.0,
+        "base_fac_pct": 0.0,
+        "cand_fac_pct": 0.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 6,
+        "cand_cap_hits": 7,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "cap_hit": 6,
+          "unparseable_verbose_prose": 3,
+          "wrong_or_partial_set": 11
+        },
+        "cand_reasons": {
+          "cap_hit": 7,
+          "unparseable_verbose_prose": 1,
+          "wrong_or_partial_set": 12
+        }
+      },
+      "fwe": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 80.0,
+        "cand_official_pct": 80.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 70.0,
+        "cand_strict_pct": 80.0,
+        "diff_strict_pp": 10.0,
+        "base_fac_pct": 65.0,
+        "cand_fac_pct": 50.0,
+        "diff_fac_pp": -15.0,
+        "base_cap_hits": 4,
+        "cand_cap_hits": 0,
+        "fac_wins": 3,
+        "fac_losses": 6,
+        "base_reasons": {
+          "cap_hit": 4,
+          "correct": 13,
+          "missing_set_items": 1,
+          "wrong_or_partial_set": 2
+        },
+        "cand_reasons": {
+          "correct": 10,
+          "missing_set_items": 3,
+          "unparseable_verbose_prose": 1,
+          "wrong_or_partial_set": 6
+        }
+      },
+      "niah_multikey_1": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 90.0,
+        "cand_official_pct": 90.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 90.0,
+        "cand_strict_pct": 90.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 90.0,
+        "cand_fac_pct": 90.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 1,
+        "fac_losses": 1,
+        "base_reasons": {
+          "correct": 18,
+          "wrong_value": 2
+        },
+        "cand_reasons": {
+          "correct": 18,
+          "wrong_value": 2
+        }
+      },
+      "niah_multikey_2": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 35.0,
+        "cand_official_pct": 55.0,
+        "diff_official_pp": 20.0,
+        "base_strict_pct": 35.0,
+        "cand_strict_pct": 55.0,
+        "diff_strict_pp": 20.0,
+        "base_fac_pct": 35.0,
+        "cand_fac_pct": 55.0,
+        "diff_fac_pp": 20.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 5,
+        "fac_losses": 1,
+        "base_reasons": {
+          "correct": 7,
+          "wrong_value": 13
+        },
+        "cand_reasons": {
+          "correct": 11,
+          "wrong_value": 9
+        }
+      },
+      "niah_multikey_3": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 0.0,
+        "cand_official_pct": 0.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 0.0,
+        "cand_strict_pct": 0.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 0.0,
+        "cand_fac_pct": 0.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 6,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "unparseable_answer": 20
+        },
+        "cand_reasons": {
+          "cap_hit": 6,
+          "unparseable_answer": 3,
+          "unresolved_conflict": 1,
+          "wrong_uuid": 10
+        }
+      },
+      "niah_multiquery": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_multivalue": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_single_1": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_single_2": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_single_3": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "qa_1": {
+        "n": 20,
+        "n_source_groups": 5,
+        "base_official_pct": 75.0,
+        "cand_official_pct": 85.0,
+        "diff_official_pp": 10.0,
+        "base_strict_pct": 75.0,
+        "cand_strict_pct": 80.0,
+        "diff_strict_pp": 5.0,
+        "base_fac_pct": 25.0,
+        "cand_fac_pct": 35.0,
+        "diff_fac_pp": 10.0,
+        "base_cap_hits": 3,
+        "cand_cap_hits": 1,
+        "fac_wins": 3,
+        "fac_losses": 1,
+        "base_reasons": {
+          "cap_hit": 3,
+          "copied_paragraph_or_unextracted": 10,
+          "correct": 5,
+          "wrong_qa_answer": 2
+        },
+        "cand_reasons": {
+          "cap_hit": 1,
+          "copied_paragraph_or_unextracted": 9,
+          "correct": 7,
+          "wrong_qa_answer": 3
+        }
+      },
+      "qa_2": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 55.0,
+        "cand_official_pct": 45.0,
+        "diff_official_pp": -10.0,
+        "base_strict_pct": 50.0,
+        "cand_strict_pct": 45.0,
+        "diff_strict_pp": -5.0,
+        "base_fac_pct": 25.0,
+        "cand_fac_pct": 30.0,
+        "diff_fac_pp": 5.0,
+        "base_cap_hits": 3,
+        "cand_cap_hits": 2,
+        "fac_wins": 1,
+        "fac_losses": 0,
+        "base_reasons": {
+          "cap_hit": 3,
+          "copied_paragraph_or_unextracted": 4,
+          "correct": 5,
+          "wrong_qa_answer": 8
+        },
+        "cand_reasons": {
+          "cap_hit": 2,
+          "copied_paragraph_or_unextracted": 2,
+          "correct": 6,
+          "wrong_qa_answer": 10
+        }
+      },
+      "vt": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 74.0,
+        "cand_official_pct": 76.0,
+        "diff_official_pp": 2.0,
+        "base_strict_pct": 74.0,
+        "cand_strict_pct": 76.0,
+        "diff_strict_pp": 2.0,
+        "base_fac_pct": 30.0,
+        "cand_fac_pct": 50.0,
+        "diff_fac_pp": 20.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 6,
+        "fac_losses": 2,
+        "base_reasons": {
+          "correct": 6,
+          "incomplete_var_assignments": 7,
+          "missing_set_items": 5,
+          "wrong_or_partial_set": 2
+        },
+        "cand_reasons": {
+          "correct": 10,
+          "incomplete_var_assignments": 2,
+          "missing_set_items": 7,
+          "wrong_or_partial_set": 1
+        }
+      }
+    },
+    "resources": {
+      "baseline": {
+        "n_requests": 260,
+        "mean_total_seconds": 49.449,
+        "p95_total_seconds": 210.309,
+        "mean_prefill_seconds": 32.45,
+        "p95_prefill_seconds": 35.1,
+        "mean_decode_tok_per_s": 21.62,
+        "mean_output_tokens": 379.6,
+        "p95_output_tokens": 4096.0,
+        "peak_cuda_allocated_mb": 8505.3,
+        "peak_cuda_reserved_mb": 21878.0,
+        "final_answer_correct_count": 154,
+        "total_usd": 3.8066,
+        "usd_per_completed_correct_answer": 0.0247
+      },
+      "scaled": {
+        "n_requests": 260,
+        "mean_total_seconds": 54.715,
+        "p95_total_seconds": 214.871,
+        "mean_prefill_seconds": 32.499,
+        "p95_prefill_seconds": 35.128,
+        "mean_decode_tok_per_s": 20.95,
+        "mean_output_tokens": 489.2,
+        "p95_output_tokens": 4096.0,
+        "peak_cuda_allocated_mb": 8505.1,
+        "peak_cuda_reserved_mb": 21878.0,
+        "final_answer_correct_count": 162,
+        "total_usd": 4.212,
+        "usd_per_completed_correct_answer": 0.026
+      }
+    },
+    "error_taxonomy": {
+      "baseline": {
+        "cap_hit": 16,
+        "copied_paragraph_or_unextracted": 14,
+        "correct": 154,
+        "incomplete_var_assignments": 7,
+        "missing_set_items": 6,
+        "unparseable_answer": 20,
+        "unparseable_verbose_prose": 3,
+        "wrong_or_partial_set": 15,
+        "wrong_qa_answer": 10,
+        "wrong_value": 15
+      },
+      "scaled": {
+        "cap_hit": 16,
+        "copied_paragraph_or_unextracted": 11,
+        "correct": 162,
+        "incomplete_var_assignments": 2,
+        "missing_set_items": 10,
+        "unparseable_answer": 3,
+        "unparseable_verbose_prose": 2,
+        "unresolved_conflict": 1,
+        "wrong_or_partial_set": 19,
+        "wrong_qa_answer": 13,
+        "wrong_uuid": 10,
+        "wrong_value": 11
+      }
+    }
+  },
+  "hard_5": {
+    "schema_version": "validation_v2_paired_analysis_v1",
+    "created_at_utc": "2026-12-15T16:38:18.597742+00:00",
+    "n_pairs": 100,
+    "n_tasks": 5,
+    "tasks": [
+      "cwe",
+      "niah_multikey_2",
+      "niah_multikey_3",
+      "qa_1",
+      "qa_2"
+    ],
+    "metrics": {
+      "strict_completion_score": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 5,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.322,
+          "candidate_mean": 0.364,
+          "diff": 0.042,
+          "diff_pp": 4.2,
+          "se": 0.030162,
+          "ci_two_sided": [
+            -0.018,
+            0.102
+          ],
+          "ci_two_sided_pp": [
+            -1.8,
+            10.2
+          ],
+          "one_sided_lower": -0.008,
+          "one_sided_lower_pp": -0.8,
+          "per_stratum_diff_pp": {
+            "cwe": 1.0,
+            "niah_multikey_2": 20.0,
+            "niah_multikey_3": 0.0,
+            "qa_1": 5.0,
+            "qa_2": -5.0
+          }
+        },
+        "wins": 9,
+        "losses": 4,
+        "ties": 87,
+        "exact_mcnemar_p": null,
+        "tango_binary": null
+      },
+      "final_answer_correct": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 5,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.17,
+          "candidate_mean": 0.24,
+          "diff": 0.07,
+          "diff_pp": 7.0,
+          "se": 0.033277,
+          "ci_two_sided": [
+            0.01,
+            0.14
+          ],
+          "ci_two_sided_pp": [
+            1.0,
+            14.0
+          ],
+          "one_sided_lower": 0.02,
+          "one_sided_lower_pp": 2.0,
+          "per_stratum_diff_pp": {
+            "cwe": 0.0,
+            "niah_multikey_2": 20.0,
+            "niah_multikey_3": 0.0,
+            "qa_1": 10.0,
+            "qa_2": 5.0
+          }
+        },
+        "wins": 9,
+        "losses": 2,
+        "ties": 89,
+        "exact_mcnemar_p": 0.0654296875,
+        "tango_binary": {
+          "method": "tango_1998_paired_score",
+          "n_pairs": 100,
+          "improved_b": 9,
+          "regressed_c": 2,
+          "discordance_rate": 0.11,
+          "diff": 0.07,
+          "diff_pp": 7.0,
+          "alpha": 0.05,
+          "ci_two_sided": [
+            0.005956,
+            0.145889
+          ],
+          "ci_two_sided_pp": [
+            0.596,
+            14.589
+          ],
+          "one_sided_lower": 0.017587,
+          "one_sided_lower_pp": 1.759,
+          "exact_mcnemar_p": 0.06543,
+          "non_inferiority": null
+        }
+      },
+      "official_score": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 100,
+          "n_strata": 5,
+          "n_clusters_per_stratum": {
+            "cwe": 20,
+            "niah_multikey_2": 20,
+            "niah_multikey_3": 20,
+            "qa_1": 5,
+            "qa_2": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.34,
+          "candidate_mean": 0.387,
+          "diff": 0.047,
+          "diff_pp": 4.7,
+          "se": 0.036057,
+          "ci_two_sided": [
+            -0.021,
+            0.118
+          ],
+          "ci_two_sided_pp": [
+            -2.1,
+            11.8
+          ],
+          "one_sided_lower": -0.011,
+          "one_sided_lower_pp": -1.1,
+          "per_stratum_diff_pp": {
+            "cwe": 3.5,
+            "niah_multikey_2": 20.0,
+            "niah_multikey_3": 0.0,
+            "qa_1": 10.0,
+            "qa_2": -10.0
+          }
+        },
+        "wins": 14,
+        "losses": 6,
+        "ties": 80,
+        "exact_mcnemar_p": null,
+        "tango_binary": null
+      }
+    },
+    "per_task": {
+      "cwe": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 5.0,
+        "cand_official_pct": 8.5,
+        "diff_official_pp": 3.5,
+        "base_strict_pct": 1.0,
+        "cand_strict_pct": 2.0,
+        "diff_strict_pp": 1.0,
+        "base_fac_pct": 0.0,
+        "cand_fac_pct": 0.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 6,
+        "cand_cap_hits": 7,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "cap_hit": 6,
+          "unparseable_verbose_prose": 3,
+          "wrong_or_partial_set": 11
+        },
+        "cand_reasons": {
+          "cap_hit": 7,
+          "unparseable_verbose_prose": 1,
+          "wrong_or_partial_set": 12
+        }
+      },
+      "niah_multikey_2": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 35.0,
+        "cand_official_pct": 55.0,
+        "diff_official_pp": 20.0,
+        "base_strict_pct": 35.0,
+        "cand_strict_pct": 55.0,
+        "diff_strict_pp": 20.0,
+        "base_fac_pct": 35.0,
+        "cand_fac_pct": 55.0,
+        "diff_fac_pp": 20.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 5,
+        "fac_losses": 1,
+        "base_reasons": {
+          "correct": 7,
+          "wrong_value": 13
+        },
+        "cand_reasons": {
+          "correct": 11,
+          "wrong_value": 9
+        }
+      },
+      "niah_multikey_3": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 0.0,
+        "cand_official_pct": 0.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 0.0,
+        "cand_strict_pct": 0.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 0.0,
+        "cand_fac_pct": 0.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 6,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "unparseable_answer": 20
+        },
+        "cand_reasons": {
+          "cap_hit": 6,
+          "unparseable_answer": 3,
+          "unresolved_conflict": 1,
+          "wrong_uuid": 10
+        }
+      },
+      "qa_1": {
+        "n": 20,
+        "n_source_groups": 5,
+        "base_official_pct": 75.0,
+        "cand_official_pct": 85.0,
+        "diff_official_pp": 10.0,
+        "base_strict_pct": 75.0,
+        "cand_strict_pct": 80.0,
+        "diff_strict_pp": 5.0,
+        "base_fac_pct": 25.0,
+        "cand_fac_pct": 35.0,
+        "diff_fac_pp": 10.0,
+        "base_cap_hits": 3,
+        "cand_cap_hits": 1,
+        "fac_wins": 3,
+        "fac_losses": 1,
+        "base_reasons": {
+          "cap_hit": 3,
+          "copied_paragraph_or_unextracted": 10,
+          "correct": 5,
+          "wrong_qa_answer": 2
+        },
+        "cand_reasons": {
+          "cap_hit": 1,
+          "copied_paragraph_or_unextracted": 9,
+          "correct": 7,
+          "wrong_qa_answer": 3
+        }
+      },
+      "qa_2": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 55.0,
+        "cand_official_pct": 45.0,
+        "diff_official_pp": -10.0,
+        "base_strict_pct": 50.0,
+        "cand_strict_pct": 45.0,
+        "diff_strict_pp": -5.0,
+        "base_fac_pct": 25.0,
+        "cand_fac_pct": 30.0,
+        "diff_fac_pp": 5.0,
+        "base_cap_hits": 3,
+        "cand_cap_hits": 2,
+        "fac_wins": 1,
+        "fac_losses": 0,
+        "base_reasons": {
+          "cap_hit": 3,
+          "copied_paragraph_or_unextracted": 4,
+          "correct": 5,
+          "wrong_qa_answer": 8
+        },
+        "cand_reasons": {
+          "cap_hit": 2,
+          "copied_paragraph_or_unextracted": 2,
+          "correct": 6,
+          "wrong_qa_answer": 10
+        }
+      }
+    },
+    "resources": {
+      "baseline": {
+        "n_requests": 100,
+        "mean_total_seconds": 63.034,
+        "p95_total_seconds": 216.162,
+        "mean_prefill_seconds": 32.705,
+        "p95_prefill_seconds": 35.172,
+        "mean_decode_tok_per_s": 22.36,
+        "mean_output_tokens": 676.3,
+        "p95_output_tokens": 4096.0,
+        "peak_cuda_allocated_mb": 8476.0,
+        "peak_cuda_reserved_mb": 21858.0,
+        "final_answer_correct_count": 17,
+        "total_usd": null,
+        "usd_per_completed_correct_answer": null
+      },
+      "scaled": {
+        "n_requests": 100,
+        "mean_total_seconds": 77.823,
+        "p95_total_seconds": 220.816,
+        "mean_prefill_seconds": 32.747,
+        "p95_prefill_seconds": 35.221,
+        "mean_decode_tok_per_s": 21.72,
+        "mean_output_tokens": 991.9,
+        "p95_output_tokens": 4096.0,
+        "peak_cuda_allocated_mb": 8475.7,
+        "peak_cuda_reserved_mb": 21858.0,
+        "final_answer_correct_count": 24,
+        "total_usd": null,
+        "usd_per_completed_correct_answer": null
+      }
+    },
+    "error_taxonomy": {
+      "baseline": {
+        "cap_hit": 12,
+        "copied_paragraph_or_unextracted": 14,
+        "correct": 17,
+        "unparseable_answer": 20,
+        "unparseable_verbose_prose": 3,
+        "wrong_or_partial_set": 11,
+        "wrong_qa_answer": 10,
+        "wrong_value": 13
+      },
+      "scaled": {
+        "cap_hit": 16,
+        "copied_paragraph_or_unextracted": 11,
+        "correct": 24,
+        "unparseable_answer": 3,
+        "unparseable_verbose_prose": 1,
+        "unresolved_conflict": 1,
+        "wrong_or_partial_set": 12,
+        "wrong_qa_answer": 13,
+        "wrong_uuid": 10,
+        "wrong_value": 9
+      }
+    }
+  },
+  "other_8": {
+    "schema_version": "validation_v2_paired_analysis_v1",
+    "created_at_utc": "2026-12-15T16:38:18.625371+00:00",
+    "n_pairs": 160,
+    "n_tasks": 8,
+    "tasks": [
+      "fwe",
+      "niah_multikey_1",
+      "niah_multiquery",
+      "niah_multivalue",
+      "niah_single_1",
+      "niah_single_2",
+      "niah_single_3",
+      "vt"
+    ],
+    "metrics": {
+      "strict_completion_score": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 160,
+          "n_strata": 8,
+          "n_clusters_per_stratum": {
+            "fwe": 20,
+            "niah_multikey_1": 20,
+            "niah_multiquery": 20,
+            "niah_multivalue": 20,
+            "niah_single_1": 20,
+            "niah_single_2": 20,
+            "niah_single_3": 20,
+            "vt": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.9175,
+          "candidate_mean": 0.9325,
+          "diff": 0.015,
+          "diff_pp": 1.5,
+          "se": 0.020916,
+          "ci_two_sided": [
+            -0.02625,
+            0.05625
+          ],
+          "ci_two_sided_pp": [
+            -2.625,
+            5.625
+          ],
+          "one_sided_lower": -0.019167,
+          "one_sided_lower_pp": -1.917,
+          "per_stratum_diff_pp": {
+            "fwe": 10.0,
+            "niah_multikey_1": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "vt": 2.0
+          }
+        },
+        "wins": 12,
+        "losses": 12,
+        "ties": 136,
+        "exact_mcnemar_p": null,
+        "tango_binary": null
+      },
+      "final_answer_correct": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 160,
+          "n_strata": 8,
+          "n_clusters_per_stratum": {
+            "fwe": 20,
+            "niah_multikey_1": 20,
+            "niah_multiquery": 20,
+            "niah_multivalue": 20,
+            "niah_single_1": 20,
+            "niah_single_2": 20,
+            "niah_single_3": 20,
+            "vt": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.85625,
+          "candidate_mean": 0.8625,
+          "diff": 0.00625,
+          "diff_pp": 0.625,
+          "se": 0.026382,
+          "ci_two_sided": [
+            -0.04375,
+            0.05625
+          ],
+          "ci_two_sided_pp": [
+            -4.375,
+            5.625
+          ],
+          "one_sided_lower": -0.0375,
+          "one_sided_lower_pp": -3.75,
+          "per_stratum_diff_pp": {
+            "fwe": -15.0,
+            "niah_multikey_1": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "vt": 20.0
+          }
+        },
+        "wins": 10,
+        "losses": 9,
+        "ties": 141,
+        "exact_mcnemar_p": 1.0,
+        "tango_binary": {
+          "method": "tango_1998_paired_score",
+          "n_pairs": 160,
+          "improved_b": 10,
+          "regressed_c": 9,
+          "discordance_rate": 0.11875,
+          "diff": 0.00625,
+          "diff_pp": 0.625,
+          "alpha": 0.05,
+          "ci_two_sided": [
+            -0.050603,
+            0.063715
+          ],
+          "ci_two_sided_pp": [
+            -5.06,
+            6.372
+          ],
+          "one_sided_lower": -0.040605,
+          "one_sided_lower_pp": -4.06,
+          "exact_mcnemar_p": 1.0,
+          "non_inferiority": null
+        }
+      },
+      "official_score": {
+        "bootstrap": {
+          "method": "paired_stratified_cluster_bootstrap",
+          "macro_over_strata": true,
+          "n_pairs": 160,
+          "n_strata": 8,
+          "n_clusters_per_stratum": {
+            "fwe": 20,
+            "niah_multikey_1": 20,
+            "niah_multiquery": 20,
+            "niah_multivalue": 20,
+            "niah_single_1": 20,
+            "niah_single_2": 20,
+            "niah_single_3": 20,
+            "vt": 20
+          },
+          "n_boot": 10000,
+          "seed": 42,
+          "baseline_mean": 0.93,
+          "candidate_mean": 0.9325,
+          "diff": 0.0025,
+          "diff_pp": 0.25,
+          "se": 0.021215,
+          "ci_two_sided": [
+            -0.038333,
+            0.044167
+          ],
+          "ci_two_sided_pp": [
+            -3.833,
+            4.417
+          ],
+          "one_sided_lower": -0.0325,
+          "one_sided_lower_pp": -3.25,
+          "per_stratum_diff_pp": {
+            "fwe": 0.0,
+            "niah_multikey_1": 0.0,
+            "niah_multiquery": 0.0,
+            "niah_multivalue": 0.0,
+            "niah_single_1": 0.0,
+            "niah_single_2": 0.0,
+            "niah_single_3": 0.0,
+            "vt": 2.0
+          }
+        },
+        "wins": 10,
+        "losses": 14,
+        "ties": 136,
+        "exact_mcnemar_p": null,
+        "tango_binary": null
+      }
+    },
+    "per_task": {
+      "fwe": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 80.0,
+        "cand_official_pct": 80.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 70.0,
+        "cand_strict_pct": 80.0,
+        "diff_strict_pp": 10.0,
+        "base_fac_pct": 65.0,
+        "cand_fac_pct": 50.0,
+        "diff_fac_pp": -15.0,
+        "base_cap_hits": 4,
+        "cand_cap_hits": 0,
+        "fac_wins": 3,
+        "fac_losses": 6,
+        "base_reasons": {
+          "cap_hit": 4,
+          "correct": 13,
+          "missing_set_items": 1,
+          "wrong_or_partial_set": 2
+        },
+        "cand_reasons": {
+          "correct": 10,
+          "missing_set_items": 3,
+          "unparseable_verbose_prose": 1,
+          "wrong_or_partial_set": 6
+        }
+      },
+      "niah_multikey_1": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 90.0,
+        "cand_official_pct": 90.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 90.0,
+        "cand_strict_pct": 90.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 90.0,
+        "cand_fac_pct": 90.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 1,
+        "fac_losses": 1,
+        "base_reasons": {
+          "correct": 18,
+          "wrong_value": 2
+        },
+        "cand_reasons": {
+          "correct": 18,
+          "wrong_value": 2
+        }
+      },
+      "niah_multiquery": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_multivalue": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_single_1": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_single_2": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "niah_single_3": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 100.0,
+        "cand_official_pct": 100.0,
+        "diff_official_pp": 0.0,
+        "base_strict_pct": 100.0,
+        "cand_strict_pct": 100.0,
+        "diff_strict_pp": 0.0,
+        "base_fac_pct": 100.0,
+        "cand_fac_pct": 100.0,
+        "diff_fac_pp": 0.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 0,
+        "fac_losses": 0,
+        "base_reasons": {
+          "correct": 20
+        },
+        "cand_reasons": {
+          "correct": 20
+        }
+      },
+      "vt": {
+        "n": 20,
+        "n_source_groups": 20,
+        "base_official_pct": 74.0,
+        "cand_official_pct": 76.0,
+        "diff_official_pp": 2.0,
+        "base_strict_pct": 74.0,
+        "cand_strict_pct": 76.0,
+        "diff_strict_pp": 2.0,
+        "base_fac_pct": 30.0,
+        "cand_fac_pct": 50.0,
+        "diff_fac_pp": 20.0,
+        "base_cap_hits": 0,
+        "cand_cap_hits": 0,
+        "fac_wins": 6,
+        "fac_losses": 2,
+        "base_reasons": {
+          "correct": 6,
+          "incomplete_var_assignments": 7,
+          "missing_set_items": 5,
+          "wrong_or_partial_set": 2
+        },
+        "cand_reasons": {
+          "correct": 10,
+          "incomplete_var_assignments": 2,
+          "missing_set_items": 7,
+          "wrong_or_partial_set": 1
+        }
+      }
+    },
+    "resources": {
+      "baseline": {
+        "n_requests": 160,
+        "mean_total_seconds": 40.959,
+        "p95_total_seconds": 45.235,
+        "mean_prefill_seconds": 32.291,
+        "p95_prefill_seconds": 34.946,
+        "mean_decode_tok_per_s": 21.16,
+        "mean_output_tokens": 194.1,
+        "p95_output_tokens": 393.0,
+        "peak_cuda_allocated_mb": 8505.3,
+        "peak_cuda_reserved_mb": 21878.0,
+        "final_answer_correct_count": 137,
+        "total_usd": null,
+        "usd_per_completed_correct_answer": null
+      },
+      "scaled": {
+        "n_requests": 160,
+        "mean_total_seconds": 40.272,
+        "p95_total_seconds": 84.494,
+        "mean_prefill_seconds": 32.345,
+        "p95_prefill_seconds": 35.024,
+        "mean_decode_tok_per_s": 20.47,
+        "mean_output_tokens": 175.0,
+        "p95_output_tokens": 1119.9,
+        "peak_cuda_allocated_mb": 8505.1,
+        "peak_cuda_reserved_mb": 21878.0,
+        "final_answer_correct_count": 138,
+        "total_usd": null,
+        "usd_per_completed_correct_answer": null
+      }
+    },
+    "error_taxonomy": {
+      "baseline": {
+        "cap_hit": 4,
+        "correct": 137,
+        "incomplete_var_assignments": 7,
+        "missing_set_items": 6,
+        "wrong_or_partial_set": 4,
+        "wrong_value": 2
+      },
+      "scaled": {
+        "correct": 138,
+        "incomplete_var_assignments": 2,
+        "missing_set_items": 10,
+        "unparseable_verbose_prose": 1,
+        "wrong_or_partial_set": 7,
+        "wrong_value": 2
+      }
+    }
+  },
+  "global_error_taxonomy": {
+    "baseline_reasons": {
+      "cap_hit": 16,
+      "copied_paragraph_or_unextracted": 14,
+      "correct": 154,
+      "incomplete_var_assignments": 7,
+      "missing_set_items": 6,
+      "unparseable_answer": 20,
+      "unparseable_verbose_prose": 3,
+      "wrong_or_partial_set": 15,
+      "wrong_qa_answer": 10,
+      "wrong_value": 15
+    },
+    "scaled_reasons": {
+      "cap_hit": 16,
+      "copied_paragraph_or_unextracted": 11,
+      "correct": 162,
+      "incomplete_var_assignments": 2,
+      "missing_set_items": 10,
+      "unparseable_answer": 3,
+      "unparseable_verbose_prose": 2,
+      "unresolved_conflict": 1,
+      "wrong_or_partial_set": 19,
+      "wrong_qa_answer": 13,
+      "wrong_uuid": 10,
+      "wrong_value": 11
+    },
+    "baseline_cap_hits": 16,
+    "scaled_cap_hits": 16,
+    "baseline_repetition_count": 9,
+    "scaled_repetition_count": 12
+  },
+  "fac_discordant_items": [
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0003",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0003",
+      "direction": "baseline_win",
+      "references": [
+        "dkqadf",
+        "iozwbq",
+        "tattkt"
+      ],
+      "base": {
+        "out": 51,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "1. dkqadf\n2. tattkt\n3. iozwbq",
+        "raw": "The three most frequently appeared coded words in the text are:\n\n1. dkqadf\n2. tattkt\n3. iozwbq\n\nThese are derived from counting the occurrences of each word (sequence of letters) in the provided text."
+      },
+      "scaled": {
+        "out": 12,
+        "cap": false,
+        "off": 0.666667,
+        "str": 0.666667,
+        "fac": 0,
+        "reason": "wrong_or_partial_set",
+        "ext": "dkqadf\ntattkt\njcvxob",
+        "raw": "dkqadf\ntattkt\njcvxob"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0006",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0006",
+      "direction": "baseline_win",
+      "references": [
+        "djarfd",
+        "iknuwa",
+        "ssvwxx"
+      ],
+      "base": {
+        "out": 1854,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "The three most frequently appeared coded words in the text are iknuwa, djarfd, and ssvwxx.",
+        "raw": "I need to count the frequency of each coded word in the given text. The text is a long string of codes separated by spaces and dots. I'll look for the most common words.\n\nFirst, I'll scan the text and note the words. Since the text is very long, I'll focus on the most frequent ones by looking for patterns or common substrings.\n\nFrom the text, I see many occurrences of \"djarfd\", \"iknuwa\", \"djarfd\","
+      },
+      "scaled": {
+        "out": 149,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 0,
+        "reason": "unparseable_verbose_prose",
+        "ext": "the three most frequently appeared coded words are:",
+        "raw": "nscnfo  \niknuwa  \ndjarfd  \najozqo  \nxbdflr  \nlosacep  \n... (and many others)\n\nTo find the three most frequent words, we need to count occurrences ignoring the dots. Scanning the text, the words that appear repeatedly are:\n\n- **djarfd** appears very often.\n- **iknuwa** appears very often.\n- **ssvwxx** appears multiple times.\n\nThus, the three most frequently appeared coded words are:\n\n1. djarfd  \n2."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0007",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0007",
+      "direction": "baseline_win",
+      "references": [
+        "dqsals",
+        "ifesbj",
+        "stqjxa"
+      ],
+      "base": {
+        "out": 100,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "1. dqsals (appears most frequently)\n2. ifesbj (appears second most frequently)\n3. stqjxa (appears third most frequently)",
+        "raw": "The three most frequently appeared coded words in the text are:\n\n1. **dqsals** (appears most frequently)\n2. **ifesbj** (appears second most frequently)\n3. **stqjxa** (appears third most frequently)\n\nThese frequencies are determined by counting occurrences of each unique word in the provided text, excluding the dots. The word \"dqsals\" seems to be the most dominant, followed by \"ifesbj\" and \"stqjxa\""
+      },
+      "scaled": {
+        "out": 266,
+        "cap": false,
+        "off": 0.666667,
+        "str": 0.666667,
+        "fac": 0,
+        "reason": "wrong_or_partial_set",
+        "ext": "the three most frequent words are: dqsals, ifesbj, and ceqttt.",
+        "raw": "The three most frequently appeared coded words in the text are:\n\n1. **dqsals**  \n2. **ifesbj**  \n3. **ifesbj** (or another close variant like **ifesbj** repeated many times, but note there are variations such as **ifesbj** vs **ifesbj**; the count is dominated by **dqsals** and **ifesbj**.)\n\nGiven the high repetition of **dqsals** and **ifesbj**, the top three are:\n\n- **dqsals** (most frequent)  \n"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0012",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0012",
+      "direction": "scaled_win",
+      "references": [
+        "dkvsfx",
+        "ilctpv",
+        "swrnpb"
+      ],
+      "base": {
+        "out": 3,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_or_partial_set",
+        "ext": "jagrib",
+        "raw": "jagrib"
+      },
+      "scaled": {
+        "out": 49,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "1. dkvsfx\n2. ilctpv\n3. swrnpb",
+        "raw": "1. dkvsfx  \n2. ilctpv  \n3. swrnpb  \n\n(Note: The exact counts require a full frequency tally; based on the repeated occurrences of these words in the text, they appear most frequently.)"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0013",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0013",
+      "direction": "baseline_win",
+      "references": [
+        "dqwvbj",
+        "ilfkkl",
+        "taithd"
+      ],
+      "base": {
+        "out": 82,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "1. dqwvbj (appears very frequently)\n2. ilfkkl (appears very frequently)\n3. taithd (appears very frequently)",
+        "raw": "The three most frequently appeared coded words in the given text are:\n\n1. dqwvbj (appears very frequently)\n2. ilfkkl (appears very frequently)\n3. taithd (appears very frequently)\n\nThese are based on counting occurrences of each word in the text. The most common ones are \"dqwvbj\", \"ilfkkl\", and \"taithd\"."
+      },
+      "scaled": {
+        "out": 13,
+        "cap": false,
+        "off": 0.666667,
+        "str": 0.666667,
+        "fac": 0,
+        "reason": "wrong_or_partial_set",
+        "ext": "dqwvbj, ilfkkl, izxqxo",
+        "raw": "dqwvbj, ilfkkl, izxqxo"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0014",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0014",
+      "direction": "scaled_win",
+      "references": [
+        "dttmjv",
+        "ilmrqj",
+        "tkhvio"
+      ],
+      "base": {
+        "out": 4096,
+        "cap": true,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "cap_hit",
+        "ext": "",
+        "raw": "<think>We need to find the three most frequently appeared coded words in the given text. The text is a long string of words separated by spaces and dots. We need to count frequency of each word (coded word) ignoring dots '...'. The text contains many repeated patterns. Let's analyze.\n\nFirst, note that the text is essentially a sequence of words, many of which appear many times. We can try to count"
+      },
+      "scaled": {
+        "out": 12,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "ilmrqj\ndttmjv\ntkhvio",
+        "raw": "ilmrqj\ndttmjv\ntkhvio"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0017",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0017",
+      "direction": "scaled_win",
+      "references": [
+        "dllhid",
+        "ihlktf",
+        "tlqtck"
+      ],
+      "base": {
+        "out": 4096,
+        "cap": true,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "cap_hit",
+        "ext": "",
+        "raw": "<think>We need to count the frequency of each coded word in the given text. The text is a long string of words separated by spaces, with many repetitions. We need to find the three most frequently appearing words. We should ignore the dots '...' (they are just separators). So we can split the text into tokens (words) and count occurrences.\n\nGiven the length, manual counting is impractical. But we "
+      },
+      "scaled": {
+        "out": 12,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "dllhid\nihlktf\ntlqtck",
+        "raw": "dllhid\nihlktf\ntlqtck"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0018",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0018",
+      "direction": "baseline_win",
+      "references": [
+        "doldoz",
+        "iqzvpw",
+        "texgfi"
+      ],
+      "base": {
+        "out": 185,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "the three most frequently appeared coded words are doldoz, iqzvpw, and texgfi.",
+        "raw": "The text consists of a long sequence of coded words separated by spaces. To find the three most frequently appeared words, we need to count occurrences of each word.\n\nAfter analyzing the text, the words \"doldoz\" appear extremely frequently. Other words like \"iqzvpw\", \"texgfi\", \"cfssfm\", \"texgfi\", \"jewg\", etc., also appear but less often than \"doldoz\".\n\nFrom the count, \"doldoz\" is the most frequent"
+      },
+      "scaled": {
+        "out": 3,
+        "cap": false,
+        "off": 0.333333,
+        "str": 0.333333,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "doldoz",
+        "raw": "doldoz"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_fwe_0019",
+      "task": "fwe",
+      "source_group": "ruler_v2_screen_131072_fwe_0019",
+      "direction": "baseline_win",
+      "references": [
+        "dieoad",
+        "hwuufv",
+        "szbhuw"
+      ],
+      "base": {
+        "out": 108,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "1. hwuufv\n2. dieoad\n3. szbhuw",
+        "raw": "To determine the three most frequently appeared coded words in the given text, I will count the occurrences of each unique word (ignoring dots and spaces). After analyzing the text, the top three most frequent words are:\n\n1. `hwuufv`  \n2. `dieoad`  \n3. `szbhuw`  \n\nThese counts are derived by scanning the entire text and tallying each distinct word. The word `hwuufv` appears most often, followed by"
+      },
+      "scaled": {
+        "out": 46,
+        "cap": false,
+        "off": 0.666667,
+        "str": 0.666667,
+        "fac": 0,
+        "reason": "wrong_or_partial_set",
+        "ext": "hwufv: 172\ndieoad: 150\nszbhuw: 146\n\n(Note: The counts are approximate based on frequency occurrences in the provided text, ignoring the dots '....' as per instruction.)",
+        "raw": "hwufv: 172\ndieoad: 150\nszbhuw: 146\n\n(Note: The counts are approximate based on frequency occurrences in the provided text, ignoring the dots '....' as per instruction.)"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_1_0012",
+      "task": "niah_multikey_1",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_1_0012",
+      "direction": "baseline_win",
+      "references": [
+        "3638617"
+      ],
+      "base": {
+        "out": 18,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "3638617.",
+        "raw": "The special magic number for **tan-wind-chime** is **3638617**."
+      },
+      "scaled": {
+        "out": 3,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "3381424",
+        "raw": "3381424"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_1_0017",
+      "task": "niah_multikey_1",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_1_0017",
+      "direction": "scaled_win",
+      "references": [
+        "4270789"
+      ],
+      "base": {
+        "out": 3,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "2586396",
+        "raw": "2586396"
+      },
+      "scaled": {
+        "out": 3,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "4270789",
+        "raw": "4270789"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_2_0002",
+      "task": "niah_multikey_2",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_2_0002",
+      "direction": "scaled_win",
+      "references": [
+        "5333020"
+      ],
+      "base": {
+        "out": 19,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "5351963.",
+        "raw": "One of the special magic numbers for possessive-peanut is: 5351963."
+      },
+      "scaled": {
+        "out": 16,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "5333020.",
+        "raw": "The special magic number for possessive-peanut is **5333020**."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_2_0005",
+      "task": "niah_multikey_2",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_2_0005",
+      "direction": "scaled_win",
+      "references": [
+        "8491721"
+      ],
+      "base": {
+        "out": 16,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "8767956.",
+        "raw": "The special magic number for perpetual-tanker is **8767956**."
+      },
+      "scaled": {
+        "out": 16,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "8491721.",
+        "raw": "The special magic number for perpetual-tanker is 8491721."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_2_0007",
+      "task": "niah_multikey_2",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_2_0007",
+      "direction": "scaled_win",
+      "references": [
+        "9365954"
+      ],
+      "base": {
+        "out": 18,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "9614674.",
+        "raw": "The special magic number for **credible-casserole** is **9614674**."
+      },
+      "scaled": {
+        "out": 18,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "9365954.",
+        "raw": "The special magic number for **credible-casserole** is **9365954**."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_2_0008",
+      "task": "niah_multikey_2",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_2_0008",
+      "direction": "scaled_win",
+      "references": [
+        "4217937"
+      ],
+      "base": {
+        "out": 15,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "7185398.",
+        "raw": "The special magic number for tasteful-pot is **7185398**."
+      },
+      "scaled": {
+        "out": 15,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "4217937.",
+        "raw": "The special magic number for tasteful-pot is 4217937."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_2_0009",
+      "task": "niah_multikey_2",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_2_0009",
+      "direction": "scaled_win",
+      "references": [
+        "5103112"
+      ],
+      "base": {
+        "out": 17,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "5546483.",
+        "raw": "The special magic number for **watchful-pink** is **5546483**."
+      },
+      "scaled": {
+        "out": 21,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "5103112.",
+        "raw": "The special magic number for **watchful-pink** mentioned in the text is **5103112**."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_niah_multikey_2_0018",
+      "task": "niah_multikey_2",
+      "source_group": "ruler_v2_screen_131072_niah_multikey_2_0018",
+      "direction": "baseline_win",
+      "references": [
+        "9367759"
+      ],
+      "base": {
+        "out": 19,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "9367759.",
+        "raw": "The special magic number for **gaping-discrepancy** is **9367759**."
+      },
+      "scaled": {
+        "out": 23,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "wrong_value",
+        "ext": "9479077.",
+        "raw": "The special magic number for **gaping-discrepancy** mentioned in the text is **9479077**."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_qa_1_0000",
+      "task": "qa_1",
+      "source_group": "squad::Force",
+      "direction": "scaled_win",
+      "references": [
+        "Newtonian mechanics",
+        "Newtonian mechanics",
+        "Newtonian mechanics",
+        "Newtonian mechanics",
+        "Newtonian mechanics"
+      ],
+      "base": {
+        "out": 118,
+        "cap": false,
+        "off": 0.0,
+        "str": 0.0,
+        "fac": 0,
+        "reason": "copied_paragraph_or_unextracted",
+        "ext": "Newton's Third Law of Motion states that all forces are interactions between different bodies, and if the first body exerts a force F on the second body, the second body exerts a force \u2212F on the first body. This means there is no unidirecti",
+        "raw": "Newton's Third Law of Motion provides a conceptual definition of force as an interaction between different bodies, stating that if the first body exerts a force F on the second, the second exerts a force \u2212F on the first, making forces interactions between different bodies.</think>Newton's Third Law of Motion states that all forces are interactions between different bodies, and if the first body ex"
+      },
+      "scaled": {
+        "out": 4,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "Newtonian mechanics",
+        "raw": "Newtonian mechanics"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_qa_1_0003",
+      "task": "qa_1",
+      "source_group": "squad::Steam_engine",
+      "direction": "scaled_win",
+      "references": [
+        "Rumford medal",
+        "Rumford medal",
+        "the Rumford medal"
+      ],
+      "base": {
+        "out": 27,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 0,
+        "reason": "wrong_qa_answer",
+        "ext": "The Corliss steam engine was given the Rumford medal.",
+        "raw": "The Corliss steam engine was given the Rumford medal.</think>The Corliss steam engine was given the Rumford medal."
+      },
+      "scaled": {
+        "out": 5,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "The Rumford medal.",
+        "raw": "The Rumford medal."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_qa_1_0014",
+      "task": "qa_1",
+      "source_group": "squad::Intergovernmental_Panel_on_Climate_Change",
+      "direction": "baseline_win",
+      "references": [
+        "between 1000 and 1900",
+        "1000 and 1900",
+        "1000 and 1900"
+      ],
+      "base": {
+        "out": 438,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "1000 and 1900",
+        "raw": "The document mentions \"MBH99 based graph\" and \"compared with temperatures between 1000 and 1900\" and \"the IPCC 1995 report\" and \"IPCC Second Assessment Report of 1995\". Also, \"the MBH99 reconstruction\" and \"IPCC's 1995 report\". Let's find the exact phrase: \"These studies were widely presented as demonstrating that the current warming period is exceptional in comparison to temperatures between 1000"
+      },
+      "scaled": {
+        "out": 8,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 0,
+        "reason": "wrong_qa_answer",
+        "ext": "by 1000 and 1900",
+        "raw": "by 1000 and 1900"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_qa_1_0015",
+      "task": "qa_1",
+      "source_group": "squad::Force",
+      "direction": "scaled_win",
+      "references": [
+        "closed",
+        "closed system",
+        "closed system of particles",
+        "a closed system of particles",
+        "a closed system"
+      ],
+      "base": {
+        "out": 75,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 0,
+        "reason": "copied_paragraph_or_unextracted",
+        "ext": "In a closed system of particles, there are no internal forces that are unbalanced. This means that the action-reaction force shared between any two objects in a closed system will not cause the center of mass of the system to accelerate. Th",
+        "raw": "In a closed system of particles, there are no internal forces that are unbalanced. This means that the action-reaction force shared between any two objects in a closed system will not cause the center of mass of the system to accelerate. The constituent objects only accelerate with respect to each other, and the system itself remains unaccelerated when an external force acts on it."
+      },
+      "scaled": {
+        "out": 4,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "closed system of particles",
+        "raw": "closed system of particles"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_qa_2_0002",
+      "task": "qa_2",
+      "source_group": "hotpot_comp::44051059eac0",
+      "direction": "scaled_win",
+      "references": [
+        "Maurice Ravel"
+      ],
+      "base": {
+        "out": 38,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 0,
+        "reason": "wrong_qa_answer",
+        "ext": "Maurice Ravel was born first.",
+        "raw": "Maurice Ravel (born 7 March 1875) was born before William Walton (born 29 March 1902). Therefore, Maurice Ravel was born first."
+      },
+      "scaled": {
+        "out": 43,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "Maurice Ravel.",
+        "raw": "William Walton (born 29 March 1902) was born after Maurice Ravel (born 7 March 1875). Therefore, Maurice Ravel was born first.</think>Maurice Ravel."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0000",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0000",
+      "direction": "scaled_win",
+      "references": [
+        "UHMDW",
+        "XKZCZ",
+        "WEMQY",
+        "PWPML",
+        "XJRJP"
+      ],
+      "base": {
+        "out": 5,
+        "cap": false,
+        "off": 0.2,
+        "str": 0.2,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "V UHMDW",
+        "raw": "V UHMDW"
+      },
+      "scaled": {
+        "out": 2032,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "five variables are assigned the value 35983 in the text: UHMDW, XKZCZ, WEMQY, PWPML, XJRJP.",
+        "raw": "According to the chain(s) of variable assignment in the text, the variable assigned the value 35983 is **UHMDW** (from `VAR UHMDW = 35983`). \n\nLooking at the text:\n- `VAR UHMDW = 35983` appears early in the list.\n- Later we see `VAR XKZCZ = VAR UHMDW`, meaning XKZCZ is assigned the value of UHMDW, so XKZCZ also gets 35983 indirectly.\n\nBut the question asks for variables assigned the value **35983*"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0002",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0002",
+      "direction": "baseline_win",
+      "references": [
+        "GWIKX",
+        "WLPRD",
+        "EDHQL",
+        "IJIHQ",
+        "FGPNJ"
+      ],
+      "base": {
+        "out": 55,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "VAR GWIKX = 95955\nVAR WLPRD = VAR GWIKX\nVAR EDHQL = VAR WLPRD\nVAR IJIHQ = VAR EDHQL\nVAR FGPNJ = VAR IJIHQ",
+        "raw": "VAR GWIKX = 95955\nVAR WLPRD = VAR GWIKX\nVAR EDHQL = VAR WLPRD\nVAR IJIHQ = VAR EDHQL\nVAR FGPNJ = VAR IJIHQ"
+      },
+      "scaled": {
+        "out": 749,
+        "cap": false,
+        "off": 0.4,
+        "str": 0.4,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "GWIKX, WLPRD.",
+        "raw": "The variable assigned the value **95955** is **WLPRD**.\n\nFrom the text:\n\n> VAR GWIKX = 95955\n\nThen later:\n\n> VAR WLPRD = VAR GWIKX \n\nSo **WLPRD** is defined in terms of **GWIKX**, and **GWIKX** was previously assigned the value **95955**.\n\nThus, the chain is:\n\n- GWIKX = 95955\n- VLPRD = VAR GWIKX \u2192 VLPRD = 95955\n\nSo the variable assigned the value **95955** is **GWIKX** and **VLPRD** (via the assig"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0003",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0003",
+      "direction": "scaled_win",
+      "references": [
+        "KWOMQ",
+        "UZPPU",
+        "RIXKF",
+        "VQWGV",
+        "RMEQF"
+      ],
+      "base": {
+        "out": 64,
+        "cap": false,
+        "off": 0.8,
+        "str": 0.8,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "the variables assigned the value 46009 are: KWOMQ, VQWGV, RIXKF.",
+        "raw": "VAR KWOMQ = 46009\nVAR VQWGV = VAR RIXKF\nVAR RIXKF = VAR UZPPU\n\nThus, the variables assigned the value 46009 are: KWOMQ, VQWGV, RIXKF."
+      },
+      "scaled": {
+        "out": 3138,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "KWOMQ, RIXKF, UZPPU, VQWGV, RMEQF",
+        "raw": "Based on the text, the chain of variable assignments is:\n\n- `VAR KGT = 64049`\n- `VAR KZX = VAR KGT` \u2192 so `KZX` gets the same value as `KGT`, i.e., 64049\n- `VAR BXE = VAR KZX` \u2192 so `BXE` gets the same value as `KZX`, i.e., 64049\n- `VAR MUO = VAR BXE` \u2192 so `MUO` gets the same value as `BXE`, i.e., 64049\n- `VAR NKG = VAR MUO` \u2192 so `NKG` gets the same value as `MUO`, i.e., 64049\n- Later `VAR VQWGV = V"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0004",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0004",
+      "direction": "baseline_win",
+      "references": [
+        "VWYUM",
+        "SJTFE",
+        "UONBY",
+        "BUHJX",
+        "BOCML"
+      ],
+      "base": {
+        "out": 18,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "VWYUM, SJTFE, UONBY, BUHJX, BOCML",
+        "raw": "VWYUM, SJTFE, UONBY, BUHJX, BOCML"
+      },
+      "scaled": {
+        "out": 74,
+        "cap": false,
+        "off": 0.4,
+        "str": 0.4,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "According to the chain(s) of variable assignment in the text above, the variable assigned the value 69856 is: VWYUM and SJTFE (since VAR VWYUM = 69856 and VAR SJTFE = VAR VWYUM). So the variables are VWYUM and SJTFE (two variables, not five",
+        "raw": "According to the chain(s) of variable assignment in the text above, the variable assigned the value 69856 is: VWYUM and SJTFE (since VAR VWYUM = 69856 and VAR SJTFE = VAR VWYUM). So the variables are **VWYUM** and **SJTFE** (two variables, not five)."
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0005",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0005",
+      "direction": "scaled_win",
+      "references": [
+        "BDVPK",
+        "UEVFB",
+        "TKKUZ",
+        "BUNSM",
+        "QHATG"
+      ],
+      "base": {
+        "out": 16,
+        "cap": false,
+        "off": 0.6,
+        "str": 0.6,
+        "fac": 0,
+        "reason": "wrong_or_partial_set",
+        "ext": "VBDP KHATG UEVFB TKKUZ BUNSM",
+        "raw": "VBDP KHATG UEVFB TKKUZ BUNSM"
+      },
+      "scaled": {
+        "out": 2189,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "the variables assigned the value 39267 are: BDVPK, UEVFB, TKKUZ, BUNSM, QHATG (five variables).",
+        "raw": "According to the chain(s) of variable assignment in the text above, the variable assigned the value 39267 is: **BDVPK** (since VAR BDVPK = 39267).\n\nSpecifically, from the text:\n- `VAR BDVPK = 39267` (first occurrence)\n- Later: `VAR UEVFB = VAR BDVPK`\n- Then: `VAR TKKUZ = VAR UEVFB`\n\nSo the chain is:\n- BDVPK \u2192 UEVFB \u2192 TKKUZ\n\nThus, the variables that are assigned the value 39267 are **BDVPK**, **UEV"
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0006",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0006",
+      "direction": "scaled_win",
+      "references": [
+        "XEJED",
+        "UXBQL",
+        "DQTBD",
+        "GMHDL",
+        "XPAAE"
+      ],
+      "base": {
+        "out": 33,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 0,
+        "reason": "incomplete_var_assignments",
+        "ext": "VAR XEJED = 94588\nVAR DQTBD = VAR UXBQL\nVAR XPAAE = VAR GMHDL",
+        "raw": "VAR XEJED = 94588\nVAR DQTBD = VAR UXBQL\nVAR XPAAE = VAR GMHDL"
+      },
+      "scaled": {
+        "out": 3799,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "the variables assigned the value 94588 (directly or via chain) are: XEJED, UXBQL, DQTBD, GMHDL, XPAAE.",
+        "raw": "Based on the chain(s) of variable assignment in the provided text, the variable assigned the value **94588** is:\n\n- **XEJED = 94588**\n\nAdditionally, there is a later chain:\n- **VAR UXBQL = VAR XEJED** (so UXBQL gets the value of XEJED, which is 94588)\n- **VAR DQTBD = VAR UXBQL** (so DQTBD gets the value of UXBQL, which is 94588)\n- **VAR GMHDL = VAR DQTBD** (so GMHDL gets the value of DQTBD, which "
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0009",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0009",
+      "direction": "scaled_win",
+      "references": [
+        "GAJBG",
+        "MISTO",
+        "OFXDH",
+        "ZEADL",
+        "IIOQV"
+      ],
+      "base": {
+        "out": 9,
+        "cap": false,
+        "off": 0.2,
+        "str": 0.2,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "VAR GAJBG = 20678",
+        "raw": "VAR GAJBG = 20678"
+      },
+      "scaled": {
+        "out": 3109,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "the variables assigned the value 20678 are: GAJBG, MISTO, OFXDH, ZEADL, IIOQV.",
+        "raw": "According to the chain(s) of variable assignment in the text above, the variable assigned the value 20678 is: **IIOQV** (since VAR IIOQV = VAR ZEADL and VAR ZEADL = VAR OFXDH = VAR MISTO = VAR GAJBG, and VAR GAJBG = 20678). \n\nThus, the variables assigned 20678 are:\n- IIOQV\n- ZEADL (via VAR ZEADL = VAR OFXDH)\n- OFXDH (via VAR OFXDH = VAR MISTO)\n- MISTO (via VAR MISTO = VAR GAJBG)\n\nSo the chain is: "
+      }
+    },
+    {
+      "item_id": "ruler_v2_screen_131072_vt_0010",
+      "task": "vt",
+      "source_group": "ruler_v2_screen_131072_vt_0010",
+      "direction": "scaled_win",
+      "references": [
+        "MBMFG",
+        "RVHLO",
+        "JFRVB",
+        "OWFYV",
+        "RXYTR"
+      ],
+      "base": {
+        "out": 3864,
+        "cap": false,
+        "off": 0.2,
+        "str": 0.2,
+        "fac": 0,
+        "reason": "missing_set_items",
+        "ext": "MBMFG",
+        "raw": "VAR MBMFG = 45252\nVAR OWFYV = VAR JFRVB\nVAR RXYTR = VAR OWFYV\n\nThus, the variables assigned the value 45252 are: MBMFG, OWFYV (via JFRVB), and RXYTR (via OWFYV). So the variables are MBMFG, JFRVB, OWFYV, RXYTR? Wait, need to trace correctly.\n\nFrom text:\n- VAR MBMFG = 45252\n- VAR JFRVB = VAR RVHLO (later)\n- VAR RVHLO = VAR JFRVB (later)\n- VAR OWFYV = VAR JFRVB (later)\n- VAR RXYTR = VAR OWFYV (later"
+      },
+      "scaled": {
+        "out": 1097,
+        "cap": false,
+        "off": 1.0,
+        "str": 1.0,
+        "fac": 1,
+        "reason": "correct",
+        "ext": "the variables that receive the value 45252 (either directly or via chain) are: MBMFG, RVHLO, JFRVB, OWFYV, RXYTR.",
+        "raw": "According to the chain(s) of variable assignment in the text above, 5 variables are assigned the value 45252, they are: MBMFG RVHLO OWFYV RXYTR\n\nExplanation:\n\n- VAR MBMFG = 45252 (first occurrence)\n- VAR RVHLO = VAR MBMFG (so RVHLO gets the value of MBMFG, i.e., 45252)\n- VAR OWFYV = VAR JFRVB (but JFRVB = VAR RVHLO, so OWFYV gets the value of RVHLO, which is 45252)\n- VAR RXYTR = VAR OWFYV (so RXYT"
+      }
+    }
+  ],
+  "strict_discordant_summary": {
+    "n_discordant": 37,
+    "scaled_better": 21,
+    "baseline_better": 16
+  },
+  "artifacts": {
+    "per_task_csv": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/reports/validation_v2/screen_per_task.csv",
+    "fig2_task_deltas": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/reports/validation_v2/figures/fig2_screen_task_deltas.png",
+    "fig3_accuracy_vs_resources": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/reports/validation_v2/figures/fig3_accuracy_vs_resources.png"
+  }
+}

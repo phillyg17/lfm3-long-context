@@ -1,0 +1,1443 @@
+{
+  "schema_version": "modal_credit_ledger_v1",
+  "policy_note": "Promotional credits only. Max <= min($20 additional, verified_promo_balance - $4). No paid overages.",
+  "pilot_reference_est_usd": 0.294,
+  "entries": [
+    {
+      "completed_at_utc": "2026-12-14T22:50:55.573513+00:00",
+      "stage": "modal_timing",
+      "shard_id": "shard_000",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 425.68,
+        "scaled": 446.24
+      },
+      "wall_seconds": 918.51,
+      "est_subprocess_usd": 0.2334,
+      "est_wall_usd": 0.2459,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_timing/modal_l4/seed42/cap4096/shard_000"
+    },
+    {
+      "completed_at_utc": "2026-12-14T23:00:44.252362+00:00",
+      "stage": "modal_timing",
+      "shard_id": "shard_000",
+      "cap": 512,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 262.53,
+        "scaled": 277.3
+      },
+      "wall_seconds": 559.15,
+      "est_subprocess_usd": 0.1445,
+      "est_wall_usd": 0.1497,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_timing/modal_l4/seed42/cap512/shard_000"
+    },
+    {
+      "completed_at_utc": "2026-12-14T23:13:15.771637+00:00",
+      "stage": "modal_timing",
+      "shard_id": "shard_000",
+      "cap": 2048,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 341.28,
+        "scaled": 354.56
+      },
+      "wall_seconds": 740.45,
+      "est_subprocess_usd": 0.1863,
+      "est_wall_usd": 0.1982,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_timing/modal_l4/seed42/cap2048/shard_000"
+    },
+    {
+      "completed_at_utc": "2026-12-14T23:31:04.213534+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_000",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 465.02,
+        "scaled": 463.1
+      },
+      "wall_seconds": 945.69,
+      "est_subprocess_usd": 0.2485,
+      "est_wall_usd": 0.2532,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_000"
+    },
+    {
+      "completed_at_utc": "2026-12-14T23:46:58.800601+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_001",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "subprocess_seconds": {
+        "scaled": 634.54,
+        "baseline": 307.84
+      },
+      "wall_seconds": 954.57,
+      "est_subprocess_usd": 0.2523,
+      "est_wall_usd": 0.2556,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_001"
+    },
+    {
+      "completed_at_utc": "2026-12-15T00:00:29.910246+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_002",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 450.9,
+        "scaled": 348.15
+      },
+      "wall_seconds": 811.1,
+      "est_subprocess_usd": 0.2139,
+      "est_wall_usd": 0.2171,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_002"
+    },
+    {
+      "completed_at_utc": "2026-12-15T00:12:52.430125+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_003",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "subprocess_seconds": {
+        "scaled": 428.94,
+        "baseline": 301.62
+      },
+      "wall_seconds": 742.51,
+      "est_subprocess_usd": 0.1956,
+      "est_wall_usd": 0.1988,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_003"
+    },
+    {
+      "completed_at_utc": "2026-12-15T00:29:29.015547+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_004",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 484.49,
+        "scaled": 500.13
+      },
+      "wall_seconds": 996.58,
+      "est_subprocess_usd": 0.2636,
+      "est_wall_usd": 0.2668,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_004"
+    },
+    {
+      "completed_at_utc": "2026-12-15T00:43:20.681893+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_005",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "subprocess_seconds": {
+        "scaled": 528.13,
+        "baseline": 291.68
+      },
+      "wall_seconds": 831.66,
+      "est_subprocess_usd": 0.2195,
+      "est_wall_usd": 0.2227,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_005"
+    },
+    {
+      "completed_at_utc": "2026-12-15T01:00:26.437339+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_006",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "subprocess_seconds": {
+        "baseline": 390.88,
+        "scaled": 623.59
+      },
+      "wall_seconds": 1025.75,
+      "est_subprocess_usd": 0.2716,
+      "est_wall_usd": 0.2746,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_006"
+    },
+    {
+      "completed_at_utc": "2026-12-15T01:16:32.595250+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_007",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "subprocess_seconds": {
+        "scaled": 483.25,
+        "baseline": 470.88
+      },
+      "wall_seconds": 966.15,
+      "est_subprocess_usd": 0.2554,
+      "est_wall_usd": 0.2587,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_007"
+    },
+    {
+      "job_id": "modal_cap_dev_shard_008_cap4096_attempt01",
+      "status": "failed",
+      "completed_at_utc": "2026-12-15T01:17:27+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_008",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "wall_seconds": 60.0,
+      "est_wall_usd": 0.0161,
+      "error": "RemoteError: container exited with code 143 (SIGTERM) shortly after shard_008 launch"
+    },
+    {
+      "job_id": "modal_cap_dev_shard_008_cap4096_d767d640",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T01:18:38.203191+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_008",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.2108,
+      "completed_at_utc": "2026-12-15T01:31:45.755828+00:00",
+      "wall_seconds": 787.56,
+      "est_subprocess_usd": 0.2024,
+      "subprocess_seconds": {
+        "baseline": 274.5,
+        "scaled": 481.54
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_008"
+    },
+    {
+      "job_id": "modal_cap_dev_shard_009_cap4096_6567319a",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T01:31:45.759979+00:00",
+      "stage": "modal_cap_dev",
+      "shard_id": "shard_009",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.2121,
+      "completed_at_utc": "2026-12-15T01:44:57.956396+00:00",
+      "wall_seconds": 792.19,
+      "est_subprocess_usd": 0.2088,
+      "subprocess_seconds": {
+        "scaled": 321.27,
+        "baseline": 458.65
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_009"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_000_cap4096_14b49e0c",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T01:51:40.497804+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_000",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.2031,
+      "completed_at_utc": "2026-12-15T02:04:19.192646+00:00",
+      "wall_seconds": 758.69,
+      "est_subprocess_usd": 0.1984,
+      "subprocess_seconds": {
+        "baseline": 290.48,
+        "scaled": 450.72
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_000"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_001_cap4096_6fe73968",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T02:04:19.194728+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_001",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.1726,
+      "completed_at_utc": "2026-12-15T02:15:03.740289+00:00",
+      "wall_seconds": 644.54,
+      "est_subprocess_usd": 0.1693,
+      "subprocess_seconds": {
+        "scaled": 389.49,
+        "baseline": 242.72
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_001"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_002_cap4096_51805011",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T02:15:03.743309+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_002",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.2056,
+      "completed_at_utc": "2026-12-15T02:27:51.555427+00:00",
+      "wall_seconds": 767.81,
+      "est_subprocess_usd": 0.2024,
+      "subprocess_seconds": {
+        "baseline": 462.23,
+        "scaled": 293.76
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_002"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_003_cap4096_ec22601a",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T02:27:51.558867+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_003",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.1685,
+      "completed_at_utc": "2026-12-15T02:38:21.049913+00:00",
+      "wall_seconds": 629.49,
+      "est_subprocess_usd": 0.165,
+      "subprocess_seconds": {
+        "scaled": 375.04,
+        "baseline": 241.37
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_003"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_004_cap4096_e806db0a",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T02:38:21.053151+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_004",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.245,
+      "completed_at_utc": "2026-12-15T02:53:36.333576+00:00",
+      "wall_seconds": 915.28,
+      "est_subprocess_usd": 0.2417,
+      "subprocess_seconds": {
+        "baseline": 452.47,
+        "scaled": 450.28
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_004"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_005_cap4096_29e961e9",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T02:53:36.336429+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_005",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.149,
+      "completed_at_utc": "2026-12-15T03:02:53.074628+00:00",
+      "wall_seconds": 556.74,
+      "est_subprocess_usd": 0.1457,
+      "subprocess_seconds": {
+        "scaled": 299.78,
+        "baseline": 244.57
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_005"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_006_cap4096_d357007b",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T03:02:53.077301+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_006",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.1562,
+      "completed_at_utc": "2026-12-15T03:12:36.609084+00:00",
+      "wall_seconds": 583.53,
+      "est_subprocess_usd": 0.1532,
+      "subprocess_seconds": {
+        "baseline": 302.29,
+        "scaled": 269.77
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_006"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_007_cap4096_64c86d6a",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T03:12:36.612446+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_007",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.1779,
+      "completed_at_utc": "2026-12-15T03:23:41.111540+00:00",
+      "wall_seconds": 664.5,
+      "est_subprocess_usd": 0.1744,
+      "subprocess_seconds": {
+        "scaled": 389.92,
+        "baseline": 261.37
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_007"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_008_cap4096_5b23fcdd",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T03:23:41.113718+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_008",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.276,
+      "completed_at_utc": "2026-12-15T03:40:52.225893+00:00",
+      "wall_seconds": 1031.11,
+      "est_subprocess_usd": 0.2725,
+      "subprocess_seconds": {
+        "baseline": 538.51,
+        "scaled": 479.42
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_008"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_009_cap4096_c9be3375",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T03:40:52.228320+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_009",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.1346,
+      "completed_at_utc": "2026-12-15T03:49:15.163930+00:00",
+      "wall_seconds": 502.93,
+      "est_subprocess_usd": 0.1308,
+      "subprocess_seconds": {
+        "scaled": 253.25,
+        "baseline": 235.35
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_009"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_010_cap4096_9e402ff0",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T03:50:06.261305+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_010",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.2267,
+      "completed_at_utc": "2026-12-15T04:04:13.087405+00:00",
+      "wall_seconds": 846.82,
+      "est_subprocess_usd": 0.2224,
+      "subprocess_seconds": {
+        "baseline": 475.78,
+        "scaled": 354.95
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_010"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_011_cap4096_c6ce3a8e",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T04:04:13.091067+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_011",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.1617,
+      "completed_at_utc": "2026-12-15T04:14:17.057881+00:00",
+      "wall_seconds": 603.97,
+      "est_subprocess_usd": 0.1584,
+      "subprocess_seconds": {
+        "scaled": 339.72,
+        "baseline": 252.1
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_011"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_012_cap4096_2911ac59",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T04:14:17.060434+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_012",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3787,
+      "est_wall_usd": 0.2629,
+      "completed_at_utc": "2026-12-15T04:30:38.894858+00:00",
+      "wall_seconds": 981.83,
+      "est_subprocess_usd": 0.2598,
+      "subprocess_seconds": {
+        "baseline": 520.71,
+        "scaled": 449.81
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_012"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_013_cap4096_c1fbf730",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T04:30:38.897782+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_013",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.3275,
+      "est_wall_usd": 0.3206,
+      "completed_at_utc": "2026-12-15T04:50:36.450574+00:00",
+      "wall_seconds": 1197.55,
+      "est_subprocess_usd": 0.3172,
+      "subprocess_seconds": {
+        "scaled": 773.06,
+        "baseline": 411.73
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_013"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_014_cap4096_454331c1",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T04:50:36.455574+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_014",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.1986,
+      "completed_at_utc": "2026-12-15T05:02:58.152965+00:00",
+      "wall_seconds": 741.69,
+      "est_subprocess_usd": 0.1951,
+      "subprocess_seconds": {
+        "baseline": 277.67,
+        "scaled": 451.22
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_014"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_015_cap4096_665a3fea",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T05:02:58.158116+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_015",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1995,
+      "completed_at_utc": "2026-12-15T05:15:23.280873+00:00",
+      "wall_seconds": 745.12,
+      "est_subprocess_usd": 0.1959,
+      "subprocess_seconds": {
+        "scaled": 312.09,
+        "baseline": 419.75
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_015"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_016_cap4096_b9419ccc",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T05:15:23.284548+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_016",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.148,
+      "completed_at_utc": "2026-12-15T05:24:36.158629+00:00",
+      "wall_seconds": 552.87,
+      "est_subprocess_usd": 0.1433,
+      "subprocess_seconds": {
+        "baseline": 267.79,
+        "scaled": 267.52
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_016"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_017_cap4096_1939c5be",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T05:24:36.162968+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_017",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1336,
+      "completed_at_utc": "2026-12-15T05:32:55.090322+00:00",
+      "wall_seconds": 498.92,
+      "est_subprocess_usd": 0.1295,
+      "subprocess_seconds": {
+        "scaled": 245.12,
+        "baseline": 238.56
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_017"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_018_cap4096_5ab1d8ca",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T05:32:55.094618+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_018",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.3371,
+      "completed_at_utc": "2026-12-15T05:53:54.102508+00:00",
+      "wall_seconds": 1259.0,
+      "est_subprocess_usd": 0.3332,
+      "subprocess_seconds": {
+        "baseline": 716.2,
+        "scaled": 528.3
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_018"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_019_cap4096_c53d9888",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T05:53:54.106908+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_019",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.2188,
+      "completed_at_utc": "2026-12-15T06:07:31.553261+00:00",
+      "wall_seconds": 817.44,
+      "est_subprocess_usd": 0.2143,
+      "subprocess_seconds": {
+        "scaled": 558.87,
+        "baseline": 241.68
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_019"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_020_cap4096_eeab661c",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T06:08:33.218499+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_020",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.2117,
+      "completed_at_utc": "2026-12-15T06:21:44.074277+00:00",
+      "wall_seconds": 790.85,
+      "est_subprocess_usd": 0.2067,
+      "subprocess_seconds": {
+        "baseline": 472.59,
+        "scaled": 299.55
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_020"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_021_cap4096_37857000",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T06:21:44.078841+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_021",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.2491,
+      "completed_at_utc": "2026-12-15T06:37:14.650833+00:00",
+      "wall_seconds": 930.57,
+      "est_subprocess_usd": 0.2457,
+      "subprocess_seconds": {
+        "scaled": 490.46,
+        "baseline": 427.43
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_021"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_022_cap4096_dafc6686",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T06:37:14.653637+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_022",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.2436,
+      "completed_at_utc": "2026-12-15T06:52:24.604152+00:00",
+      "wall_seconds": 909.95,
+      "est_subprocess_usd": 0.2401,
+      "subprocess_seconds": {
+        "baseline": 417.5,
+        "scaled": 479.36
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_022"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_023_cap4096_b38e479c",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T06:52:24.608663+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_023",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.191,
+      "completed_at_utc": "2026-12-15T07:04:18.116983+00:00",
+      "wall_seconds": 713.51,
+      "est_subprocess_usd": 0.1875,
+      "subprocess_seconds": {
+        "scaled": 281.19,
+        "baseline": 419.21
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_023"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_024_cap4096_bc6ad8a2",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T07:04:18.121459+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_024",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.207,
+      "completed_at_utc": "2026-12-15T07:17:11.196812+00:00",
+      "wall_seconds": 773.07,
+      "est_subprocess_usd": 0.2036,
+      "subprocess_seconds": {
+        "baseline": 368.21,
+        "scaled": 392.37
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_024"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_025_cap4096_9424da5a",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T07:17:11.201675+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_025",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.2081,
+      "completed_at_utc": "2026-12-15T07:30:08.416792+00:00",
+      "wall_seconds": 777.22,
+      "est_subprocess_usd": 0.2046,
+      "subprocess_seconds": {
+        "scaled": 516.37,
+        "baseline": 247.68
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_025"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_026_cap4096_e1bd567a",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T07:30:08.421528+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_026",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.1591,
+      "completed_at_utc": "2026-12-15T07:40:02.854605+00:00",
+      "wall_seconds": 594.43,
+      "est_subprocess_usd": 0.1553,
+      "subprocess_seconds": {
+        "baseline": 284.34,
+        "scaled": 295.9
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_026"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_027_cap4096_b9ee843e",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T07:40:02.859176+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_027",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1745,
+      "completed_at_utc": "2026-12-15T07:50:54.632482+00:00",
+      "wall_seconds": 651.77,
+      "est_subprocess_usd": 0.1708,
+      "subprocess_seconds": {
+        "scaled": 395.99,
+        "baseline": 241.98
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_027"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_028_cap4096_5a852cfa",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T07:50:54.637426+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_028",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.2465,
+      "completed_at_utc": "2026-12-15T08:06:15.337377+00:00",
+      "wall_seconds": 920.69,
+      "est_subprocess_usd": 0.2428,
+      "subprocess_seconds": {
+        "baseline": 625.24,
+        "scaled": 281.79
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_028"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_029_cap4096_f864b1c1",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T08:06:15.341294+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_029",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.175,
+      "completed_at_utc": "2026-12-15T08:17:09.157337+00:00",
+      "wall_seconds": 653.81,
+      "est_subprocess_usd": 0.17,
+      "subprocess_seconds": {
+        "scaled": 382.23,
+        "baseline": 252.86
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_029"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_030_cap4096_a73333a6",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T14:40:28.976680+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_030",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.202,
+      "completed_at_utc": "2026-12-15T14:53:03.637456+00:00",
+      "wall_seconds": 754.66,
+      "est_subprocess_usd": 0.197,
+      "subprocess_seconds": {
+        "baseline": 281.85,
+        "scaled": 454.03
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_030"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_031_cap4096_259da354",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T14:53:03.643135+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_031",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1297,
+      "completed_at_utc": "2026-12-15T15:01:08.126884+00:00",
+      "wall_seconds": 484.48,
+      "est_subprocess_usd": 0.126,
+      "subprocess_seconds": {
+        "scaled": 236.47,
+        "baseline": 234.06
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_031"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_032_cap4096_3623a223",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T15:01:08.132141+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_032",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.319,
+      "completed_at_utc": "2026-12-15T15:20:59.769650+00:00",
+      "wall_seconds": 1191.63,
+      "est_subprocess_usd": 0.3158,
+      "subprocess_seconds": {
+        "baseline": 723.54,
+        "scaled": 456.18
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_032"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_033_cap4096_0a973020",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T15:20:59.774326+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_033",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1368,
+      "completed_at_utc": "2026-12-15T15:29:30.860380+00:00",
+      "wall_seconds": 511.08,
+      "est_subprocess_usd": 0.1334,
+      "subprocess_seconds": {
+        "scaled": 247.23,
+        "baseline": 251.23
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_033"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_034_cap4096_8a960ab9",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T15:29:30.865369+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_034",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.1979,
+      "completed_at_utc": "2026-12-15T15:41:50.114599+00:00",
+      "wall_seconds": 739.25,
+      "est_subprocess_usd": 0.195,
+      "subprocess_seconds": {
+        "baseline": 448.43,
+        "scaled": 279.92
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_034"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_035_cap4096_13cd8786",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T15:41:50.120180+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_035",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1806,
+      "completed_at_utc": "2026-12-15T15:53:04.574484+00:00",
+      "wall_seconds": 674.45,
+      "est_subprocess_usd": 0.1777,
+      "subprocess_seconds": {
+        "scaled": 427.94,
+        "baseline": 235.69
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_035"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_036_cap4096_86e719c1",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T15:53:04.581826+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_036",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.1533,
+      "completed_at_utc": "2026-12-15T16:02:37.211897+00:00",
+      "wall_seconds": 572.62,
+      "est_subprocess_usd": 0.1504,
+      "subprocess_seconds": {
+        "baseline": 274.33,
+        "scaled": 287.56
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_036"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_037_cap4096_c794e44b",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T16:02:37.219507+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_037",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1848,
+      "completed_at_utc": "2026-12-15T16:14:07.577472+00:00",
+      "wall_seconds": 690.35,
+      "est_subprocess_usd": 0.182,
+      "subprocess_seconds": {
+        "scaled": 442.57,
+        "baseline": 237.12
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_037"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_038_cap4096_76135525",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T16:14:07.582286+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_038",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 7,
+      "arm_order": [
+        "baseline",
+        "scaled"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4876,
+      "est_wall_usd": 0.1961,
+      "completed_at_utc": "2026-12-15T16:26:20.051393+00:00",
+      "wall_seconds": 732.46,
+      "est_subprocess_usd": 0.1932,
+      "subprocess_seconds": {
+        "baseline": 272.72,
+        "scaled": 449.06
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_038"
+    },
+    {
+      "job_id": "modal_screen_13x20_shard_039_cap4096_3863de50",
+      "status": "completed",
+      "started_at_utc": "2026-12-15T16:26:20.055943+00:00",
+      "stage": "modal_screen_13x20",
+      "shard_id": "shard_039",
+      "cap": 4096,
+      "seed": 42,
+      "n_pairs": 6,
+      "arm_order": [
+        "scaled",
+        "baseline"
+      ],
+      "timeout_seconds": 1800,
+      "projected_est_usd": 0.4208,
+      "est_wall_usd": 0.1749,
+      "completed_at_utc": "2026-12-15T16:37:13.171233+00:00",
+      "wall_seconds": 653.11,
+      "est_subprocess_usd": 0.172,
+      "subprocess_seconds": {
+        "scaled": 401.5,
+        "baseline": 240.83
+      },
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_screen_13x20/modal_l4/seed42/cap4096/shard_039"
+    }
+  ],
+  "cumulative_estimated_usd_excluding_pilot": 11.017,
+  "updated_at_utc": "2026-12-15T16:38:17.964578+00:00",
+  "verified_remaining_promo_usd": 18.7214,
+  "billing_reconciliations": [
+    {
+      "synced_at_utc": "2026-12-14T23:14:43.994187+00:00",
+      "stage": "after_modal_1",
+      "monthly_total_billed_usd": 0.8775,
+      "v2_billed_usd": 0.5693,
+      "v2_ledger_est_usd": 0.5938,
+      "verified_remaining_promo_usd": 29.1225,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_cap4096": 0.23690654,
+        "lfm3-validation-v2_cap512": 0.14950652,
+        "lfm3-validation-v2_cap2048": 0.18289417
+      }
+    },
+    {
+      "synced_at_utc": "2026-12-15T01:18:15.363146+00:00",
+      "stage": "modal_2_after_shard_007",
+      "monthly_total_billed_usd": 2.837,
+      "v2_billed_usd": 2.5288,
+      "v2_ledger_est_usd": 2.5574,
+      "verified_remaining_promo_usd": 27.163,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+        "lfm3-validation-v2_modal1_cap512": 0.14950652,
+        "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+        "lfm3-validation-v2_modal2_shards0_7_day1": 0.716067,
+        "lfm3-validation-v2_modal2_shards0_7_day2": 1.23533648
+      }
+    },
+    {
+      "synced_at_utc": "2026-12-15T01:45:59.879594+00:00",
+      "stage": "after_modal_2_complete",
+      "monthly_total_billed_usd": 3.245,
+      "v2_billed_usd": 2.9368,
+      "v2_ledger_est_usd": 2.9803,
+      "verified_remaining_promo_usd": 26.755,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+        "lfm3-validation-v2_modal1_cap512": 0.14950652,
+        "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+        "lfm3-validation-v2_modal2_run1_day1": 0.716067,
+        "lfm3-validation-v2_modal2_run1_day2": 1.24068445,
+        "lfm3-validation-v2_modal2_run2": 0.40269231
+      }
+    },
+    {
+      "synced_at_utc": "2026-12-15T03:49:42.149094+00:00",
+      "stage": "after_screen_wave_1",
+      "monthly_total_billed_usd": 5.1403,
+      "v2_billed_usd": 4.8321,
+      "v2_ledger_est_usd": 4.8688,
+      "verified_remaining_promo_usd": 24.8597,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+        "lfm3-validation-v2_modal1_cap512": 0.14950652,
+        "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+        "lfm3-validation-v2_modal2_run1_day1": 0.716067,
+        "lfm3-validation-v2_modal2_run1_day2": 1.24068445,
+        "lfm3-validation-v2_modal2_run2": 0.41766615,
+        "lfm3-validation-v2_screen_wave1": 1.8802849
+      }
+    },
+    {
+      "synced_at_utc": "2026-12-15T06:08:04.889807+00:00",
+      "stage": "after_screen_wave_2",
+      "monthly_total_billed_usd": 7.3398,
+      "v2_billed_usd": 7.0316,
+      "v2_ledger_est_usd": 7.0763,
+      "verified_remaining_promo_usd": 22.6602,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+        "lfm3-validation-v2_modal1_cap512": 0.14950652,
+        "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+        "lfm3-validation-v2_modal2_run1_day1": 0.716067,
+        "lfm3-validation-v2_modal2_run1_day2": 1.24068445,
+        "lfm3-validation-v2_modal2_run2": 0.41766615,
+        "lfm3-validation-v2_screen_wave1": 1.88563266,
+        "lfm3-validation-v2_screen_wave2": 2.19419521
+      }
+    },
+    {
+      "synced_at_utc": "2026-12-15T08:17:46.447412+00:00",
+      "stage": "after_screen_wave_3",
+      "monthly_total_billed_usd": 9.4062,
+      "v2_billed_usd": 9.098,
+      "v2_ledger_est_usd": 9.1419,
+      "verified_remaining_promo_usd": 20.5938,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+        "lfm3-validation-v2_modal1_cap512": 0.14950652,
+        "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+        "lfm3-validation-v2_modal2_run1_day1": 0.716067,
+        "lfm3-validation-v2_modal2_run1_day2": 1.24068445,
+        "lfm3-validation-v2_modal2_run2": 0.41766615,
+        "lfm3-validation-v2_screen_wave1": 1.88563266,
+        "lfm3-validation-v2_screen_wave2": 2.20221693,
+        "lfm3-validation-v2_screen_wave3": 2.0583688
+      }
+    },
+    {
+      "synced_at_utc": "2026-12-15T16:38:17.964553+00:00",
+      "stage": "after_screen_complete",
+      "monthly_total_billed_usd": 11.2786,
+      "v2_billed_usd": 10.9704,
+      "v2_ledger_est_usd": 11.017,
+      "verified_remaining_promo_usd": 18.7214,
+      "apps": {
+        "lfm3-gpu-check": 0.00563201,
+        "lfm3-ruler-pilot": 0.30258309,
+        "lfm3-validation-v2_modal1_cap4096": 0.23690654,
+        "lfm3-validation-v2_modal1_cap512": 0.14950652,
+        "lfm3-validation-v2_modal1_cap2048": 0.19097074,
+        "lfm3-validation-v2_modal2_run1_day1": 0.716067,
+        "lfm3-validation-v2_modal2_run1_day2": 1.24068445,
+        "lfm3-validation-v2_modal2_run2": 0.41766615,
+        "lfm3-validation-v2_screen_wave1": 1.88563266,
+        "lfm3-validation-v2_screen_wave2": 2.20221693,
+        "lfm3-validation-v2_screen_wave3": 2.06222756,
+        "lfm3-validation-v2_screen_wave4": 1.86851369
+      }
+    }
+  ],
+  "spend_breakdown_usd": {
+    "total_usd": 11.017,
+    "completed_usd": 11.0009,
+    "failed_or_interrupted_usd": 0.0161,
+    "in_progress_reserved_usd": 0.0,
+    "counts": {
+      "completed": 53,
+      "failed": 1,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  }
+}

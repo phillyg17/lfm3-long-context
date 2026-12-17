@@ -1,0 +1,94 @@
+{
+  "schema_version": "retrieval_v3_phase1_operational_summary_v1",
+  "completed_at_utc": "2026-12-15T20:30:40.932618+00:00",
+  "binding_sha256": "930e4cad67ff4bb2763a6230d7beb00d6075f5ba3e11a27e5e40991ba89f0a6f",
+  "binding": {
+    "schema_version": "retrieval_v3_phase1_behavioral_v1",
+    "dataset_dir": "/tmp/tmp3tvnuull/shard",
+    "items_manifest_sha256": "29cdccca5895ec4debf46eee185f15a2033a1a1bd7b4a4771252c4d95894975d",
+    "prompts_gz_sha256": "56bf315129fe77a33b24a2b404fa365092c6a20d8e36fda00ff77f9fb8ae43ec",
+    "selected_item_ids_sha256": "3e56acc067bab8e3ec8109ff938e72d17fbe7a4cbca2683de59ff6257641bb05",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "max_new_tokens": 4096,
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "arms": {
+      "baseline": {
+        "c": 0.0,
+        "l0": 8192
+      },
+      "scaled": {
+        "c": 0.1,
+        "l0": 8192
+      }
+    },
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "scripts/run_retrieval_v3_local.py": "9db537bf78301ab16a21f4f32070092614bed1ad3e21cea3d5500b65854c7867"
+      },
+      "device": "cuda",
+      "host": "modal",
+      "machine": "x86_64",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+      "packages": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1",
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA L4",
+        "cuda_version": "13.2",
+        "capability": [
+          8,
+          9
+        ]
+      }
+    }
+  },
+  "n_pairs": 3,
+  "n_requests": 6,
+  "responses_jsonl_sha256": "f96d15431c7679f3dde005fb74d7696f55c36966c5e68043704291d8dba05111",
+  "operational_by_arm": {
+    "baseline": {
+      "n_requests": 3,
+      "cap_hits": 0,
+      "mean_input_tokens": 130011.0,
+      "mean_output_tokens": 698.7,
+      "mean_prefill_seconds": 33.592,
+      "mean_decode_tok_per_s": 21.39,
+      "mean_total_seconds": 65.912,
+      "total_seconds": 197.74,
+      "peak_cuda_allocated_mb": 7827.6,
+      "peak_cuda_reserved_mb": 19862.0,
+      "max_sampled_mps_allocated_mb": null
+    },
+    "scaled": {
+      "n_requests": 3,
+      "cap_hits": 2,
+      "mean_input_tokens": 130011.0,
+      "mean_output_tokens": 3166.7,
+      "mean_prefill_seconds": 32.643,
+      "mean_decode_tok_per_s": 21.41,
+      "mean_total_seconds": 180.687,
+      "total_seconds": 542.06,
+      "peak_cuda_allocated_mb": 7827.6,
+      "peak_cuda_reserved_mb": 19862.0,
+      "max_sampled_mps_allocated_mb": null
+    }
+  },
+  "note": "Operational summary only (scores computed strictly offline after all frozen shards finish)."
+}

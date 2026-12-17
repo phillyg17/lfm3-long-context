@@ -1,0 +1,60 @@
+{
+  "gate": {
+    "timeout_exposure": 0.275993384,
+    "forecast_usd": 0.264163794992,
+    "combined_usd": 0.6076678463737035,
+    "planned_seconds": 724.88,
+    "timeout": 760
+  },
+  "v3": {
+    "allowed": true,
+    "phase": "phase2",
+    "timeout_seconds": 760,
+    "full_timeout_cost_plus_overhead_usd": 0.276,
+    "projected_remaining_phase_with_contingency_usd": 0.2642,
+    "phase_spent_usd": 1.6096,
+    "phase_ceiling_usd": 2.75,
+    "remaining_phase_usd": 1.1404,
+    "overall_v3_spent_usd": 2.134,
+    "remaining_overall_v3_usd": 6.116,
+    "verified_remaining_promo_usd": 16.5799,
+    "pending_charges_usd": 0.0531,
+    "unreconciled_since_sync_usd": 2.134,
+    "remaining_promo_after_reserve_usd": 10.3928,
+    "binding_remaining_usd": 1.1404,
+    "balance_source": "explicit_arg",
+    "refusal_reasons": []
+  },
+  "billing": {
+    "utc": "2026-12-16T19:10:13.189753+00:00",
+    "monthly": 13.4148667,
+    "apps": {
+      "lfm3-validation-v2_ap-T5iW6dPxfyTj9Y7amTfIOU_2026-12-14": 0.716067,
+      "lfm3-validation-v2_ap-YCDBVV59VM0a8h3eBSvWCC_2026-12-14": 0.19097074,
+      "lfm3-gpu-check_ap-k54bi8l6ZG3Vd1zgAO0Sz4_2026-12-14": 0.00563201,
+      "lfm3-validation-v2_ap-kBCXyQ2CfSCXd44Y106k6H_2026-12-14": 0.23690654,
+      "lfm3-validation-v2_ap-rvpTssgDcIa6HoHaEcdQBU_2026-12-14": 0.14950652,
+      "lfm3-ruler-pilot_ap-tZ75qZeHXTcEyVBF3YBR4K_2026-12-14": 0.30258309,
+      "lfm3-validation-v2_ap-6eKrd8RRXPCviDHFzhbuiN_2026-12-15": 0.41766615,
+      "lfm3-validation-v2_ap-7WAapUzs3dluFJqLRTEEZA_2026-12-15": 2.06222756,
+      "lfm3-retrieval-v3_ap-7jKe8roZjHP2Vknnqk1aO6_2026-12-15": 0.37969227,
+      "lfm3-retrieval-v3_ap-GKhBYHjrcXYskOf4kLNAzA_2026-12-15": 0.00748693,
+      "lfm3-validation-v2_ap-SOD8E5KOWEsEwYNhB3ZEHY_2026-12-15": 1.88563266,
+      "lfm3-validation-v2_ap-T5iW6dPxfyTj9Y7amTfIOU_2026-12-15": 1.24068445,
+      "lfm3-validation-v2_ap-qVhwOZIP9p2VR52rd1RWQw_2026-12-15": 1.8722571,
+      "lfm3-retrieval-v3_ap-qwC8pOmaEs16z0WQ9APGNa_2026-12-15": 0.13651719,
+      "lfm3-validation-v2_ap-s5X0JWdbWpGDStFVOPrXku_2026-12-15": 2.20221693,
+      "lfm3-retrieval-v3-phase2c1_ap-3MYckHnAjfj0D4yvBhHAZh_2026-12-16": 0.12867046,
+      "lfm3-retrieval-v3-phase2c1_ap-COF7iFv6lrzpcnsyOEXXKS_2026-12-16": 0.21781706,
+      "lfm3-retrieval-v3-phase2c2_ap-NhUP6KxRK717Nky1TgB7Tu_2026-12-16": 0.15844483,
+      "lfm3-retrieval-v3-phase2c2-followup_ap-Oakt5DP8gNNnhhxIsReMRQ_2026-12-16": 0.11452333,
+      "lfm3-retrieval-v3-phase2c1_ap-ZZQ263G6tIGkKPLJIgZNo6_2026-12-16": 0.11336194,
+      "lfm3-retrieval-v3-phase2c1-control_ap-cdHMkbqdPcgxlnqHJokeGq_2026-12-16": 0.05407063,
+      "lfm3-retrieval-v3-phase2c1_ap-e0SV7PqGJBAG81Qp0YvXRM_2026-12-16": 0.03340705,
+      "lfm3-retrieval-v3-phase2c1_ap-gxyCwaZ9t5amqqqcGFszLV_2026-12-16": 0.61707883,
+      "lfm3-retrieval-v3-phase2c1_ap-h9Z0XopPzwbwPHVENFEmR9_2026-12-16": 0.03536477,
+      "lfm3-retrieval-v3-phase2c1-control_ap-vH9WvBXBAwfBrRry7cl0iR_2026-12-16": 0.13608066
+    }
+  },
+  "elapsed": 0.12007446237370348
+}

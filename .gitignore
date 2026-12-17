@@ -15,6 +15,8 @@ results/**/raw/
 results/**/*.jsonl
 results/**/*.jsonl.gz
 *.safetensors
+!results/phase3_lora/adapter_v1/adapter.safetensors
+!results/phase3_lora/adapter_v1/train_log.jsonl
 *.gguf
 *.log
 *.env

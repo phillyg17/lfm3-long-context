@@ -1,0 +1,127 @@
+{
+  "account_file": "account_postpilot_20261216T175324Z.json",
+  "account_sha256": "b9830dff2c6cdfdb64fcf665342a80fce89fab97d3daef5c2a82b2ec0237632c",
+  "rate_per_hour": "1.21260",
+  "rate_per_sec": "0.0003368334",
+  "monthly_report_usd": "13.00581788",
+  "itemized_compute_usd": "13.00482495",
+  "metered_compute_usd": "13.11316077",
+  "pending_compute_usd": "0.1084",
+  "prior_ledger": {
+    "total_usd": 1.729,
+    "completed_usd": 1.6854,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.2046
+    },
+    "counts": {
+      "completed": 11,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "active_containers": 0,
+  "active_jobs": 0,
+  "workspace": "pgoeckel11",
+  "environment": "main",
+  "utc": "20261216T180013Z",
+  "utc_checked": "20261216T180013Z",
+  "source": "Modal billing summary refreshed after transient estimate, dashboard Starter credit popover and usage tab",
+  "billing_cycle": "Dec 1 \u2013 Dec 31, 2026",
+  "dashboard_remaining_usd": 17.0,
+  "usage_tab_usd": 13.04,
+  "cash_billed_usd": 0,
+  "refreshed_ephemeral_apps_usd": "13.03770952",
+  "refreshed_pending_compute_usd": "0.0329",
+  "pilot_actual_usd": "0.05407063",
+  "pilot_sha256": "fe8b994d78da948ee86851a2c69c9f59dad8975152357326fe06d54aad7332bb",
+  "pilot_checks_passed": true,
+  "real_mask_all_six_layers": true,
+  "forecast": [
+    {
+      "forecast_formula_version": "phase2c1_control_per_arm_v1",
+      "effective_output_tokens_by_arm": {
+        "baseline_unhooked": 23.25,
+        "mask_prose_keep_two": 2089.5
+      },
+      "remaining_cells_by_arm": {
+        "baseline_unhooked": 8,
+        "mask_prose_keep_two": 8
+      },
+      "n_remaining_jobs": 2,
+      "include_pilot": false,
+      "remaining_pilot_seconds": 0.0,
+      "remaining_eval_seconds_by_arm": {
+        "baseline_unhooked": 147.46,
+        "mask_prose_keep_two": 563.35
+      },
+      "remaining_active_seconds": 710.81,
+      "remaining_lifecycle_seconds": 120.0,
+      "remaining_raw_seconds": 830.81,
+      "remaining_with_contingency_seconds": 1038.51,
+      "remaining_overhead_usd": 0.04,
+      "forecast_remaining_usd": 0.3898,
+      "next_job_name": "shard_0",
+      "next_job_timeout_seconds": 720,
+      "next_job_planned_raw_seconds": 415.4,
+      "next_job_planned_with_contingency_seconds": 519.25,
+      "next_job_fits_timeout_raw": true,
+      "next_job_fits_timeout_with_contingency": true,
+      "next_job_timeout_exposure_usd": 0.2625,
+      "required_future_usd": 0.3898
+    },
+    {
+      "forecast_formula_version": "phase2c1_control_per_arm_v1",
+      "effective_output_tokens_by_arm": {
+        "baseline_unhooked": 23.25,
+        "mask_prose_keep_two": 2089.5
+      },
+      "remaining_cells_by_arm": {
+        "baseline_unhooked": 4,
+        "mask_prose_keep_two": 4
+      },
+      "n_remaining_jobs": 1,
+      "include_pilot": false,
+      "remaining_pilot_seconds": 0.0,
+      "remaining_eval_seconds_by_arm": {
+        "baseline_unhooked": 73.73,
+        "mask_prose_keep_two": 281.67
+      },
+      "remaining_active_seconds": 355.4,
+      "remaining_lifecycle_seconds": 60.0,
+      "remaining_raw_seconds": 415.4,
+      "remaining_with_contingency_seconds": 519.25,
+      "remaining_overhead_usd": 0.02,
+      "forecast_remaining_usd": 0.1949,
+      "next_job_name": "shard_1",
+      "next_job_timeout_seconds": 720,
+      "next_job_planned_raw_seconds": 415.4,
+      "next_job_planned_with_contingency_seconds": 519.25,
+      "next_job_fits_timeout_raw": true,
+      "next_job_fits_timeout_with_contingency": true,
+      "next_job_timeout_exposure_usd": 0.2625,
+      "required_future_usd": 0.2625
+    }
+  ],
+  "pilot_receipts": [
+    {
+      "job_id": "phase2c1_control_pilot_f7c85a5d",
+      "job_name": "pilot",
+      "artifact_sha256": "fe8b994d78da948ee86851a2c69c9f59dad8975152357326fe06d54aad7332bb",
+      "status": "completed",
+      "started_at_utc": "2026-12-16T17:49:49.228263+00:00",
+      "completed_at_utc": "2026-12-16T17:52:30.290806+00:00",
+      "timeout_seconds": 450,
+      "wall_seconds": 161.06,
+      "subprocess_seconds": 153.16,
+      "est_wall_usd": 0.0543,
+      "projected_est_usd": 0.1716,
+      "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/pilot"
+    }
+  ],
+  "projected_usd": 0.477,
+  "note": "Raw postpilot snapshot is provisional. Refreshed monthly compute delta and posted pilot cost agree to eight decimals. Reserve the unchanged preexisting gap between aggregate and itemized compute."
+}

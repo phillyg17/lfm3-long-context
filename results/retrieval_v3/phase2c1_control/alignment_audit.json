@@ -1,0 +1,520 @@
+{
+  "schema_version": "retrieval_v3_phase2c1_control_alignment_audit_v1",
+  "generated_at_utc": "2026-12-16T17:12:45.294709+00:00",
+  "model_id": "LiquidAI/LFM3-1.7B",
+  "model_revision": "f382538cba9c99c6706a608e91c567c7b530b751",
+  "checkpoint_fingerprint": "877972c76376710f377f06b5",
+  "verified_input_hashes": {
+    "allocation_audit.json": "062ef9eee00be568b9bc56911a0c9178db540a6b6933a05da5e77f73d6e3b1b9",
+    "audit_generator_sha256": "7c455cbb34bf212e42ea2fdc3ca21e7be1c55068d60aaff708ef8b1db8b90020",
+    "audit_source_sha256": "8d31e1b660e0f2180bcca6d238e18f77921df9d158611582b860da1762b6d3dd",
+    "timing_64k/items_manifest.jsonl": "3a8c440424b735276191a3c035f739265465b09d677bdc7af17e04de3d259c6d",
+    "timing_64k/prompts.jsonl.gz": "fb035984ed80852b1c4b79a168383202676232c87859d21d071f74284815b8a1",
+    "timing_64k/dataset_meta.json": "c31d5bd05ea697db10bf0132898a1c1fa49870bb3331864d74d5240d39262ffd",
+    "dev_64k/items_manifest.jsonl": "58d5cfb8cd31b078d4a90da512e7c88c460db69bba8f6ffc98b30d04ec5d2f72",
+    "dev_64k/prompts.jsonl.gz": "9b4e72ca7fda591cf6bb5b0099d57d9760e32cb006df85fbbd9892f63455a8d1",
+    "dev_64k/dataset_meta.json": "d2392882aa0acb22a172ec1c44e19565fa50d3a6ea97f73561865929f5e72af1",
+    "scripts/prepare_retrieval_v3_phase2b1.py": "7c455cbb34bf212e42ea2fdc3ca21e7be1c55068d60aaff708ef8b1db8b90020",
+    "results/retrieval_v3/phase2b1/probe_cuda/raw/layer14_probe.jsonl": "863ccfd3d02e77048ed36b17aee8b1b25497e1b064e4da093a03e5d4fd0fa598",
+    "reports/retrieval_v3/phase2b1/phase2b1_items.csv": "82e2757d855ee1863eb2fdbae8ed7df9c6aa25074e4afc05907f01485c44c478",
+    "results/retrieval_v3/phase2c1/analysis_summary.json": "5b9125495a4f5f978db92fa6f9a29cc91fa3efe3fd53c2eda6a1ec85198a0aba"
+  },
+  "n_pairs_verified": 10,
+  "n_tables_verified": 5,
+  "all_passed": true,
+  "visible_count_note": "Visible prompt token counts are evaluated at the final prompt token (last_prompt_pos) and grow by +1 on each generated decode token.",
+  "by_table": [
+    {
+      "split": "timing_64k",
+      "table_id": "phase2b1_timing_64k_t000",
+      "generator_seed": 322000,
+      "input_tokens": 63789,
+      "n_masked_tokens": 63599,
+      "visible_prompt_tokens": 190,
+      "mask_sha256": "af024ddf1d55783c11754d0fc7c5fce4ac36cf74d0e5ef7fe013dc66c9a2309a",
+      "mask_sha256_prefix": "af024ddf1d",
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "retained_id_mismatches_q1": 0,
+      "retained_id_mismatches_q2": 0
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t000",
+      "generator_seed": 322100,
+      "input_tokens": 63874,
+      "n_masked_tokens": 63684,
+      "visible_prompt_tokens": 190,
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "mask_sha256_prefix": "bffd67b161",
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "retained_id_mismatches_q1": 0,
+      "retained_id_mismatches_q2": 0
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t001",
+      "generator_seed": 322101,
+      "input_tokens": 63929,
+      "n_masked_tokens": 63746,
+      "visible_prompt_tokens": 183,
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "mask_sha256_prefix": "1fdd7cc9c7",
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "retained_id_mismatches_q1": 0,
+      "retained_id_mismatches_q2": 0
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t002",
+      "generator_seed": 322102,
+      "input_tokens": 63918,
+      "n_masked_tokens": 63716,
+      "visible_prompt_tokens": 202,
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "mask_sha256_prefix": "2008917a2d",
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "retained_id_mismatches_q1": 0,
+      "retained_id_mismatches_q2": 0
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t003",
+      "generator_seed": 322103,
+      "input_tokens": 64023,
+      "n_masked_tokens": 63831,
+      "visible_prompt_tokens": 192,
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "mask_sha256_prefix": "9145799f58",
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "retained_id_mismatches_q1": 0,
+      "retained_id_mismatches_q2": 0
+    }
+  ],
+  "pairs": [
+    {
+      "split": "timing_64k",
+      "table_id": "phase2b1_timing_64k_t000",
+      "query_tag": "q1",
+      "generator_seed": 322000,
+      "prose_item_id": "phase2b1_timing_64k_t000_mid_0_q1",
+      "dense_item_id": "phase2b1_timing_64k_t000_mid_1118_q1",
+      "prose_prompt_sha256": "d03735230483ad3cb063e5bdbd0022ac58e8d234ba6eb5afa102b3e1ce28d785",
+      "prose_rendered_sha256": "339e896d8224d549da4f4f545393d8d2a23ba276fa83190f43418eb7bf6482be",
+      "dense_prompt_sha256": "bb6a44260209cb273e0a7abac985026b9f1d3ad59f28bdab6619b045e2572369",
+      "dense_rendered_sha256": "48044b6b3677790d6755117d5ce53daf7e691d0159118e16b44c31b455a9b009",
+      "input_tokens": 63789,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31659,
+          31717
+        ],
+        [
+          32102,
+          32159
+        ]
+      ],
+      "question_start": 63745,
+      "last_question_pos": 63781,
+      "last_prompt_pos": 63788,
+      "n_masked_tokens": 63599,
+      "n_visible_prompt_tokens": 190,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "b4d826162b738753b4e5cc941f27a8be5df76714039642fe4405a15f5290128f",
+      "mask_sha256": "af024ddf1d55783c11754d0fc7c5fce4ac36cf74d0e5ef7fe013dc66c9a2309a",
+      "parent_expected_mask_sha256": "af024ddf1d55783c11754d0fc7c5fce4ac36cf74d0e5ef7fe013dc66c9a2309a",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "timing_64k",
+      "table_id": "phase2b1_timing_64k_t000",
+      "query_tag": "q2",
+      "generator_seed": 322000,
+      "prose_item_id": "phase2b1_timing_64k_t000_mid_0_q2",
+      "dense_item_id": "phase2b1_timing_64k_t000_mid_1118_q2",
+      "prose_prompt_sha256": "25c1eaada3c83a204b69bf1b7e7633fb817d6a4522a46934e30a39a52d1a67b3",
+      "prose_rendered_sha256": "dc72f35c1cb4a737fd549b2d5706eae626466feef90e823feb9827b5733a95b2",
+      "dense_prompt_sha256": "751b19f72404e445bc1a2a92113547d90d3ddd73849b21945a0ee1fd52f2c972",
+      "dense_rendered_sha256": "ac4cbcc6ddb6a247902d0464f25c6ec7ff902d7d7c6556f49c90efd29e3a71a0",
+      "input_tokens": 63789,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31659,
+          31717
+        ],
+        [
+          32102,
+          32159
+        ]
+      ],
+      "question_start": 63745,
+      "last_question_pos": 63781,
+      "last_prompt_pos": 63788,
+      "n_masked_tokens": 63599,
+      "n_visible_prompt_tokens": 190,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "7f99b7d1410148877269d2cbab058d8d1389f040b0811a8a82f7eccbe2dd086d",
+      "mask_sha256": "af024ddf1d55783c11754d0fc7c5fce4ac36cf74d0e5ef7fe013dc66c9a2309a",
+      "parent_expected_mask_sha256": "af024ddf1d55783c11754d0fc7c5fce4ac36cf74d0e5ef7fe013dc66c9a2309a",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t000",
+      "query_tag": "q1",
+      "generator_seed": 322100,
+      "prose_item_id": "phase2b1_dev_64k_t000_mid_0_q1",
+      "dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q1",
+      "prose_prompt_sha256": "6f913d463810419723017b05fab6f776833b6d771c89e6e53a370d96356e2a79",
+      "prose_rendered_sha256": "281d1202a7be8308a489b17a9eb5d356eb151a3a0da840db4c5b8c061e520ef0",
+      "dense_prompt_sha256": "1f977348c0c712a367b9733e391d03b13dda0b37aefba60ae072f31f8bd60e96",
+      "dense_rendered_sha256": "891d1e49f3ad4ccf9ddc0ed4a97a566ffa5e9560f4b137fa91ea4154f605f9dc",
+      "input_tokens": 63874,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31730,
+          31787
+        ],
+        [
+          32178,
+          32236
+        ]
+      ],
+      "question_start": 63830,
+      "last_question_pos": 63866,
+      "last_prompt_pos": 63873,
+      "n_masked_tokens": 63684,
+      "n_visible_prompt_tokens": 190,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "3a40a6848c624789d2479eb27093a01a554eb9c6ee8c1ce0532897842e9c259b",
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "parent_expected_mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t000",
+      "query_tag": "q2",
+      "generator_seed": 322100,
+      "prose_item_id": "phase2b1_dev_64k_t000_mid_0_q2",
+      "dense_item_id": "phase2b1_dev_64k_t000_mid_1118_q2",
+      "prose_prompt_sha256": "6050959e41620278637d36b93e887537bcc8bc616726b56a0772ec438f6aaf41",
+      "prose_rendered_sha256": "323a314754a524a318985526b5caf99d4d4ff7a215c115356e2163c073db7572",
+      "dense_prompt_sha256": "78840cd40faef132506d2b50170b38d761c9127d2b13c2733f51904b489489eb",
+      "dense_rendered_sha256": "cddb291900ca73b6a54cd5fdc62325394b1c8ac46274a66345b2b6e3a2a2ca73",
+      "input_tokens": 63874,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31730,
+          31787
+        ],
+        [
+          32178,
+          32236
+        ]
+      ],
+      "question_start": 63830,
+      "last_question_pos": 63866,
+      "last_prompt_pos": 63873,
+      "n_masked_tokens": 63684,
+      "n_visible_prompt_tokens": 190,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "1a7dbba317b80111304bad34e21782b21dd2b2ee0c1db4b5196040dd40cb1ab3",
+      "mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "parent_expected_mask_sha256": "bffd67b1612998fb4c819b9d3245806e2f75218fa69a9204e4a77cee676010ce",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t001",
+      "query_tag": "q1",
+      "generator_seed": 322101,
+      "prose_item_id": "phase2b1_dev_64k_t001_mid_0_q1",
+      "dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q1",
+      "prose_prompt_sha256": "4ce1ab534ccc034fa17a2ff37fed30ba103dc3103035f7b88d7a6834fff12f8f",
+      "prose_rendered_sha256": "3e9a94db82e9ae1039dcefb4f3841552cd30dac34a088adad53778622660d99e",
+      "dense_prompt_sha256": "62b08571ecea17d1d4402eac58f979a16e948d19859028d2ebccb02de971cebc",
+      "dense_rendered_sha256": "d9a38ab40ffae93f487473cd5e84be49562b76349b6b8951a852c7fce0ddf474",
+      "input_tokens": 63929,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31720,
+          31775
+        ],
+        [
+          32182,
+          32237
+        ]
+      ],
+      "question_start": 63887,
+      "last_question_pos": 63921,
+      "last_prompt_pos": 63928,
+      "n_masked_tokens": 63746,
+      "n_visible_prompt_tokens": 183,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "54cde928ce78efd9e132ad7de2fb3eca1fd07b201c9ee82de115f755a009d814",
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "parent_expected_mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t001",
+      "query_tag": "q2",
+      "generator_seed": 322101,
+      "prose_item_id": "phase2b1_dev_64k_t001_mid_0_q2",
+      "dense_item_id": "phase2b1_dev_64k_t001_mid_1118_q2",
+      "prose_prompt_sha256": "555741423b50e7c43aecdcb692480e82a98ccc36b3d324b3896a88224f10368f",
+      "prose_rendered_sha256": "f26f670b5df74ac378c724cb3ce745488b9d4c09b41386dcc8d385c6ae8287fb",
+      "dense_prompt_sha256": "6286daf1879af542f5cde925432a9cdbf6a9986719b66df4ac802ca5ba535980",
+      "dense_rendered_sha256": "1a2b8b253fd37eeef6b35c25739485a6f1580e2d1fa1d1e9f476f3c2b9a1e06f",
+      "input_tokens": 63929,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31720,
+          31775
+        ],
+        [
+          32182,
+          32237
+        ]
+      ],
+      "question_start": 63887,
+      "last_question_pos": 63921,
+      "last_prompt_pos": 63928,
+      "n_masked_tokens": 63746,
+      "n_visible_prompt_tokens": 183,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "b22df17ad7f43849520045c3ae75c1cb16c23ce0f7748d280389152fbe18c6a4",
+      "mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "parent_expected_mask_sha256": "1fdd7cc9c7e12b3043247bdb63a213259fdaec001b19be8ad3b9322bcc3403c5",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t002",
+      "query_tag": "q1",
+      "generator_seed": 322102,
+      "prose_item_id": "phase2b1_dev_64k_t002_mid_0_q1",
+      "dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q1",
+      "prose_prompt_sha256": "7420f0006eeb8742b66d6a7ba949f8571832f651b683b0a864c9e5d4c7913af8",
+      "prose_rendered_sha256": "462dd6e38f12cb266d74f8ec81a7675eef34e1b892c8aa52a5918449974ad689",
+      "dense_prompt_sha256": "648398302ba66ee94d9c273c066568adadb896795d5517c24bc2952c4fa64377",
+      "dense_rendered_sha256": "2e77efe46a71772955cbf6cbae784fafe1101377519e4f480826a6ab6dc80521",
+      "input_tokens": 63918,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31704,
+          31766
+        ],
+        [
+          32162,
+          32224
+        ]
+      ],
+      "question_start": 63871,
+      "last_question_pos": 63910,
+      "last_prompt_pos": 63917,
+      "n_masked_tokens": 63716,
+      "n_visible_prompt_tokens": 202,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "97797788f290a57c624a76895fdff69efdcc37ae7832139239fc3e204ba9824a",
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "parent_expected_mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t002",
+      "query_tag": "q2",
+      "generator_seed": 322102,
+      "prose_item_id": "phase2b1_dev_64k_t002_mid_0_q2",
+      "dense_item_id": "phase2b1_dev_64k_t002_mid_1118_q2",
+      "prose_prompt_sha256": "8796afc97b3ce9ed94d9fc67f715c8da7afe89a922b2bb0d1889a41138e2c16f",
+      "prose_rendered_sha256": "66db751b2aa416e84a77a56925a9265407a966fde4de05ca0783c6c7a30feb7a",
+      "dense_prompt_sha256": "b814e1016db46e114cc7b4d1c19a2cad77c2b5705ed735e345823ddedb2fefed",
+      "dense_rendered_sha256": "a9ebec6fc325afc6d1e5b5f62553e06e46bbe42748e3296168a5ad1a6631de21",
+      "input_tokens": 63918,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31704,
+          31766
+        ],
+        [
+          32162,
+          32224
+        ]
+      ],
+      "question_start": 63871,
+      "last_question_pos": 63910,
+      "last_prompt_pos": 63917,
+      "n_masked_tokens": 63716,
+      "n_visible_prompt_tokens": 202,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "2181ca592451cbdd7ddf75a90021e305827a62b7f803d55f271febe0280ffd8a",
+      "mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "parent_expected_mask_sha256": "2008917a2dbf71b8c03232f947a4e0e3b4ff7fef02f2790466d0849e0b5c9f85",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t003",
+      "query_tag": "q1",
+      "generator_seed": 322103,
+      "prose_item_id": "phase2b1_dev_64k_t003_mid_0_q1",
+      "dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q1",
+      "prose_prompt_sha256": "0739b472f87405db222dbb67174cace7cd0e037fa67694dc17abaffb95088e50",
+      "prose_rendered_sha256": "a7f974d99d5da49b7e73c5bfa70a5ea14f6312ba891ae191dfc9dca9d11ca8c6",
+      "dense_prompt_sha256": "257f963766ed70af43a51f4e95c46256fef4c966e9b4cdc3cdd339eb7306ad66",
+      "dense_rendered_sha256": "6dd3bc71b7d215f64d2d3cc85332412e49884084fd0c939e6d74cdee7dcebf97",
+      "input_tokens": 64023,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31801,
+          31859
+        ],
+        [
+          32255,
+          32314
+        ]
+      ],
+      "question_start": 63979,
+      "last_question_pos": 64015,
+      "last_prompt_pos": 64022,
+      "n_masked_tokens": 63831,
+      "n_visible_prompt_tokens": 192,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "12e8a48c47069f792054b4205bc59808aaf0bec9494cfebd50a81f58635dc789",
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "parent_expected_mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    },
+    {
+      "split": "dev_64k",
+      "table_id": "phase2b1_dev_64k_t003",
+      "query_tag": "q2",
+      "generator_seed": 322103,
+      "prose_item_id": "phase2b1_dev_64k_t003_mid_0_q2",
+      "dense_item_id": "phase2b1_dev_64k_t003_mid_1118_q2",
+      "prose_prompt_sha256": "ccb3d2f1673e30d4f7a9d026aed45fdd9aeeda38e2b498b36e0aa46d8c3d8e49",
+      "prose_rendered_sha256": "3adfc40b2d1f857477e2650cf6b03a403c35260a2db1a5d25c52786d0e16925c",
+      "dense_prompt_sha256": "e5dfdf2ff5bb503e0eebe3884d2845680d11c452f19a69e699c1bba3151eb84e",
+      "dense_rendered_sha256": "d0412cfba5b587b3834a4b7ae3880272115d9f96e90afc794634f0d07f27b2c0",
+      "input_tokens": 64023,
+      "bos_header_span": [
+        0,
+        31
+      ],
+      "target_line_spans": [
+        [
+          31801,
+          31859
+        ],
+        [
+          32255,
+          32314
+        ]
+      ],
+      "question_start": 63979,
+      "last_question_pos": 64015,
+      "last_prompt_pos": 64022,
+      "n_masked_tokens": 63831,
+      "n_visible_prompt_tokens": 192,
+      "n_retained_id_mismatches": 0,
+      "retained_token_ids_sha256": "e5bef18434ebfbfcf38a20e54aea4a9eec538b75f583ebc61607a47f8742c0b3",
+      "mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "parent_expected_mask_sha256": "9145799f580bc3a8884749c14de34dcefa354eca4167b183e8d041e7fc358706",
+      "matches_parent_hash": true,
+      "zero_protected_overlap": true,
+      "blocked_equals_prose_body_minus_targets": true,
+      "q1_q2_mask_equal": true,
+      "q1_q2_query_differs": true,
+      "passed": true
+    }
+  ]
+}

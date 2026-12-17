@@ -1,0 +1,44 @@
+[
+  {
+    "job_id": "phase2c1_control_pilot_f7c85a5d",
+    "job_name": "pilot",
+    "artifact_sha256": "fe8b994d78da948ee86851a2c69c9f59dad8975152357326fe06d54aad7332bb",
+    "status": "completed",
+    "started_at_utc": "2026-12-16T17:49:49.228263+00:00",
+    "completed_at_utc": "2026-12-16T17:52:30.290806+00:00",
+    "timeout_seconds": 450,
+    "wall_seconds": 161.06,
+    "subprocess_seconds": 153.16,
+    "est_wall_usd": 0.0543,
+    "projected_est_usd": 0.1716,
+    "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/pilot"
+  },
+  {
+    "job_id": "phase2c1_control_shard_0_06d68ffc",
+    "job_name": "shard_0",
+    "artifact_sha256": "cbce32f74c14597c4b1568fc9635628cf039fb202460d5615818e5cd90df7039",
+    "status": "completed",
+    "started_at_utc": "2026-12-16T18:02:29.041232+00:00",
+    "completed_at_utc": "2026-12-16T18:06:02.457472+00:00",
+    "timeout_seconds": 720,
+    "wall_seconds": 213.41,
+    "subprocess_seconds": 198.86,
+    "est_wall_usd": 0.0719,
+    "projected_est_usd": 0.2625,
+    "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/eval_modal_a10/shards/shard_0"
+  },
+  {
+    "job_id": "phase2c1_control_shard_1_a9b4dc10",
+    "job_name": "shard_1",
+    "artifact_sha256": "46f2eb888c12caa162d13e51d70cfe368ff342cb003284a821e62b4b20d4d0cb",
+    "status": "completed",
+    "started_at_utc": "2026-12-16T18:06:03.381972+00:00",
+    "completed_at_utc": "2026-12-16T18:09:20.176815+00:00",
+    "timeout_seconds": 720,
+    "wall_seconds": 196.79,
+    "subprocess_seconds": 192.91,
+    "est_wall_usd": 0.0663,
+    "projected_est_usd": 0.2625,
+    "dest_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/retrieval_v3/phase2c1_control/eval_modal_a10/shards/shard_1"
+  }
+]

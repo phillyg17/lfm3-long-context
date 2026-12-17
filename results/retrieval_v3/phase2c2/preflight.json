@@ -1,0 +1,45 @@
+{
+  "account_file": "account_before_20261216T183213Z.json",
+  "account_sha256": "937b9afd81f2219be895cc5cf73299d2e943bfe3d381be94fd81bc4e94a70db5",
+  "rate_per_hour": "1.21260",
+  "rate_per_sec": "0.0003368334",
+  "monthly_report_usd": "13.14189854",
+  "itemized_compute_usd": "13.14090561",
+  "metered_compute_usd": "13.17379018",
+  "pending_compute_usd": "0.0329",
+  "prior_ledger": {
+    "total_usd": 1.8672,
+    "completed_usd": 1.8236,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.3428
+    },
+    "counts": {
+      "completed": 13,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "active_containers": 0,
+  "active_jobs": 0,
+  "workspace": "pgoeckel11",
+  "environment": "main",
+  "utc": "20261216T183318Z",
+  "timestamp": 1797445998.4189188,
+  "ledger_sha256": "db16f590c0cc60016801cb7b1ee68f117173aa8f25dce404f5281161da024d98",
+  "verified": true,
+  "rate": 0.0003368334,
+  "monthly": 13.14189854,
+  "pending": 0.0329,
+  "remaining": 16.86,
+  "credit_source": "Refreshed Modal Starter dashboard for pgoeckel11. December 1\u201331 2026, $16.86 remaining, $13.17 metered, $0 billed. Reserve aggregate minus itemized compute, rounded up.",
+  "approval_usd": 0.75,
+  "gate": {
+    "exposure": 0.6831417900000001,
+    "projected": 0.536295900936,
+    "total": 0.7160417900000001
+  }
+}

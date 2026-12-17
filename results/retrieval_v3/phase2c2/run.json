@@ -1,0 +1,259 @@
+{
+  "protocol": "20f5cc325cb1b7cad7b93cf6b5cd1c26f33388c1bbd5c12ac374f7f44371e6c7",
+  "preflight": "603971d31f26167b0d09e4f4ce58b4ae5be80675ce205e4899855f04f1e37bf1",
+  "binding": "d5971e8ef3e865d4e4e6d790598940c0e59e3d0b66959c703cc60e4c24776d12",
+  "schedule": [
+    {
+      "item_id": "phase2c2_timing_q1",
+      "seed": 324803986,
+      "arm": "baseline",
+      "cell_id": "phase2c2_timing_q1__baseline",
+      "shard": -1
+    },
+    {
+      "item_id": "phase2c2_timing_q1",
+      "seed": 324803986,
+      "arm": "window",
+      "cell_id": "phase2c2_timing_q1__window",
+      "shard": -1
+    },
+    {
+      "item_id": "phase2c2_tracking_323001",
+      "seed": 482228944,
+      "arm": "baseline",
+      "cell_id": "phase2c2_tracking_323001__baseline",
+      "shard": -1
+    },
+    {
+      "item_id": "phase2c2_tracking_323001",
+      "seed": 482228944,
+      "arm": "window",
+      "cell_id": "phase2c2_tracking_323001__window",
+      "shard": -1
+    },
+    {
+      "item_id": "phase2c2_t000_q1",
+      "seed": 2141362973,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t000_q1__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t000_q1",
+      "seed": 2141362973,
+      "arm": "window",
+      "cell_id": "phase2c2_t000_q1__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t000_q2",
+      "seed": 2141362973,
+      "arm": "window",
+      "cell_id": "phase2c2_t000_q2__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t000_q2",
+      "seed": 2141362973,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t000_q2__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t001_q1",
+      "seed": 732626909,
+      "arm": "window",
+      "cell_id": "phase2c2_t001_q1__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t001_q1",
+      "seed": 732626909,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t001_q1__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t001_q2",
+      "seed": 732626909,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t001_q2__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t001_q2",
+      "seed": 732626909,
+      "arm": "window",
+      "cell_id": "phase2c2_t001_q2__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_t002_q2",
+      "seed": 2004447709,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t002_q2__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t002_q2",
+      "seed": 2004447709,
+      "arm": "window",
+      "cell_id": "phase2c2_t002_q2__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t002_q1",
+      "seed": 2004447709,
+      "arm": "window",
+      "cell_id": "phase2c2_t002_q1__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t002_q1",
+      "seed": 2004447709,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t002_q1__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t003_q2",
+      "seed": 276512642,
+      "arm": "window",
+      "cell_id": "phase2c2_t003_q2__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t003_q2",
+      "seed": 276512642,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t003_q2__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t003_q1",
+      "seed": 276512642,
+      "arm": "baseline",
+      "cell_id": "phase2c2_t003_q1__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_t003_q1",
+      "seed": 276512642,
+      "arm": "window",
+      "cell_id": "phase2c2_t003_q1__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_numeric_323200",
+      "seed": 1969589237,
+      "arm": "baseline",
+      "cell_id": "phase2c2_numeric_323200__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_numeric_323200",
+      "seed": 1969589237,
+      "arm": "window",
+      "cell_id": "phase2c2_numeric_323200__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_numeric_323201",
+      "seed": 59956874,
+      "arm": "window",
+      "cell_id": "phase2c2_numeric_323201__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_numeric_323201",
+      "seed": 59956874,
+      "arm": "baseline",
+      "cell_id": "phase2c2_numeric_323201__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_first_323202",
+      "seed": 321875432,
+      "arm": "baseline",
+      "cell_id": "phase2c2_first_323202__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_first_323202",
+      "seed": 321875432,
+      "arm": "window",
+      "cell_id": "phase2c2_first_323202__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_first_323203",
+      "seed": 102111369,
+      "arm": "window",
+      "cell_id": "phase2c2_first_323203__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_first_323203",
+      "seed": 102111369,
+      "arm": "baseline",
+      "cell_id": "phase2c2_first_323203__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_tracking_323204",
+      "seed": 588105127,
+      "arm": "baseline",
+      "cell_id": "phase2c2_tracking_323204__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_tracking_323204",
+      "seed": 588105127,
+      "arm": "window",
+      "cell_id": "phase2c2_tracking_323204__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_tracking_323205",
+      "seed": 2060886328,
+      "arm": "window",
+      "cell_id": "phase2c2_tracking_323205__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_tracking_323205",
+      "seed": 2060886328,
+      "arm": "baseline",
+      "cell_id": "phase2c2_tracking_323205__baseline",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_frequency_323206",
+      "seed": 999632543,
+      "arm": "baseline",
+      "cell_id": "phase2c2_frequency_323206__baseline",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_frequency_323206",
+      "seed": 999632543,
+      "arm": "window",
+      "cell_id": "phase2c2_frequency_323206__window",
+      "shard": 0
+    },
+    {
+      "item_id": "phase2c2_frequency_323207",
+      "seed": 1113561982,
+      "arm": "window",
+      "cell_id": "phase2c2_frequency_323207__window",
+      "shard": 1
+    },
+    {
+      "item_id": "phase2c2_frequency_323207",
+      "seed": 1113561982,
+      "arm": "baseline",
+      "cell_id": "phase2c2_frequency_323207__baseline",
+      "shard": 1
+    }
+  ]
+}

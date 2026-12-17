@@ -1,0 +1,46 @@
+{
+  "shard_id": "shard_000",
+  "checks": {
+    "cap512_baseline": {
+      "target_cap": 512,
+      "n_items": 6,
+      "n_early_eos": 5,
+      "n_truncated": 1,
+      "coverage_satisfied": true,
+      "missing_coverage": [],
+      "exact_equivalence_verified": true,
+      "mismatches": []
+    },
+    "cap512_scaled": {
+      "target_cap": 512,
+      "n_items": 6,
+      "n_early_eos": 5,
+      "n_truncated": 1,
+      "coverage_satisfied": true,
+      "missing_coverage": [],
+      "exact_equivalence_verified": true,
+      "mismatches": []
+    },
+    "cap2048_baseline": {
+      "target_cap": 2048,
+      "n_items": 6,
+      "n_early_eos": 5,
+      "n_truncated": 1,
+      "coverage_satisfied": true,
+      "missing_coverage": [],
+      "exact_equivalence_verified": true,
+      "mismatches": []
+    },
+    "cap2048_scaled": {
+      "target_cap": 2048,
+      "n_items": 6,
+      "n_early_eos": 5,
+      "n_truncated": 1,
+      "coverage_satisfied": true,
+      "missing_coverage": [],
+      "exact_equivalence_verified": true,
+      "mismatches": []
+    }
+  },
+  "all_verified": true
+}

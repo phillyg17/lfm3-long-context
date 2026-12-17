@@ -1,0 +1,5 @@
+table_id,A_q1,A_q2,A_sum,A_disp_sum,A_caps,A_mean_out,A_mean_lat_s,B_q1,B_q2,B_sum,B_disp_sum,B_caps,B_mean_out,B_mean_lat_s,C_q1,C_q2,C_sum,C_disp_sum,C_caps,C_mean_out,C_mean_lat_s,D_q1,D_q2,D_sum,D_disp_sum,D_caps,D_mean_out,D_mean_lat_s,B_minus_A,C_minus_A,D_minus_A
+phase2a_dev_t000,0,0,0,0,1,2358.0,70.01,1,0,1,1,0,583.5,17.05,1,0,1,1,0,25.5,2.43,1,0,1,1,0,25.5,2.55,1,1,1
+phase2a_dev_t001,0,1,1,1,0,368.5,11.81,0,1,1,1,1,2059.5,57.22,0,1,1,1,0,24.5,2.48,0,1,1,1,0,24.0,2.42,0,0,0
+phase2a_dev_t002,0,0,0,0,0,2233.0,62.99,0,0,0,0,2,4096.0,109.74,0,0,0,0,0,25.5,2.47,0,0,0,0,0,24.5,2.49,0,0,0
+phase2a_dev_t003,1,0,1,1,1,2317.0,63.97,0,0,0,0,0,2540.5,70.72,0,0,0,0,0,25.5,2.49,0,0,0,0,0,25.5,2.49,-1,-1,-1

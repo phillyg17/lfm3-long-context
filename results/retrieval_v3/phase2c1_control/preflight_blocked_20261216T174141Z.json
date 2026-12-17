@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-16T17:41:41.793373+00:00",
+  "status": "BLOCKED_BEFORE_LAUNCH",
+  "draft_sha256": "ce1ffc82dbcd598f85aa4952ec1094b19109e0bfe4e25c9223abb08c3db47186",
+  "verified_pins": 23,
+  "reason": "CODEX_SANDBOX_NETWORK_DISABLED=1. Modal DNS failed and automatic approval policy rejected the billing check with network access.",
+  "billing_verified": false,
+  "launched_jobs": 0,
+  "additional_cost_usd": 0,
+  "scored_cells": 0
+}

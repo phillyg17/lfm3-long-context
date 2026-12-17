@@ -1,0 +1,48 @@
+{
+  "recorded_at_utc": "2026-12-16T14:58:52.451008+00:00",
+  "status": "PAUSED_AFTER_STAGE1_FOR_CROSS_GPU_L14_SIGN_OFF",
+  "stage1_probes_completed": 32,
+  "stage1_jsonl_sha256": "5b1b87a88470824c6f8788eafba6dcd2cf52aa0f980aaf041682767311df342b",
+  "stage1_modal_app_id": "ap-ZZQ263G6tIGkKPLJIgZNo6",
+  "stage1_wall_seconds": 340.08,
+  "stage1_est_usd": 0.1145,
+  "additional_billed_usd_so_far": 0.3125,
+  "max_additional_usd": 1.5,
+  "remaining_additional_usd": 1.1875,
+  "verified_remaining_promo_usd": 17.8498,
+  "historical_hardware": {
+    "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+    "cuda_version": "13.2",
+    "capability": [
+      12,
+      0
+    ]
+  },
+  "phase2c1_hardware": {
+    "gpu_name": "NVIDIA A10",
+    "cuda_version": "13.2",
+    "capability": [
+      8,
+      6
+    ]
+  },
+  "same_hardware_probe_code_diff": 0.0,
+  "cross_gpu_metrics_1024_heads": {
+    "n_matched_prompts": 32,
+    "missing_ids": [],
+    "meta_mismatches": [],
+    "pearson_r_req_val_mass": 0.999686,
+    "pearson_r_req_minus_alt": 0.99957,
+    "pearson_r_req_minus_max_comp": 0.999373,
+    "median_abs_req_val_mass_diff": 2.1e-05,
+    "p95_abs_req_val_mass_diff": 0.005183,
+    "max_abs_any_mass_diff": 0.05103808,
+    "median_abs_margin_diff": 0.064348,
+    "p95_abs_margin_diff": 0.188785,
+    "max_abs_any_margin_diff": 0.839616,
+    "max_recomputed_hist6_diff": 0.23009,
+    "sign_identical_req_minus_max_comp_64": 63,
+    "sign_identical_req_minus_alt_64": 62
+  },
+  "cause": "Same-hardware check proved phase2b1_layer14_probe_context vs phase2c_six_layer_probe_context is bit-for-bit identical (0.0 diff). The observed ~0.064 median logit / 2.1e-5 median mass differences reflect BF16 GEMM/SDPA tile-reduction order differences across two distinct GPU architectures (RTX PRO 4500 Blackwell sm_120 vs Modal A10 Ampere sm_86) compounded across 14 layers x 64K tokens. Frozen tolerances (mass_tol=1e-4, margin_tol=1e-3) assumed same-GPU Blackwell parity."
+}

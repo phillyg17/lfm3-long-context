@@ -1,0 +1,84 @@
+{
+  "schema_version": "derived_cap_view_v1",
+  "is_derived_cap_view": true,
+  "created_at_utc": "2026-12-15T01:47:24.427001+00:00",
+  "source_long_run_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/merged_cap4096/baseline",
+  "source_responses_jsonl_sha256": "9589a40d2aa758f3bb57eed1f302ffa31bf038b5293b624cee2ea49bf0025675",
+  "source_graded_jsonl_sha256": "3f427c00f45d1a64e576c7af1e4756e290315467e4618b233f4bcfbc9839a0f4",
+  "arm": "baseline",
+  "target_cap": 2048,
+  "n_items": 70,
+  "per_task": {
+    "cwe": {
+      "n": 10,
+      "official_score_pct": 0.0,
+      "strict_completion_pct": 0.0,
+      "final_answer_correct_pct": 0.0,
+      "cap_hits": 4,
+      "repetition_count": 2,
+      "empty_final_count": 0,
+      "mean_output_tokens": 1032.8
+    },
+    "niah_multikey_2": {
+      "n": 10,
+      "official_score_pct": 50.0,
+      "strict_completion_pct": 50.0,
+      "final_answer_correct_pct": 50.0,
+      "cap_hits": 0,
+      "repetition_count": 0,
+      "empty_final_count": 0,
+      "mean_output_tokens": 22.8
+    },
+    "niah_multikey_3": {
+      "n": 10,
+      "official_score_pct": 0.0,
+      "strict_completion_pct": 0.0,
+      "final_answer_correct_pct": 0.0,
+      "cap_hits": 0,
+      "repetition_count": 0,
+      "empty_final_count": 0,
+      "mean_output_tokens": 152.6
+    },
+    "niah_multivalue": {
+      "n": 10,
+      "official_score_pct": 100.0,
+      "strict_completion_pct": 100.0,
+      "final_answer_correct_pct": 100.0,
+      "cap_hits": 0,
+      "repetition_count": 0,
+      "empty_final_count": 0,
+      "mean_output_tokens": 50.8
+    },
+    "niah_single_1": {
+      "n": 10,
+      "official_score_pct": 100.0,
+      "strict_completion_pct": 100.0,
+      "final_answer_correct_pct": 100.0,
+      "cap_hits": 0,
+      "repetition_count": 0,
+      "empty_final_count": 0,
+      "mean_output_tokens": 3.0
+    },
+    "qa_1": {
+      "n": 10,
+      "official_score_pct": 90.0,
+      "strict_completion_pct": 90.0,
+      "final_answer_correct_pct": 30.0,
+      "cap_hits": 0,
+      "repetition_count": 0,
+      "empty_final_count": 0,
+      "mean_output_tokens": 130.4
+    },
+    "qa_2": {
+      "n": 10,
+      "official_score_pct": 50.0,
+      "strict_completion_pct": 50.0,
+      "final_answer_correct_pct": 30.0,
+      "cap_hits": 1,
+      "repetition_count": 0,
+      "empty_final_count": 0,
+      "mean_output_tokens": 477.9
+    }
+  },
+  "derived_scored_jsonl_sha256": "a4dd78b944a9916ec8808d08d8f852f0c7f6dbbef9c0b4c3460f2c9f99303870"
+}

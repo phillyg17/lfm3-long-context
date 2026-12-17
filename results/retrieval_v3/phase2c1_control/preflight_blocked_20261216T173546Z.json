@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-16T17:35:46.993149+00:00",
+  "status": "BLOCKED_BEFORE_LAUNCH",
+  "draft_sha256": "ce1ffc82dbcd598f85aa4952ec1094b19109e0bfe4e25c9223abb08c3db47186",
+  "verified_pins": 23,
+  "local_ledger_only": {
+    "total_usd": 1.6747,
+    "completed_usd": 1.6311,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.1503
+    },
+    "counts": {
+      "completed": 10,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "unverified": [
+    "workspace",
+    "promotional balance and expiry",
+    "live rates",
+    "posted and pending costs",
+    "active containers"
+  ],
+  "modal_cli_errors": {
+    "container list": "Could not connect to the Modal server.",
+    "billing summary": "Could not connect to the Modal server.",
+    "billing rates": "Could not connect to the Modal server."
+  },
+  "dns_error": "[Errno 8] nodename nor servname provided, or not known",
+  "launched_jobs": 0,
+  "additional_cost_usd": 0,
+  "scored_cells": 0
+}

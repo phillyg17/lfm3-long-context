@@ -1,0 +1,41 @@
+{
+  "account_file": "account_before_20261216T185759Z.json",
+  "account_sha256": "97b00332de8d701a33d3f93b4586ba4bf0a0371b2b0838353c19cab23ec2961e",
+  "rate_per_hour": "1.21260",
+  "rate_per_sec": "0.0003368334",
+  "monthly_report_usd": "13.30034337",
+  "itemized_compute_usd": "13.29935044",
+  "metered_compute_usd": "13.35244520",
+  "pending_compute_usd": "0.0531",
+  "prior_ledger": {
+    "total_usd": 2.0139,
+    "completed_usd": 1.9703,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.4895
+    },
+    "counts": {
+      "completed": 15,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "active_containers": 0,
+  "active_jobs": 0,
+  "workspace": "pgoeckel11",
+  "environment": "main",
+  "utc": "20261216T185918Z",
+  "ledger_sha256": "d41d82cb90f8418eed781860ed45aa2914b425f12eaf8c4a08c183540e1cc3e3",
+  "timestamp": 1797447558.6675022,
+  "verified": true,
+  "rate": 0.0003368334,
+  "remaining": 16.7,
+  "holdback": 0.2116,
+  "pending": 0.0531,
+  "monthly": 13.30034337,
+  "approval_usd": 0.75,
+  "source": "Refreshed Modal Usage & billing pgoeckel11 Starter Dec 1\u201331 2026, $16.70 remaining, $13.35 usage and zero cash. Prior app posted $0.15844483 plus the entire $0.0531 gap reserved once. Combined maximum $0.75."
+}

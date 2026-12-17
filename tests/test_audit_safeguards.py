@@ -1,5 +1,7 @@
 """Regression checks for immutable runs, source identity, and measurement claims."""
 import argparse
+from contextlib import redirect_stdout
+import io
 import importlib.util
 import json
 from pathlib import Path
@@ -59,6 +61,24 @@ class AuditSafeguardTests(unittest.TestCase):
             self.assertIn('src/lfm3_lc/scoring.py', first['execution_identity']['source_sha256'])
             args.device = 'mps'
             self.assertNotEqual(first, mod.build_binding(**kwargs))
+
+    def test_blinded_shard_summary_keeps_scores_off_stdout(self):
+        spec = importlib.util.spec_from_file_location(
+            'run_ruler_screen', ROOT / 'scripts' / 'run_ruler_screen.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        summary = dict(macro_official_score_pct=47.6, macro_strict_completion_pct=35.,
+                       per_task={'probe': dict(official_score_pct=40., strict_completion_pct=20.,
+                                              unclosed_think_rate_pct=0., cap_hit_rate_pct=0.,
+                                              mean_output_tokens=8., p95_output_tokens=11.)})
+        hidden, visible = io.StringIO(), io.StringIO()
+        with redirect_stdout(hidden):
+            mod.print_screen_summary(summary, suppress_live_scores=True)
+        with redirect_stdout(visible):
+            mod.print_screen_summary(summary, suppress_live_scores=False)
+        self.assertEqual(hidden.getvalue().strip(), '[RULER screen] Complete. Saved verified run summary.')
+        for value in ('47.60%', '35.00%', 'probe', '40.00%', '20.00%'):
+            self.assertIn(value, visible.getvalue())
 
     def test_imported_head_selections_reject_unknown_or_overlapping_groups(self):
         for payload in ({}, {'search_groups': []}, {'search_groups':['g1']},

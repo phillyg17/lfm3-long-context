@@ -1,0 +1,139 @@
+{
+  "schema_version": "retrieval_v3_phase2b1_probe_operational_summary_v1",
+  "completed_at_utc": "2026-12-16T04:08:36.102672+00:00",
+  "binding_sha256": "3d061ce1a87f89048b5ecf09f8a153fc5554f7e5540aedff571d5bde03c985e3",
+  "binding": {
+    "schema_version": "retrieval_v3_phase2b1_layer14_probe_v1",
+    "protocol_sha256": "f7639e40aea4539d65ce4b6ff1b3ed84cac45cce1d0bac1ecaa21779c646144c",
+    "allocation_audit_sha256": "062ef9eee00be568b9bc56911a0c9178db540a6b6933a05da5e77f73d6e3b1b9",
+    "items_manifest_sha256": "58d5cfb8cd31b078d4a90da512e7c88c460db69bba8f6ffc98b30d04ec5d2f72",
+    "prompts_gz_sha256": "9b4e72ca7fda591cf6bb5b0099d57d9760e32cb006df85fbbd9892f63455a8d1",
+    "schedule_items_sha256": "7144c905399b2fd56b73b50f31e05615069dcb05011ce82e2200f2aa1aff8ba8",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "target_layer": 14,
+    "frozen_heads": [
+      15,
+      12,
+      9,
+      2,
+      5,
+      14
+    ],
+    "prefill_chunk_size": 4096,
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/phase1b.py": "2fa98fb47d04867e697f172db34e6aee2f8e6430bbaccf5e5e362f7551fb4bbd",
+        "src/lfm3_lc/phase2a.py": "b15844f30d973a1077b72a27d1e5bbb4b5ba40bea9b5a3daf9ef077d5ef920e4",
+        "src/lfm3_lc/phase2b.py": "2405ac864ff1d25bafea229f4d3eee5f96bf439e2f48b571bd8fa59b412223b2",
+        "src/lfm3_lc/phase2b1.py": "b8ded3993239444cb67a07f59951b5220a162f57ce9cadfe969801d67ff48395",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "1fd117aa4e96aa9b8952d831c2538e4ef881c050a8459ffd7d10c5bd7c892301",
+        "scripts/run_retrieval_v3_phase2b1_probe.py": "d81688538a2eae45697461f44cef98a8bf77551b5db7331ed260f379b2bf498e"
+      },
+      "device": "cuda",
+      "host": "4245a76df2ab",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "packages": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.27.1",
+        "numpy": "2.5.4",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+        "cuda_version": "13.2",
+        "capability": [
+          12,
+          0
+        ]
+      }
+    }
+  },
+  "n_prompts": 48,
+  "layer14_probe_jsonl_sha256": "863ccfd3d02e77048ed36b17aee8b1b25497e1b064e4da093a03e5d4fd0fa598",
+  "total_probe_seconds": 231.47,
+  "budget_log": [
+    {
+      "table_id": "phase2b1_dev_64k_t000",
+      "remaining_prompts": 48,
+      "allowed": true,
+      "authorized_limit_usd": 1.25,
+      "all_in_usd_per_hr": 0.73,
+      "unposted_charges_usd": 0.0,
+      "elapsed_pod_seconds": 2221.0,
+      "elapsed_usd": 0.4504,
+      "projected_remaining_work_seconds": 201.6,
+      "contingency_factor": 1.25,
+      "export_buffer_seconds": 180.0,
+      "shutdown_buffer_seconds": 60.0,
+      "projected_total_usd": 0.5501,
+      "headroom_usd": 0.6999
+    },
+    {
+      "table_id": "phase2b1_dev_64k_t001",
+      "remaining_prompts": 36,
+      "allowed": true,
+      "authorized_limit_usd": 1.25,
+      "all_in_usd_per_hr": 0.73,
+      "unposted_charges_usd": 0.0,
+      "elapsed_pod_seconds": 2281.0,
+      "elapsed_usd": 0.4625,
+      "projected_remaining_work_seconds": 175.1,
+      "contingency_factor": 1.25,
+      "export_buffer_seconds": 180.0,
+      "shutdown_buffer_seconds": 60.0,
+      "projected_total_usd": 0.5556,
+      "headroom_usd": 0.6944
+    },
+    {
+      "table_id": "phase2b1_dev_64k_t002",
+      "remaining_prompts": 24,
+      "allowed": true,
+      "authorized_limit_usd": 1.25,
+      "all_in_usd_per_hr": 0.73,
+      "unposted_charges_usd": 0.0,
+      "elapsed_pod_seconds": 2343.0,
+      "elapsed_usd": 0.4751,
+      "projected_remaining_work_seconds": 116.0,
+      "contingency_factor": 1.25,
+      "export_buffer_seconds": 180.0,
+      "shutdown_buffer_seconds": 60.0,
+      "projected_total_usd": 0.5532,
+      "headroom_usd": 0.6968
+    },
+    {
+      "table_id": "phase2b1_dev_64k_t003",
+      "remaining_prompts": 12,
+      "allowed": true,
+      "authorized_limit_usd": 1.25,
+      "all_in_usd_per_hr": 0.73,
+      "unposted_charges_usd": 0.0,
+      "elapsed_pod_seconds": 2409.0,
+      "elapsed_usd": 0.4885,
+      "projected_remaining_work_seconds": 57.9,
+      "contingency_factor": 1.25,
+      "export_buffer_seconds": 180.0,
+      "shutdown_buffer_seconds": 60.0,
+      "projected_total_usd": 0.5518,
+      "headroom_usd": 0.6982
+    }
+  ],
+  "note": "Operational probe summary only (attention margins analyzed strictly offline)."
+}

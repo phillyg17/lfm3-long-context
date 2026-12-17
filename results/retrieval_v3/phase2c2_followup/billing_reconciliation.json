@@ -1,0 +1,45 @@
+{
+  "account_file": "account_after_20261216T192124Z.json",
+  "account_sha256": "8ff5054e2f616ee472f30249a8e9e89347dd6e03329e04875218992248039e03",
+  "rate_per_hour": "1.21260",
+  "rate_per_sec": "0.0003368334",
+  "monthly_report_usd": "13.52762959",
+  "itemized_compute_usd": "13.52663666",
+  "metered_compute_usd": "13.59994153",
+  "pending_compute_usd": "0.0734",
+  "prior_ledger": {
+    "total_usd": 2.2373,
+    "completed_usd": 2.1937,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.7129
+    },
+    "counts": {
+      "completed": 17,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "active_containers": 0,
+  "active_jobs": 0,
+  "workspace": "pgoeckel11",
+  "environment": "main",
+  "utc": "20261216T192147Z",
+  "app": {
+    "app_id": "ap-Oakt5DP8gNNnhhxIsReMRQ",
+    "description": "lfm3-retrieval-v3-phase2c2-followup",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-16 14:03:56-05:00",
+    "stopped_at": "2026-12-16 14:15:23-05:00"
+  },
+  "posted_followup": "0.22728622",
+  "combined_posted": "0.38573105",
+  "combined_with_holdback": "0.45913105",
+  "cash_usd": 0,
+  "cmd": "/Users/phillyg/.venvs/lfm3-modal/bin/modal run scripts/modal_phase2c2_followup.py --preflight-sha a5b8b73f3a7e76c4d00a4f2fa5a6b95494269710014296e7adc2bbfc133a5781 --protocol-sha 6c926a35899a9e1715afc2f55f5f16f9d22a963b232c143c9fee4cfb10b6de2f",
+  "ledger_sha": "33de9e4a4e9dec7b08b7fd364846cc9fda8a509d2b677932cbef7f03133bfb11"
+}

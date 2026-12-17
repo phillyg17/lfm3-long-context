@@ -1,0 +1,148 @@
+{
+  "schema_version": "retrieval_v3_phase1b_pilot_v1",
+  "completed_at_utc": "2026-12-15T23:46:37.563754+00:00",
+  "checkpoint_fingerprint": "877972c76376710f377f06b5",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "prefill_chunk_size": 4096,
+  "total_pilot_seconds": 55.5,
+  "short_validation": {
+    "prompt_tokens": 1431,
+    "boundary_exact": true,
+    "max_tok_logp_diff_fwd_vs_ind_v1": 0.0,
+    "max_tok_logp_diff_fwd_vs_ind_v2": 0.0,
+    "max_tok_logp_diff_rev_vs_fwd_v1": 0.0,
+    "max_tok_logp_diff_rev_vs_fwd_v2": 0.0,
+    "probe_logit_parity": {
+      "max_abs_diff": 0.0,
+      "top1_agree": true,
+      "top10_agree": true,
+      "n_captured_keys": 12,
+      "passed": true
+    },
+    "hooks_restored": true,
+    "passed": true
+  },
+  "by_length": {
+    "16k": {
+      "item_id": "phase1b_pilot_t000_16k_q1",
+      "n_rows": 280,
+      "input_tokens": 16041,
+      "feasible": true,
+      "prefill_with_probe_seconds": 0.813,
+      "two_candidate_score_seconds": 0.085,
+      "unhooked_prefill_seconds": 0.716,
+      "decode_32tok_tok_per_s": 27.03,
+      "gen32_total_seconds": 2.098,
+      "order_reversal_max_diff": 0.0,
+      "mem_after_prefill": {
+        "cuda_peak_allocated_mb": 4020.6,
+        "cuda_peak_reserved_mb": 4274.0,
+        "cuda_current_allocated_mb": 3528.42
+      },
+      "mem_after_cand": {
+        "cuda_peak_allocated_mb": 4020.6,
+        "cuda_peak_reserved_mb": 4274.0,
+        "cuda_current_allocated_mb": 3528.42
+      },
+      "mem_after_gen": {
+        "cuda_peak_allocated_mb": 4018.37,
+        "cuda_peak_reserved_mb": 4268.0,
+        "cuda_current_allocated_mb": 3297.56
+      },
+      "reason": "ok"
+    },
+    "32k": {
+      "item_id": "phase1b_pilot_t000_32k_q1",
+      "n_rows": 560,
+      "input_tokens": 32041,
+      "feasible": true,
+      "prefill_with_probe_seconds": 1.91,
+      "two_candidate_score_seconds": 0.094,
+      "unhooked_prefill_seconds": 1.755,
+      "decode_32tok_tok_per_s": 34.62,
+      "gen32_total_seconds": 2.888,
+      "order_reversal_max_diff": null,
+      "mem_after_prefill": {
+        "cuda_peak_allocated_mb": 4553.88,
+        "cuda_peak_reserved_mb": 5090.0,
+        "cuda_current_allocated_mb": 3715.09
+      },
+      "mem_after_cand": {
+        "cuda_peak_allocated_mb": 4553.88,
+        "cuda_peak_reserved_mb": 5092.0,
+        "cuda_current_allocated_mb": 3715.09
+      },
+      "mem_after_gen": {
+        "cuda_peak_allocated_mb": 4548.17,
+        "cuda_peak_reserved_mb": 5090.0,
+        "cuda_current_allocated_mb": 3297.68
+      },
+      "reason": "ok"
+    },
+    "64k": {
+      "item_id": "phase1b_pilot_t000_64k_q1",
+      "n_rows": 1120,
+      "input_tokens": 63982,
+      "feasible": true,
+      "prefill_with_probe_seconds": 5.025,
+      "two_candidate_score_seconds": 0.107,
+      "unhooked_prefill_seconds": 4.709,
+      "decode_32tok_tok_per_s": 36.69,
+      "gen32_total_seconds": 5.85,
+      "order_reversal_max_diff": null,
+      "mem_after_prefill": {
+        "cuda_peak_allocated_mb": 5414.16,
+        "cuda_peak_reserved_mb": 7828.0,
+        "cuda_current_allocated_mb": 4078.01
+      },
+      "mem_after_cand": {
+        "cuda_peak_allocated_mb": 5414.16,
+        "cuda_peak_reserved_mb": 7828.0,
+        "cuda_current_allocated_mb": 4078.01
+      },
+      "mem_after_gen": {
+        "cuda_peak_allocated_mb": 5402.93,
+        "cuda_peak_reserved_mb": 7830.0,
+        "cuda_current_allocated_mb": 3297.92
+      },
+      "reason": "ok"
+    },
+    "128k": {
+      "item_id": "phase1b_pilot_t000_128k_q1",
+      "n_rows": 2240,
+      "input_tokens": 127908,
+      "feasible": true,
+      "prefill_with_probe_seconds": 14.944,
+      "two_candidate_score_seconds": 0.227,
+      "unhooked_prefill_seconds": 14.254,
+      "decode_32tok_tok_per_s": 35.96,
+      "gen32_total_seconds": 15.531,
+      "order_reversal_max_diff": null,
+      "mem_after_prefill": {
+        "cuda_peak_allocated_mb": 7410.57,
+        "cuda_peak_reserved_mb": 19862.0,
+        "cuda_current_allocated_mb": 4810.08
+      },
+      "mem_after_cand": {
+        "cuda_peak_allocated_mb": 7410.57,
+        "cuda_peak_reserved_mb": 19862.0,
+        "cuda_current_allocated_mb": 4810.08
+      },
+      "mem_after_gen": {
+        "cuda_peak_allocated_mb": 7411.55,
+        "cuda_peak_reserved_mb": 19862.0,
+        "cuda_current_allocated_mb": 3298.41
+      },
+      "reason": "ok"
+    }
+  },
+  "feasible_lengths": [
+    "16k",
+    "32k",
+    "64k",
+    "128k"
+  ]
+}

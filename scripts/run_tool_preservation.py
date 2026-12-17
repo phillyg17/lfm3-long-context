@@ -55,6 +55,10 @@ def main() -> None:
     p.add_argument("--partition", choices=["pilot", "dev", "confirm"], default="confirm")
     p.add_argument("--num-items", type=int, default=60)
     p.add_argument("--num-history-turns", type=int, default=90)
+    p.add_argument("--generator-seed", type=int, default=None, help="Optional custom generator seed for fresh v2 tool-history items")
+    p.add_argument("--id-prefix", type=str, default=None, help="Optional item_id prefix for fresh v2 tool-history items")
+    p.add_argument("--item-start", type=int, default=0, help="Start slice index (inclusive) for bounded local batches")
+    p.add_argument("--item-end", type=int, default=None, help="End slice index (exclusive) for bounded local batches")
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--model-dir", type=Path, default=ROOT / "models" / "LFM3-1.7B")
     p.add_argument("--device", default="mps")
@@ -82,7 +86,13 @@ def main() -> None:
             partition=args.partition,
             num_items=args.num_items,
             num_history_turns=args.num_history_turns,
+            generator_seed=args.generator_seed,
+            id_prefix=args.id_prefix,
         )
+    if args.item_start > 0 or args.item_end is not None:
+        items = items[args.item_start : args.item_end]
+        if not items:
+            raise ValueError(f"Empty item slice [{args.item_start}:{args.item_end}]")
 
     require_incomplete_run(out_dir)
     ckpt = checkpoint_manifest_hashes(model_dir)

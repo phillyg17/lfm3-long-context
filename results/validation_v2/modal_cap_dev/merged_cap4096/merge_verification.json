@@ -1,0 +1,47 @@
+{
+  "schema_version": "validation_v2_merged_shards_v1",
+  "created_at_utc": "2026-12-15T01:46:00.694149+00:00",
+  "shards_manifest_sha256": "bfad57e09c38ab4ee77f5d873481580d9cb1013b10375bc83869af64def9d83e",
+  "stage": "modal_cap_dev",
+  "seed": 42,
+  "cap": 4096,
+  "n_shards_merged": 10,
+  "n_pairs": 70,
+  "gpu_identity": {
+    "cuda_gpu": {
+      "capability": [
+        8,
+        9
+      ],
+      "cuda_version": "13.2",
+      "gpu_name": "NVIDIA L4"
+    },
+    "device": "cuda"
+  },
+  "selected_attempts": {
+    "shard_000": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_000",
+    "shard_001": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_001",
+    "shard_002": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_002",
+    "shard_003": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_003",
+    "shard_004": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_004",
+    "shard_005": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_005",
+    "shard_006": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_006",
+    "shard_007": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_007",
+    "shard_008": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_008",
+    "shard_009": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/results/validation_v2/modal_cap_dev/modal_l4/seed42/cap4096/shard_009"
+  },
+  "arms": {
+    "baseline": {
+      "macro_official_score_pct": 55.71,
+      "macro_strict_completion_pct": 55.71,
+      "responses_jsonl_sha256": "9589a40d2aa758f3bb57eed1f302ffa31bf038b5293b624cee2ea49bf0025675",
+      "graded_jsonl_sha256": "3f427c00f45d1a64e576c7af1e4756e290315467e4618b233f4bcfbc9839a0f4"
+    },
+    "scaled": {
+      "macro_official_score_pct": 57.93,
+      "macro_strict_completion_pct": 55.5,
+      "responses_jsonl_sha256": "ea780c5b4862fa6d79ee12fa475bf47feef8a5e11c024667c96ed3db2b2400eb",
+      "graded_jsonl_sha256": "eef315e4f251e570902f0368fc8379ee65c74687d4951d04ebd609fd95b4943d"
+    }
+  }
+}

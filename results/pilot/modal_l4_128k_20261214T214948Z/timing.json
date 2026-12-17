@@ -1,0 +1,16 @@
+{
+  "seconds_per_request": 39.453,
+  "prefill_seconds_per_request": 32.235,
+  "peak_allocated_mib": 8500.3,
+  "peak_reserved_mib": 21876.0,
+  "cap_hits": 6,
+  "estimated_hours_13000_requests": 142.47,
+  "estimated_usd_13000_requests": 137.31,
+  "estimated_usd_520_requests": 5.49,
+  "assumption": "Same 512-token cap, one seed, serial L4, requested CPU/RAM, no setup or I/O.",
+  "worker_subprocess_seconds": {
+    "baseline": 543.12,
+    "scaled": 555.65
+  },
+  "estimated_pilot_subprocess_usd": 0.294
+}

@@ -26,10 +26,15 @@ def main() -> None:
         help=f"Subset of tasks (default: all 13: {[t['task'] for t in OFFICIAL_RULER_TASKS]})",
     )
     p.add_argument("--out-dir", type=Path, required=True)
+    p.add_argument("--study-id", type=str, default=None, help="Optional v2 study_id (e.g. v2_timing, v2_cap_dev, v2_screen, v2_confirm)")
+    p.add_argument("--qa-allocation-json", type=Path, default=None, help="Optional stratified QA allocation JSON for v2 splits")
     p.add_argument("--overwrite", action="store_true")
     args = p.parse_args()
 
     out_dir = args.out_dir if args.out_dir.is_absolute() else (ROOT / args.out_dir)
+    qa_alloc = None
+    if args.qa_allocation_json is not None:
+        qa_alloc = args.qa_allocation_json if args.qa_allocation_json.is_absolute() else (ROOT / args.qa_allocation_json)
     meta = prepare_ruler_split(
         repo_root=ROOT,
         partition=args.partition,
@@ -39,6 +44,8 @@ def main() -> None:
         tasks=args.tasks,
         out_dir=out_dir,
         overwrite=args.overwrite,
+        study_id=args.study_id,
+        qa_allocation_json=qa_alloc,
     )
     print(json.dumps(meta, indent=2), flush=True)
 

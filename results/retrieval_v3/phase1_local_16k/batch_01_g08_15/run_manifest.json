@@ -1,0 +1,67 @@
+{
+  "schema_version": "retrieval_v3_phase1_run_manifest_v1",
+  "created_at_utc": "2026-12-15T20:56:39.954357+00:00",
+  "binding_sha256": "49870c0658fe1089f8b13ec616cb515080fd035839c77a366e0780748af35707",
+  "binding": {
+    "schema_version": "retrieval_v3_phase1_behavioral_v1",
+    "dataset_dir": "/Users/phillyg/Desktop/Gemma 4/lfm3_long_context/data/retrieval_v3/phase1_local_16k",
+    "items_manifest_sha256": "8e65d680702dc573cc3991749e820b7b5c4b15b66289a43ecf88d75725a0a80a",
+    "prompts_gz_sha256": "6461d5bd9939ec4bfabd159dc64925f2d99fe477cc137376e5ff33df72b5b5a6",
+    "selected_item_ids_sha256": "4ed2eebeb0e00f39ee7e21d93b63c84c5bf30c9e20a3e4314764678b2b42e419",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "mps",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "max_new_tokens": 4096,
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "arms": {
+      "baseline": {
+        "c": 0.0,
+        "l0": 8192
+      },
+      "scaled": {
+        "c": 0.1,
+        "l0": 8192
+      }
+    },
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "1fd117aa4e96aa9b8952d831c2538e4ef881c050a8459ffd7d10c5bd7c892301",
+        "scripts/run_retrieval_v3_local.py": "9db537bf78301ab16a21f4f32070092614bed1ad3e21cea3d5500b65854c7867"
+      },
+      "device": "mps",
+      "host": "Philips-MacBook-Pro.local",
+      "machine": "arm64",
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.3 (v3.14.3:323c59a5e34, Feb  3 2026, 11:41:37) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "packages": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "safetensors": "0.8.0"
+      }
+    }
+  },
+  "suppress_live_scores": true,
+  "total_pairs": 48,
+  "total_requests": 96
+}

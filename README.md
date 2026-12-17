@@ -1,39 +1,44 @@
-# LFM3-1.7B Long-Context Diagnosis & Training-Free Global Logit-Scaling Study
+# Long-context retrieval in LFM3-1.7B
 
-Mechanistic diagnosis and locked holdout evaluation of long-context retrieval in **`LiquidAI/LFM3-1.7B`** (24-layer tri-hybrid: 13 gated short convolutions `k = 7`, 5 sliding-window GQA layers `W = 256`, and 6 global GQA layers `[2, 6, 10, 14, 18, 22]` with `partial_rotary_factor = 0.5`, $\theta = 10^6$, QK RMSNorm, and per-head sigmoid output gates).
+Can a small model find the right record in a long document? At 64K tokens, LFM3 answered **8 of 8** lookup questions when prose surrounded the two target records. When we replaced the prose with 1,118 similar records, it answered **0 of 8**. Each record paired two long identifiers called UUIDs. Given the first, the model had to return the second.
 
-## Key Results (See [`reports/final_report.md`](reports/final_report.md))
+We tested whether changing how the model uses attention could improve retrieval. **We kept the original model as the default.** Our low-rank adaptation (LoRA) improved overall final-answer accuracy from 55.90% to 62.05% at 128K, but it still missed every dense UUID lookup on that holdout.
 
-1. **Failure Localization (`16K → 128K` Official RULER Screen):** With `<think>` non-termination loops disabled (`enable_thinking=False`), all 6 prose-haystack NIAH tasks remain at **`100.0%` through `128K`**. The `128K` cliff (`67.95%` 13-task dev macro) is isolated specifically to dense competing-key interference (`niah_multikey_2`: `100% → 40%`; `niah_multikey_3`: `90% → 0%`), `cwe` (`50% → 0%`), and multi-doc QA (`qa_1/qa_2`).
-2. **Mechanistic Diagnosis (Global Layer 14 NoPE Crowding):** Long-range retrieval concentrates in **Global Layer 14** (6/8 frozen retrieval heads) and is driven overwhelmingly by its **64 unrotated NoPE content channels `[32..63, 96..127]`** (`L16K dens25`: NoPE margin `+2.195` vs. RoPE `+0.005`). Pure RoPE distance decay and head-output sigmoid gate suppression are both falsified (`L64K dens0` stays `100%` with Layer 14 evidence mass `0.848`; gates remain flat `0.317–0.338`). Under dense crowding (`dens100`), Layer 14 evidence mass collapses **700×** (`0.848 → 0.0012`) and its NoPE margin flips strongly negative (`-2.017`).
-3. **Locked Holdout Confirmation (`protocols/confirmation_v1.md`, `c = 0.10`, `L0 = 8192` on the 6 global layers only):**
-   - **H2 (`128K` Primary RULER, `n = 100` untouched `confirm` items, seed `42`):** **CONFIRMED** — **`35.20% → 47.60%` (`+12.40 pp`)**, 95% paired stratified bootstrap CI **`[+3.10, +21.80] pp`**, `b/c = 18/6`, Holm-adjusted bootstrap `p = 0.0208` / exact McNemar `p = 0.0453`. All **5/5 failing tasks improved** (`niah_multikey_2 +25 pp`, `qa_1 +15 pp`, `qa_2 +10 pp`, `niah_multikey_3 +10 pp`, `cwe +2 pp`).
-   - **H1 (`64K` Primary RULER, `n = 100`):** **INCONCLUSIVE / NULL** — `49.00% → 50.70%` (`+1.70 pp`, 95% CI `[-4.80, +8.30] pp`, `b/c = 6/6`; structured retrieval improved while QA regressed).
-   - **Untouched Transfer:** `+6.67 pp` (`51.67% → 58.33%`, `b/c = 5/1`, `+20 pp` on both `dens100` cells) on unseen `ARCHIVE_ENTRY` probes (`n = 60`); zero regressions (`90.0% → 90.0%`, `b/c = 0/0`) on `16.9K`-token (`> L0`) multi-turn native LFM3 agent tool histories (`n = 30`, descriptive).
-   - **Short-Context Preservation Conjunction PASSED (`-2.0 pp` margin):** Bit-identical (`b = c = 0`, matching `graded_jsonl_sha256`) on both official 25/25 Google **IFEval** (`n = 541`, `66.17% → 66.17%`, Tango one-sided 95% LB `-0.50 pp > -2.0 pp`) and native LFM3 **short executable tool calling** (`n = 140`, `99.29% → 99.29%`, Tango LB `-1.90 pp > -2.0 pp`).
-   - **Resource Footprint (3× alternating counterbalanced `64K` on RTX PRO 4500):** **`0.0 MB`** extra CUDA allocated VRAM (`5751.9` vs. `5751.9 MB`; `+0.5 MB` at `128K`) and **`+0.57%`** (`+27 ms`) prefill latency.
+[Read the experiment history](reports/study_history.md) · [See the final results](reports/phase3_lora/final_closeout_report.md) · [Check the audit](reports/phase3_lora_audit/AUDIT.md)
 
-## Pinned Sources & Core Artifacts
-- **Target Model:** [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B) @ `f382538cba9c99c6706a608e91c567c7b530b751`
-- **Benchmark Suite:** [`NVIDIA/RULER`](https://github.com/NVIDIA/RULER) @ `db43f92ff634bbce1c33d1fb15858aec4bba509a`
-- **Final Report & Visuals:** [`reports/final_report.md`](reports/final_report.md), [`reports/figures/`](reports/figures/), [`reports/tables/`](reports/tables/)
-- **Locked Protocol & Living Log:** [`protocols/confirmation_v1.md`](protocols/confirmation_v1.md), [`STATUS.md`](STATUS.md)
+## How we got here
 
-## Minimal Reproduction (Weight-Free Verification & Artifact Rebuild)
+1. **Start with a small change.** In a [separate Qwen3.5 study](https://github.com/phillyg17/qwen35-wsp-scaling), direct weight edits helped some model sizes more than others. For LFM3, we first asked which tasks failed as the input grew. Six lookup tasks in prose stayed at 100% on the initial 128K screen. Dense tables were much harder.
+2. **Inspect the architecture.** Only six of LFM3’s 24 layers can attend directly to the entire preceding text. We found that several heads in one of those layers, layer 14, gave much less attention to the requested value as similar records accumulated. [Liquid AI’s architecture diagram](https://arxiv.org/pdf/2612.00514#page=7) shows how the layers fit together.
+3. **Try sharpening attention.** We scaled attention scores during inference with the checkpoint frozen. An encouraging [five-task result](reports/final_report.md) weakened under stricter scoring. The [broader 13-task test](reports/validation_v2/report.md) missed its target and took longer.
+4. **Separate answer length from retrieval.** At 32K, adding `Answer:` cut the average sampled response from 1,819 tokens to 25. Accuracy stayed at 2/8. In the [controlled 64K test](reports/retrieval_v3/phase2b1/report.md), increasing the number of competing records produced the pattern below.
+
+| Additional records in the same 64K context | 0 | 140 | 280 | 560 | 1,118 |
+|---|---:|---:|---:|---:|---:|
+| Correct answers out of eight | 8 | 7 | 5 | 3 | 0 |
+
+Filtering the document before the model read it [helped on exact-key lookups](reports/retrieval_v3/phase2c2_followup/report.md). It also shortened the input from about 64K to 4.5K tokens. Could we improve retrieval while keeping the entire document?
+
+**We trained a reversible adapter.** Sharpening can reinforce a wrong choice. LoRA lets the model learn which records match a question and how to use their values. We updated 2.34 million parameters across all 11 attention layers, about 0.135% of the model. [Why we chose this design](reports/study_history.md#why-we-trained-an-attention-adapter)
+
+## What the adapter changed
+
+We compared the original checkpoint and the model with LoRA merged on the same 195 prompts from the RULER benchmark, 15 per task. The project’s final-answer scorer counted **109 correct answers with the original model and 121 with LoRA**. That is a gain of **6.15 percentage points** with a paired 95% interval of +1.03 to +11.28.
+
+![Paired 128K score changes and net correct answers per task](reports/phase3_lora/figures/phase3_lora_128k_results.png)
+
+Dense numeric lookup improved from 5/15 to 9/15. Some gains came from following the requested answer format more closely. Mean request time fell 34.3% as responses got shorter. Processing the input still took about 32 seconds.
+
+Three [adoption requirements](protocols/phase3_lora_eval.md) failed. Dense UUID lookup stayed at 0/15, multiquery accuracy fell from 15/15 to 12/15, and peak GPU memory rose 2.58% against a 2% limit.
+
+## Check the results
+
+From the repository root, run the following with Python 3 and NumPy installed.
+
 ```bash
-# 1. Run all 41 hermetic unit tests (no model weights required)
-python3 -m unittest discover -s tests -v
-
-# 2. Regenerate all 3 figures and tables strictly from immutable JSON artifacts
-.venv/bin/python scripts/build_report_artifacts.py \
-  --mech-summary results/dev/dense_kv_uuid_mech_64k_cuda_v1/summary.json \
-  --paired-jsons \
-    results/dev/p5_64k_paired_sweep_v1.json \
-    results/dev/p5_128k_paired_sweep_v1.json \
-    results/confirm/paired_confirm_64k_v1.json \
-    results/confirm/paired_confirm_128k_v1.json \
-    results/confirm/paired_transfer_record_v1.json \
-    results/confirm/paired_agent_history_v1.json \
-    results/confirm/paired_short_tool_v1.json \
-    results/confirm/paired_ifeval_v1.json
+python3 reports/phase3_lora_audit/verify.py
 ```
+
+This checks the scored data for 195 holdout pairs and 929 local pairs without downloading the model. The [audit](reports/phase3_lora_audit/AUDIT.md) explains which additional files are needed to regrade raw responses.
+
+[Liquid AI technical report](https://arxiv.org/abs/2612.00514) · [Model revision](https://huggingface.co/LiquidAI/LFM3-1.7B/tree/f382538cba9c99c6706a608e91c567c7b530b751) · [RULER revision](https://github.com/NVIDIA/RULER/tree/db43f92ff634bbce1c33d1fb15858aec4bba509a) · [Research log](STATUS.md)

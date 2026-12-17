@@ -1,0 +1,66 @@
+{
+  "phase2c2_numeric_323200__baseline": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_numeric_323200__window": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_first_323202__baseline": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_first_323202__window": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_tracking_323204__baseline": {
+    "capped": true,
+    "posthoc_suffix_match": false
+  },
+  "phase2c2_tracking_323204__window": {
+    "capped": true,
+    "posthoc_suffix_match": false
+  },
+  "phase2c2_frequency_323206__baseline": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_frequency_323206__window": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_numeric_323201__window": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_numeric_323201__baseline": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_first_323203__window": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_first_323203__baseline": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_tracking_323205__window": {
+    "capped": true,
+    "posthoc_suffix_match": false
+  },
+  "phase2c2_tracking_323205__baseline": {
+    "capped": true,
+    "posthoc_suffix_match": false
+  },
+  "phase2c2_frequency_323207__window": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  },
+  "phase2c2_frequency_323207__baseline": {
+    "capped": false,
+    "posthoc_suffix_match": true
+  }
+}

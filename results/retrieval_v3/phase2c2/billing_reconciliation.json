@@ -1,0 +1,85 @@
+{
+  "account_file": "account_final_sync_20261216T184940Z.json",
+  "account_sha256": "f597f2303d623bb7471c109b675cebc2f63b0959dd1eb80104f0d630f635a8fd",
+  "rate_per_hour": "1.21260",
+  "rate_per_sec": "0.0003368334",
+  "monthly_report_usd": "13.30034337",
+  "itemized_compute_usd": "13.29935044",
+  "metered_compute_usd": "13.35244520",
+  "pending_compute_usd": "0.0531",
+  "prior_ledger": {
+    "total_usd": 2.0139,
+    "completed_usd": 1.9703,
+    "failed_or_interrupted_usd": 0.0436,
+    "in_progress_reserved_usd": 0.0,
+    "by_phase_usd": {
+      "phase1": 0.5244,
+      "phase2": 1.4895
+    },
+    "counts": {
+      "completed": 15,
+      "failed": 2,
+      "interrupted": 0,
+      "in_progress": 0
+    }
+  },
+  "active_containers": 0,
+  "active_jobs": 0,
+  "workspace": "pgoeckel11",
+  "environment": "main",
+  "utc": "20261216T184944Z",
+  "before": {
+    "account_file": "account_before_20261216T183213Z.json",
+    "account_sha256": "937b9afd81f2219be895cc5cf73299d2e943bfe3d381be94fd81bc4e94a70db5",
+    "rate_per_hour": "1.21260",
+    "rate_per_sec": "0.0003368334",
+    "monthly_report_usd": "13.14189854",
+    "itemized_compute_usd": "13.14090561",
+    "metered_compute_usd": "13.17379018",
+    "pending_compute_usd": "0.0329",
+    "prior_ledger": {
+      "total_usd": 1.8672,
+      "completed_usd": 1.8236,
+      "failed_or_interrupted_usd": 0.0436,
+      "in_progress_reserved_usd": 0.0,
+      "by_phase_usd": {
+        "phase1": 0.5244,
+        "phase2": 1.3428
+      },
+      "counts": {
+        "completed": 13,
+        "failed": 2,
+        "interrupted": 0,
+        "in_progress": 0
+      }
+    },
+    "active_containers": 0,
+    "active_jobs": 0,
+    "workspace": "pgoeckel11",
+    "environment": "main",
+    "utc": "20261216T184944Z"
+  },
+  "app": {
+    "app_id": "ap-NhUP6KxRK717Nky1TgB7Tu",
+    "description": "lfm3-retrieval-v3-phase2c2",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-16 13:35:08-05:00",
+    "stopped_at": "2026-12-16 13:43:13-05:00"
+  },
+  "observed_app_usd": "0.15844483",
+  "meter_increase_usd": "0.17865502",
+  "conservative_usd": "0.21155502",
+  "cash_usd": 0,
+  "estimated_remaining_from_live_baseline_usd": "16.70155517",
+  "cap_usd": 0.75,
+  "phase2_prior_plus_conservative_usd": "1.55435502",
+  "v3_prior_plus_conservative_usd": "2.07875502",
+  "note": "One app covers pilot and first shard including overhead. The second shard never launched. Reserve the full aggregate vs itemized compute difference. Estimates in job entries are preserved.",
+  "command": "/Users/phillyg/.venvs/lfm3-modal/bin/modal run scripts/modal_phase2c2.py --preflight-sha 603971d31f26167b0d09e4f4ce58b4ae5be80675ce205e4899855f04f1e37bf1 --protocol-sha 20f5cc325cb1b7cad7b93cf6b5cd1c26f33388c1bbd5c12ac374f7f44371e6c7",
+  "ledger_sha256": "d41d82cb90f8418eed781860ed45aa2914b425f12eaf8c4a08c183540e1cc3e3",
+  "wall_estimates_usd": [
+    0.0129,
+    0.1338
+  ]
+}

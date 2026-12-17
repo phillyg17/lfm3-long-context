@@ -1,0 +1,253 @@
+{
+  "schema_version": "mac4_tool_history_mps_v1",
+  "created_at_utc": "2026-12-15T00:34:13.809321+00:00",
+  "hardware_note": "MPS-specific evidence (Apple M1 Max BF16 sdpa, greedy temp=0.0, think=False, cap=256). Distinct from CUDA RULER.",
+  "n_pairs": 200,
+  "generator_seed": 20261215,
+  "id_prefix": "agent_hist_v2",
+  "num_history_turns": 90,
+  "input_tokens": {
+    "min": 16878,
+    "max": 17013,
+    "mean": 16931.8,
+    "all_above_8192": true
+  },
+  "baseline": {
+    "strict_pass_count": 179,
+    "strict_pass_pct": 89.5,
+    "schema_valid_pct": 100.0,
+    "tool_name_match_pct": 100.0,
+    "cap_hits": 0,
+    "total_seconds": 3265.2,
+    "max_sampled_mps_allocated_mb": 3512.2
+  },
+  "scaled": {
+    "strict_pass_count": 180,
+    "strict_pass_pct": 90.0,
+    "schema_valid_pct": 100.0,
+    "tool_name_match_pct": 100.0,
+    "cap_hits": 0,
+    "total_seconds": 3269.4,
+    "max_sampled_mps_allocated_mb": 3512.2
+  },
+  "paired_contingency": {
+    "both_pass": 177,
+    "both_fail": 18,
+    "scaled_wins": 3,
+    "baseline_wins": 2,
+    "diff_pp": 0.5,
+    "exact_mcnemar_p": 1.0,
+    "tango": {
+      "method": "tango_1998_paired_score",
+      "n_pairs": 200,
+      "improved_b": 3,
+      "regressed_c": 2,
+      "discordance_rate": 0.025,
+      "diff": 0.005,
+      "diff_pp": 0.5,
+      "alpha": 0.05,
+      "ci_two_sided": [
+        -0.022574,
+        0.034476
+      ],
+      "ci_two_sided_pp": [
+        -2.257,
+        3.448
+      ],
+      "one_sided_lower": -0.016686,
+      "one_sided_lower_pp": -1.669,
+      "exact_mcnemar_p": 1.0,
+      "non_inferiority": {
+        "margin": 0.02,
+        "bound_type": "one_sided_95_lower",
+        "lower_bound": -0.016686,
+        "passes_non_inferiority": true
+      }
+    }
+  },
+  "discordant_pairs": [
+    {
+      "item_id": "agent_hist_v2_0013",
+      "direction": "baseline_win",
+      "base_err": null,
+      "scaled_err": "arg_mismatch",
+      "expected_args": {
+        "record_id": "REC-425674",
+        "checksum": "chk96d97156c5b3",
+        "retention_days": 365
+      },
+      "base_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-425674",
+            "checksum": "chk96d97156c5b3",
+            "retention_days": 365
+          },
+          "type_errors": []
+        }
+      ],
+      "scaled_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-200900",
+            "checksum": "chka010fac9d7b4",
+            "retention_days": 365
+          },
+          "type_errors": []
+        }
+      ]
+    },
+    {
+      "item_id": "agent_hist_v2_0045",
+      "direction": "scaled_win",
+      "base_err": "arg_mismatch",
+      "scaled_err": null,
+      "expected_args": {
+        "record_id": "REC-465309",
+        "checksum": "chk22163e2c90bd",
+        "retention_days": 730
+      },
+      "base_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-462378",
+            "checksum": "chkb0a4bd460973",
+            "retention_days": 365
+          },
+          "type_errors": []
+        }
+      ],
+      "scaled_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-465309",
+            "checksum": "chk22163e2c90bd",
+            "retention_days": 730
+          },
+          "type_errors": []
+        }
+      ]
+    },
+    {
+      "item_id": "agent_hist_v2_0064",
+      "direction": "baseline_win",
+      "base_err": null,
+      "scaled_err": "arg_mismatch",
+      "expected_args": {
+        "record_id": "REC-524760",
+        "checksum": "chk4d7ce67e4ff7",
+        "retention_days": 180
+      },
+      "base_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-524760",
+            "checksum": "chk4d7ce67e4ff7",
+            "retention_days": 180
+          },
+          "type_errors": []
+        }
+      ],
+      "scaled_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-190927",
+            "checksum": "chkcb082bb834d0",
+            "retention_days": 90
+          },
+          "type_errors": []
+        }
+      ]
+    },
+    {
+      "item_id": "agent_hist_v2_0135",
+      "direction": "scaled_win",
+      "base_err": "arg_mismatch",
+      "scaled_err": null,
+      "expected_args": {
+        "record_id": "REC-977389",
+        "checksum": "chka08f41539c6c",
+        "retention_days": 90
+      },
+      "base_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-766801",
+            "checksum": "chke875529ec2d0",
+            "retention_days": 730
+          },
+          "type_errors": []
+        }
+      ],
+      "scaled_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-977389",
+            "checksum": "chka08f41539c6c",
+            "retention_days": 90
+          },
+          "type_errors": []
+        }
+      ]
+    },
+    {
+      "item_id": "agent_hist_v2_0185",
+      "direction": "scaled_win",
+      "base_err": "arg_mismatch",
+      "scaled_err": null,
+      "expected_args": {
+        "record_id": "REC-972808",
+        "checksum": "chkec3fd3da8832",
+        "retention_days": 730
+      },
+      "base_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-972808",
+            "checksum": "chk3e5caf676b39",
+            "retention_days": 730
+          },
+          "type_errors": []
+        }
+      ],
+      "scaled_parsed": [
+        {
+          "name": "archive_record",
+          "arguments": {
+            "record_id": "REC-972808",
+            "checksum": "chkec3fd3da8832",
+            "retention_days": 730
+          },
+          "type_errors": []
+        }
+      ]
+    }
+  ],
+  "source_batch_hashes": {
+    "batch_00_baseline": {
+      "responses_sha256": "79d729f09fb1cae16a9ae0cb8941be226ea91807c99ab144678cb9d9e349cdad",
+      "graded_sha256": "0f6561b801cfeb0295cd44f3823c742815f400248810268d36086bfbfcdc7910"
+    },
+    "batch_01_baseline": {
+      "responses_sha256": "df6b59f3eda8b16a750d39af474a148153c90bdf6f4446bd104d91ad89fb5ab3",
+      "graded_sha256": "28e91113eb01392a20afaea66f65b1109fe39f08f68d90de855b16e5c964deee"
+    },
+    "batch_00_scaled": {
+      "responses_sha256": "b44b326d86f316270a5b15fb6f0a799094dd3c9791525499ddab400b3ffe6770",
+      "graded_sha256": "8acdcded49a6aa885a2345b8d4d3e0f914dd23dd00a08c17158208efa8f24b7b"
+    },
+    "batch_01_scaled": {
+      "responses_sha256": "c2f3c70a3063ce32a2c45c5a5e2aa4432d4b02f23bb72bc0bbab1e2c35f31515",
+      "graded_sha256": "72c4fed7e72ed0ef55961f45e80f2b22fe3744a7dc35e65235ff31f144832119"
+    }
+  }
+}

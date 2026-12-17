@@ -1,0 +1,10 @@
+{
+  "shard_completed": true,
+  "stage": "stage1",
+  "table_id": null,
+  "binding_sha256": "141d07660a592f6ed282f5bb8eb32089bc82617afda8adf230b2e26d09219f2f",
+  "worker_host": "modal",
+  "n_stage1_probes": 32,
+  "six_layer_probe_jsonl_sha256": "5b1b87a88470824c6f8788eafba6dcd2cf52aa0f980aaf041682767311df342b",
+  "total_probe_seconds": 286.08
+}

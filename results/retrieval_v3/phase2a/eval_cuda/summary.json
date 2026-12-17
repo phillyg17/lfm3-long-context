@@ -1,0 +1,221 @@
+{
+  "schema_version": "retrieval_v3_phase2a_operational_summary_v1",
+  "completed_at_utc": "2026-12-16T01:48:28.932559+00:00",
+  "binding_sha256": "c2383a67e4153c7914f79e1628d0b3c7af6d7be6dc45beb0cd89fe3263d38f2a",
+  "binding": {
+    "schema_version": "retrieval_v3_phase2a_eval_v1",
+    "protocol_path": "/workspace/lfm3_long_context/protocols/retrieval_v3_phase2a.md",
+    "protocol_sha256": "f4b1b8c29ba5e26f844119bd7d9f4e24e5d9de666ab985ba88f126dface24a1f",
+    "dataset_dir": "/workspace/lfm3_long_context/data/retrieval_v3/phase2a/dev_32k",
+    "items_manifest_sha256": "25f1688b70f97c02f36c0c78163b91cf20a349244eaf38e58e9c2523080b32f1",
+    "prompts_gz_sha256": "81c16453d77bb037c5d19461d2c4391b324ab2a51cb2c2cff182031f77ed1024",
+    "schedule_cells_sha256": "8cdb01078aab29f6f107a3797676d7cb93408467fd521b0901e2982bdd6923fe",
+    "checkpoint_fingerprint": "877972c76376710f377f06b5",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "prefill_chunk_size": 4096,
+    "enable_thinking": false,
+    "max_new_tokens": 4096,
+    "arms": {
+      "A": {
+        "arm": "A",
+        "do_sample": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "assistant_prefix": ""
+      },
+      "B": {
+        "arm": "B",
+        "do_sample": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "assistant_prefix": ""
+      },
+      "C": {
+        "arm": "C",
+        "do_sample": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "assistant_prefix": "Answer:"
+      },
+      "D": {
+        "arm": "D",
+        "do_sample": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "assistant_prefix": "Answer:"
+      }
+    },
+    "execution_identity": {
+      "source_sha256": {
+        "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+        "src/lfm3_lc/cap_views.py": "dec77e28b5ce89b103df32d7c467ff5804afd0d8414a1f1ca1f1bb4f41cd7386",
+        "src/lfm3_lc/custom_probes.py": "a082a3888a7a651f770bd28e42b2d03e75d9aea0c7b10c4ec7c09723b54142e5",
+        "src/lfm3_lc/final_answer_scorer.py": "c799176e90043c4b0b0000d9c61c7b3cc867a9d2d0b3e20a90bb83ef32d69b23",
+        "src/lfm3_lc/ifeval_eval.py": "14dd06b925a61eafced7b8b2d2b7152058bae7e77b36b15e35ab88ae2356273e",
+        "src/lfm3_lc/mechanistic.py": "ad5bbe8b0ed8e573ecce44c9cdbdc9f47e3e4a6b4b25af369fceb6848db9363a",
+        "src/lfm3_lc/modal_budget.py": "b085eca2d91260f870c3ab8b4ebd41a205efa1823456379c63b71f95ea7958d7",
+        "src/lfm3_lc/phase1b.py": "2fa98fb47d04867e697f172db34e6aee2f8e6430bbaccf5e5e362f7551fb4bbd",
+        "src/lfm3_lc/phase2a.py": "b15844f30d973a1077b72a27d1e5bbb4b5ba40bea9b5a3daf9ef077d5ef920e4",
+        "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf",
+        "src/lfm3_lc/qa_stratification.py": "73ff006339e0cf5715771f965be20cc98ca89e7d21b6bf5fb5595cbf15e50378",
+        "src/lfm3_lc/retrieval_v3.py": "35c0e4c5fe992e0fd8b957ae5e1207a7225dc3ff9e9df2cdda6aa2280efc615d",
+        "src/lfm3_lc/ruler_adapter.py": "7f44ca5faef46a0272106b46b69d5526325410ced2986bbf94bd51cdaede76c9",
+        "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+        "src/lfm3_lc/scoring.py": "84e7766cb89a84bdb2e7c975d661ea2bc5fd411b23ce3af8b48b473e3107d7b1",
+        "src/lfm3_lc/stats.py": "c558812411a7e1a26f82511975db4216c4e38a1cbcc315d43edafc3d62f63357",
+        "src/lfm3_lc/tool_eval.py": "3d107cdbb35e2ace6eb2c8f67812359b14a059fb75620dc578f08b1e52779204",
+        "src/lfm3_lc/v3_budget.py": "1fd117aa4e96aa9b8952d831c2538e4ef881c050a8459ffd7d10c5bd7c892301",
+        "scripts/run_retrieval_v3_phase2a_eval.py": "4a6274d07acf11ec608036afb3e070c84ce6f0ded108e1edad6aa3a0a4ea45fd"
+      },
+      "device": "cuda",
+      "host": "b33c3d6ed724",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "packages": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.27.1",
+        "numpy": "2.5.4",
+        "safetensors": "0.8.0"
+      },
+      "cuda_gpu": {
+        "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+        "cuda_version": "13.2",
+        "capability": [
+          12,
+          0
+        ]
+      }
+    }
+  },
+  "n_cells": 32,
+  "responses_jsonl_sha256": "0b5964c901cb755307832fd59d30b4724882d98d159558827e30eb5f5b7ba6cf",
+  "operational_by_arm": {
+    "A": {
+      "n_requests": 8,
+      "cap_hits": 2,
+      "mean_output_tokens": 1819.1,
+      "median_output_tokens": 695.5,
+      "mean_prefill_seconds": 1.899,
+      "mean_decode_tok_per_s": 36.32,
+      "mean_total_seconds": 52.19,
+      "median_total_seconds": 20.52,
+      "total_seconds": 417.55,
+      "peak_cuda_allocated_mb": 4549.6,
+      "peak_cuda_reserved_mb": 5092.0,
+      "max_sampled_mps_allocated_mb": null
+    },
+    "B": {
+      "n_requests": 8,
+      "cap_hits": 3,
+      "mean_output_tokens": 2319.9,
+      "median_output_tokens": 2540.5,
+      "mean_prefill_seconds": 1.773,
+      "mean_decode_tok_per_s": 37.65,
+      "mean_total_seconds": 63.68,
+      "median_total_seconds": 70.72,
+      "total_seconds": 509.46,
+      "peak_cuda_allocated_mb": 4549.6,
+      "peak_cuda_reserved_mb": 5092.0,
+      "max_sampled_mps_allocated_mb": null
+    },
+    "C": {
+      "n_requests": 8,
+      "cap_hits": 0,
+      "mean_output_tokens": 25.2,
+      "median_output_tokens": 25.5,
+      "mean_prefill_seconds": 1.775,
+      "mean_decode_tok_per_s": 36.61,
+      "mean_total_seconds": 2.47,
+      "median_total_seconds": 2.44,
+      "total_seconds": 19.74,
+      "peak_cuda_allocated_mb": 4553.3,
+      "peak_cuda_reserved_mb": 5092.0,
+      "max_sampled_mps_allocated_mb": null
+    },
+    "D": {
+      "n_requests": 8,
+      "cap_hits": 0,
+      "mean_output_tokens": 24.9,
+      "median_output_tokens": 25.0,
+      "mean_prefill_seconds": 1.793,
+      "mean_decode_tok_per_s": 36.13,
+      "mean_total_seconds": 2.49,
+      "median_total_seconds": 2.48,
+      "total_seconds": 19.88,
+      "peak_cuda_allocated_mb": 4553.3,
+      "peak_cuda_reserved_mb": 5092.0,
+      "max_sampled_mps_allocated_mb": null
+    }
+  },
+  "total_generation_seconds": 966.64,
+  "budget_log": [
+    {
+      "table_id": "phase2a_dev_t000",
+      "cells_remaining_in_table": 8,
+      "allowed": true,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 1087.0,
+      "elapsed_usd": 0.2204,
+      "projected_next_batch_seconds": 360.0,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.0,
+      "projected_total_usd": 0.3299,
+      "remaining_usd": 0.5296,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 2431.6
+    },
+    {
+      "table_id": "phase2a_dev_t001",
+      "cells_remaining_in_table": 8,
+      "allowed": true,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 1301.0,
+      "elapsed_usd": 0.2638,
+      "projected_next_batch_seconds": 184.1,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.0,
+      "projected_total_usd": 0.3376,
+      "remaining_usd": 0.4862,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 2217.6
+    },
+    {
+      "table_id": "phase2a_dev_t002",
+      "cells_remaining_in_table": 8,
+      "allowed": true,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 1447.0,
+      "elapsed_usd": 0.2934,
+      "projected_next_batch_seconds": 166.0,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.0,
+      "projected_total_usd": 0.3636,
+      "remaining_usd": 0.4566,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 2071.6
+    },
+    {
+      "table_id": "phase2a_dev_t003",
+      "cells_remaining_in_table": 8,
+      "allowed": true,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 1807.0,
+      "elapsed_usd": 0.3664,
+      "projected_next_batch_seconds": 229.1,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.0,
+      "projected_total_usd": 0.4494,
+      "remaining_usd": 0.3836,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 1711.6
+    }
+  ],
+  "note": "Operational summary only (scores computed strictly offline after all 32 cells finish)."
+}

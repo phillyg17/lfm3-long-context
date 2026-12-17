@@ -1,0 +1,13 @@
+{
+  "n_expected": 32,
+  "n_matched": 32,
+  "missing_ids": [],
+  "meta_mismatches": [],
+  "max_per_head_mass_diff": 0.05103808,
+  "max_per_head_margin_diff": 0.839616,
+  "max_recomputed_hist6_diff": 0.23009,
+  "target_token_rank_mismatches": 619,
+  "mass_tol": 0.0001,
+  "margin_tol": 0.001,
+  "passed": false
+}

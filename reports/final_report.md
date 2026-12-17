@@ -1,5 +1,7 @@
 # Mechanistically Diagnosing and Improving Long-Context Retrieval in LFM3-1.7B
 
+> **Historical study 1 of 4 · Initial diagnosis and scaling.** The 128K confirmation here covered five tasks with a 512-token output limit. The [scoring review and broader test](validation_v2/report.md) explain why we kept the original model. [Full experiment history](study_history.md)
+
 **Date:** December 14, 2026  
 **Target Checkpoint:** `LiquidAI/LFM3-1.7B` @ `f382538cba9c99c6706a608e91c567c7b530b751` (`checkpoint_fingerprint = 877972c76376710f377f06b5`, BF16)  
 **Benchmark Suite:** `NVIDIA/RULER` @ `db43f92ff634bbce1c33d1fb15858aec4bba509a`  

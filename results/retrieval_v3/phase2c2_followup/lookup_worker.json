@@ -1,0 +1,15 @@
+{
+  "gpu": "NVIDIA A10",
+  "checkpoint": "877972c76376710f377f06b5",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.27.1",
+  "cuda": "13.2",
+  "python": "3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]",
+  "binding": "3e7fc2c6ab08df5b8d9423c4301cbd4ab3701bf8c63f845de1d712d3f8d2c4f6",
+  "sources": {
+    "src/lfm3_lc/__init__.py": "be5ca602bfb467af198026f3a069499703ffe5d800b862fe34998e2b790c7a1d",
+    "src/lfm3_lc/runner.py": "0b0635bd2105c40a5acd6d3e45044ea48a999c7d8b646d84cf08e37599b28fc1",
+    "src/lfm3_lc/phase2c2.py": "6a6115e7f7a38c61303aab433543be5a7bf48007181751ae5b9e7a8261c35168",
+    "src/lfm3_lc/provenance.py": "472635b3b8f7fba21eb532c091a7d60cc0ff8f867ada0dc381dec248e13f3eaf"
+  }
+}

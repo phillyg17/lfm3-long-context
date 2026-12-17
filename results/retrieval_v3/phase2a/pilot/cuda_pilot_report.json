@@ -1,0 +1,147 @@
+{
+  "schema_version": "retrieval_v3_phase2a_pilot_v1",
+  "completed_at_utc": "2026-12-16T01:29:01.629731+00:00",
+  "checkpoint_fingerprint": "877972c76376710f377f06b5",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "prefill_chunk_size": 4096,
+  "pilot_max_new_tokens": 128,
+  "timing_item_id": "phase2a_timing_t000_32k_q1",
+  "pilot_elapsed_seconds": 29.66,
+  "checks": {
+    "baseline_arm_A_exact_parity": true,
+    "greedy_arm_B_deterministic_across_seeds": true,
+    "prefix_token_boundary_exact": true,
+    "all_passed": true
+  },
+  "measured_speed": {
+    "mean_prefill_seconds": 1.751,
+    "mean_decode_tok_per_s": 38.1
+  },
+  "by_arm": {
+    "A": {
+      "base_input_tokens": 31997,
+      "total_input_tokens": 31997,
+      "assistant_prefix": "",
+      "assistant_prefix_token_ids": [],
+      "output_tokens": 128,
+      "stop_reason": "length",
+      "hit_cap": true,
+      "prefill_seconds": 1.7461,
+      "decode_seconds": 3.2981,
+      "total_seconds": 5.0442,
+      "decode_tok_per_s": 38.81,
+      "memory_measurements": {
+        "process_peak_rss_mb": 4225.2,
+        "cuda_peak_allocated_mb": 4537.7,
+        "cuda_peak_reserved_mb": 5088.0
+      }
+    },
+    "B": {
+      "base_input_tokens": 31997,
+      "total_input_tokens": 31997,
+      "assistant_prefix": "",
+      "assistant_prefix_token_ids": [],
+      "output_tokens": 128,
+      "stop_reason": "length",
+      "hit_cap": true,
+      "prefill_seconds": 1.749,
+      "decode_seconds": 3.4214,
+      "total_seconds": 5.1704,
+      "decode_tok_per_s": 37.41,
+      "memory_measurements": {
+        "process_peak_rss_mb": 4225.2,
+        "cuda_peak_allocated_mb": 4537.7,
+        "cuda_peak_reserved_mb": 5088.0
+      }
+    },
+    "C": {
+      "base_input_tokens": 31997,
+      "total_input_tokens": 31999,
+      "assistant_prefix": "Answer:",
+      "assistant_prefix_token_ids": [
+        39630,
+        34
+      ],
+      "output_tokens": 27,
+      "stop_reason": "eos",
+      "hit_cap": false,
+      "prefill_seconds": 1.7513,
+      "decode_seconds": 0.7245,
+      "total_seconds": 2.4758,
+      "decode_tok_per_s": 37.27,
+      "memory_measurements": {
+        "process_peak_rss_mb": 4225.2,
+        "cuda_peak_allocated_mb": 4539.0,
+        "cuda_peak_reserved_mb": 5088.0
+      }
+    },
+    "D": {
+      "base_input_tokens": 31997,
+      "total_input_tokens": 31999,
+      "assistant_prefix": "Answer:",
+      "assistant_prefix_token_ids": [
+        39630,
+        34
+      ],
+      "output_tokens": 27,
+      "stop_reason": "eos",
+      "hit_cap": false,
+      "prefill_seconds": 1.7569,
+      "decode_seconds": 0.6937,
+      "total_seconds": 2.4505,
+      "decode_tok_per_s": 38.92,
+      "memory_measurements": {
+        "process_peak_rss_mb": 4225.2,
+        "cuda_peak_allocated_mb": 4539.0,
+        "cuda_peak_reserved_mb": 5088.0
+      }
+    }
+  },
+  "reforecast_32_cells": {
+    "avg_1500tok_with_25pct_contingency": {
+      "allowed": true,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 879.7,
+      "elapsed_usd": 0.1784,
+      "projected_next_batch_seconds": 1315.8,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.25,
+      "projected_total_usd": 0.5484,
+      "remaining_usd": 0.5716,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 2639.0
+    },
+    "phase1b_avg_2736tok_raw": {
+      "allowed": true,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 879.7,
+      "elapsed_usd": 0.1784,
+      "projected_next_batch_seconds": 2353.8,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.0,
+      "projected_total_usd": 0.6922,
+      "remaining_usd": 0.5716,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 2639.0
+    },
+    "worst_case_4096tok_raw": {
+      "allowed": false,
+      "authorized_limit_usd": 0.75,
+      "all_in_usd_per_hr": 0.73,
+      "elapsed_pod_seconds": 879.7,
+      "elapsed_usd": 0.1784,
+      "projected_next_batch_seconds": 3496.0,
+      "export_buffer_seconds": 180.0,
+      "contingency_factor": 1.0,
+      "projected_total_usd": 0.9238,
+      "remaining_usd": 0.5716,
+      "max_total_seconds": 3698.6,
+      "remaining_work_seconds_before_export": 2639.0
+    }
+  }
+}
