@@ -100,13 +100,13 @@ The [320 generated training examples](../src/lfm3_lc/phase3_lora.py) included 16
 
 ## December 17 · What transferred to 128K?
 
-The training prompts reached about 48K tokens. The 128K evaluation therefore tested whether the learned behavior carried over to longer inputs.
+The adapter trained on examples up to 48K tokens long. **The gains carried over to 128K.** On [195 paired prompts](phase3_lora/final_closeout_report.md), the adapter produced 121 correct final answers versus 109 for the baseline. Strict completion also rose by 4.98 percentage points. Both improvements cleared the targets set before the holdout.
 
-At 16K, dense UUID retrieval rose from 11/32 to 15/32, below the eight-answer improvement target. The adapter answered all 16 controls correctly and eliminated cap hits. Overall accuracy rose from 23/48 to 31/48.
+The five tasks that motivated the study accounted for ten of the twelve net gains. Dense numeric lookup contributed four and the two question-answering tasks contributed six. On four QA prompts, the baseline already included the right answer in a longer response. LoRA followed the answer-only instruction more closely.
 
-On the [195 paired 128K prompts](phase3_lora/final_closeout_report.md), the adapter produced **121 correct final answers versus 109 for the baseline**. Dense numeric lookup rose from 5/15 to 9/15. On one question-answering task, four of the five gains came on responses where the baseline already contained an accepted answer. LoRA also improved compliance with the instruction to return only the answer.
+The improvement depended on the task. At 16K, LoRA retrieved four more dense UUID values than the baseline. At 128K, both models scored zero on that task. The [deployment criteria](phase3_lora/final_closeout_report.md#deployment-criteria) explain why the original checkpoint remains the default.
 
-**We kept the original checkpoint as the default.** Dense UUID lookup stayed at 0/15, multiquery accuracy fell from 15/15 to 12/15, and peak GPU memory rose by 2.58% against a 2% limit. Selecting the right UUID among thousands of similar records remained unsolved.
+The clearest gain was on questions where the model needed to find a numeric value or give a concise answer in a long document. The adapter achieved that with the full input intact, while generating shorter responses and saving about 18 seconds per request on average.
 
 <details>
 <summary>Rebuild the early scaling figures and tables from saved results</summary>

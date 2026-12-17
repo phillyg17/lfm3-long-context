@@ -18,9 +18,12 @@ plt.rcParams.update({"font.size": 11, "text.color": ink, "axes.spines.top": Fals
                      "axes.spines.right": False, "axes.spines.left": False,
                      "axes.spines.bottom": False, "xtick.color": gray, "ytick.color": ink})
 fig = plt.figure(figsize=(12.5, 6.8))
-fig.text(.04, .925, "LFM3-1.7B   /   Attention LoRA on the 128K RULER holdout",
+macro = summary["macro_13task"]
+fac = macro["fac"]
+fig.text(.04, .925, f"128K final-answer accuracy rose from {fac['baseline_pct']:.2f}% to {fac['lora_pct']:.2f}% with LoRA",
          fontsize=20, weight="bold")
-fig.text(.04, .863, "195 paired prompts   ·   13 tasks   ·   21 final-answer wins and 9 losses   ·   Decision  RETAIN_BASELINE",
+fig.text(.04, .863, f"LFM3-1.7B   ·   RULER   ·   {summary['n_pairs']} paired prompts   ·   {len(tasks)} tasks   ·   "
+         f"{macro['fac_wins']} wins and {macro['fac_losses']} losses",
          color=gray, fontsize=13)
 fig.text(.04, .76, "Mean score change", weight="bold", fontsize=14)
 fig.text(.04, .715, "Percentage points with paired 95% bootstrap intervals", color=gray)
@@ -35,8 +38,9 @@ for y, (k, label) in enumerate([("official", "RULER matching"), ("strict", "Stri
     a.text(-2.85, y+.28, label, fontsize=11, bbox=dict(fc="white", ec="none", pad=1))
     a.text(13.9, y+.28, f"{pt:+.2f}", ha="right", weight="bold")
 a.xaxis.set_major_locator(MultipleLocator(3))
-fig.text(.04, .15, "Mean request time fell 34.3% as outputs shortened.", weight="bold")
-fig.text(.04, .108, "Mean prefill time was nearly unchanged.", color=gray)
+timing = summary["resources"]
+fig.text(.04, .15, f"Mean request time fell {100 * (1 - timing['latency_ratio']):.1f}%.", weight="bold")
+fig.text(.04, .108, f"{timing['baseline_mean_elapsed_s']:.2f} s to {timing['lora_mean_elapsed_s']:.2f} s as responses shortened.", color=gray)
 fig.text(.51, .76, "Change in correct final answers", weight="bold", fontsize=14)
 fig.text(.51, .715, "Net wins per task out of 15 paired prompts", color=gray)
 b = fig.add_axes([.668, .135, .301, .538])

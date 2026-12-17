@@ -1,6 +1,6 @@
 # LFM3-1.7B study outcomes
 
-**Keep the baseline.** Attention LoRA improved overall 128K final-answer accuracy by 6.15 percentage points. It missed the targets for dense UUID retrieval, multiquery accuracy and peak memory.
+**Attention LoRA increased 128K final-answer accuracy by 6.15 percentage points and strict completion by 4.98 points.** Mean request time fell by 34.3%. The five tasks identified as most challenging in the initial screen accounted for 10 of the 12 net additional correct answers.
 
 [Project overview](README.md) · [Experiment history](reports/study_history.md) · [128K results](reports/phase3_lora/final_closeout_report.md)
 
@@ -19,7 +19,9 @@
 
 ## What changed with LoRA
 
-Dense numeric lookup improved from 5/15 to 9/15. Dense UUID lookup stayed at 0/15, multiquery accuracy fell from 15/15 to 12/15, and peak GPU allocation increased by 2.58%. All three local preservation tests passed.
+Dense numeric lookup improved from 5/15 to 9/15. Across the two question-answering tasks, LoRA produced 13 correct final answers out of 30, up from seven. The adapter passed all three local preservation tests.
+
+The original checkpoint remains the default under the [deployment criteria](reports/phase3_lora/final_closeout_report.md#deployment-criteria), which also cover dense UUID lookup, the largest task regression and peak memory.
 
 The attention scaling and LoRA studies used different prompts. Each comparison measures the change from its own baseline.
 

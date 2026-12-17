@@ -2,7 +2,7 @@
 
 [Study results](../phase3_lora/final_closeout_report.md) · [Methods and data](AUDIT.md) · [Scores by task](../phase3_lora/holdout_128k_per_task.csv)
 
-LoRA produced **12 more correct answers on 195 prompts**. Six tasks improved, five tied and two declined. On dense numeric lookup, the adapter returned four more correct values. On dense UUID lookup, neither model returned a correct value.
+**LoRA increased final-answer accuracy from 55.90% to 62.05% on 195 paired prompts.** The adapter gained 12 correct final answers overall. Ten of those net gains came from the five tasks that motivated the study.
 
 ![Paired 128K score changes and net correct answers by task](holdout.png)
 

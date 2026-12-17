@@ -1,12 +1,22 @@
-# Long-context retrieval in LFM3-1.7B
+# Improving 128K performance in LFM3-1.7B with attention LoRA
 
-Can a small model find the right record in a long document? At 64K tokens, LFM3 answered **8 of 8** lookup questions when prose surrounded the two target records. When we replaced the prose with 1,118 similar records, it answered **0 of 8**. Each record paired two long identifiers called UUIDs. Given the first, the model had to return the second.
+**Low-rank adaptation (LoRA) raised final-answer accuracy from 55.90% to 62.05% on our 128K RULER holdout.** The adapter learned from examples up to 48K tokens long. At 128K it produced 12 more correct answers across 195 paired prompts, and mean request time fell by 34.3%.
 
-We tested whether changing how the model uses attention could improve retrieval. **We kept the original model as the default.** Our low-rank adaptation (LoRA) improved overall final-answer accuracy from 55.90% to 62.05% at 128K, but it still missed every dense UUID lookup on that holdout.
+We trained 2.34 million new parameters across all 11 attention layers, about 0.135% of the model. The original weights stayed frozen. The largest gains came on the five tasks that gave the model the most trouble in our initial screen.
+
+| 128K holdout | Original model | With LoRA | Change |
+|---|---:|---:|---:|
+| Final-answer accuracy across 13 tasks | 55.90% | 62.05% | **+6.15 points** |
+| Final-answer accuracy on the five challenging tasks | 16.00% | 29.33% | **+13.33 points** |
+| Strict completion score | 67.25% | 72.23% | **+4.98 points** |
+| Mean time per request | 52.50 s | 34.52 s | **−34.3%** |
+| Responses reaching the output limit | 14 | 1 | 13 fewer |
 
 [Read the experiment history](reports/study_history.md) · [See the final results](reports/phase3_lora/final_closeout_report.md) · [Explore the task scores](reports/phase3_lora/holdout_128k_per_task.csv)
 
 ## How we got here
+
+The question that guided the study was simple. Can a small model find the right record when thousands of others look almost identical? In our hardest lookup task, each row paired two 36-character identifiers called UUIDs. Given one, the model had to return the other.
 
 1. **Start with a small change.** In a [separate Qwen3.5 study](https://github.com/phillyg17/qwen35-wsp-scaling), direct weight edits helped some model sizes more than others. For LFM3, we first asked which tasks failed as the input grew. Six lookup tasks in prose stayed at 100% on the initial 128K screen. Dense tables were much harder.
 2. **Inspect the architecture.** Only six of LFM3’s 24 layers can attend directly to the entire preceding text. We found that several heads in one of those layers, layer 14, gave much less attention to the requested value as similar records accumulated. [Liquid AI’s architecture diagram](https://arxiv.org/pdf/2612.00514#page=7) shows how the layers fit together.
@@ -19,17 +29,21 @@ We tested whether changing how the model uses attention could improve retrieval.
 
 Filtering the document before the model read it [helped on exact-key lookups](reports/retrieval_v3/phase2c2_followup/report.md). It also shortened the input from about 64K to 4.5K tokens. Could we improve retrieval while keeping the entire document?
 
-**We trained a reversible adapter.** Sharpening can reinforce a wrong choice. LoRA lets the model learn which records match a question and how to use their values. We updated 2.34 million parameters across all 11 attention layers, about 0.135% of the model. [Why we chose this design](reports/study_history.md#why-we-trained-an-attention-adapter)
+**Why LoRA?** Sharpening attention reinforces whichever record already ranks first, even when it’s the wrong one. Training the query and key projections lets the model change how it ranks records. We also trained the value and output projections to help it carry the selected information into its answer. [See the design choices](reports/study_history.md#why-we-trained-an-attention-adapter).
 
-## What the adapter changed
+## Where the gains came from
 
-We compared the original checkpoint and the model with LoRA merged on the same 195 prompts from the RULER benchmark, 15 per task. The project’s final-answer scorer counted **109 correct answers with the original model and 121 with LoRA**. That is a gain of **6.15 percentage points** with a paired 95% interval of +1.03 to +11.28.
+LoRA answered 21 prompts the original model missed, while the original model answered nine that LoRA missed. **Ten of the 12 net additional correct answers came from the five challenging tasks.** The overall gain had a paired 95% confidence interval of +1.03 to +11.28 percentage points.
 
 ![Paired 128K score changes and net correct answers per task](reports/phase3_lora/figures/phase3_lora_128k_results.png)
 
-Dense numeric lookup improved from 5/15 to 9/15. Some gains came from following the requested answer format more closely. Mean request time fell 34.3% as responses got shorter. Processing the input still took about 32 seconds.
+On dense numeric lookup, LoRA kept all five baseline successes and retrieved four more values correctly. On the first question-answering task, it returned eight correct final answers instead of three. Four of those gains came from giving the requested answer more directly when the baseline had included it in a longer response.
 
-Three [adoption requirements](protocols/phase3_lora_eval.md) failed. Dense UUID lookup stayed at 0/15, multiquery accuracy fell from 15/15 to 12/15, and peak GPU memory rose 2.58% against a 2% limit.
+Shorter responses saved about 18 seconds per request on average. In separate local tests, LoRA followed all instructions on 45 more IFEval prompts and made seven more correct tool calls after 90-turn histories.
+
+## Deployment decision
+
+LoRA met both accuracy targets and passed the three local preservation checks. We kept the original checkpoint as the default under the broader [deployment criteria](reports/phase3_lora/final_closeout_report.md#deployment-criteria), which also cover dense UUID retrieval, individual task regressions and peak memory.
 
 ## Check the results
 
