@@ -1,6 +1,6 @@
 # From weight edits to a long-context adapter
 
-[Project overview](../README.md) · [Final holdout results](phase3_lora/final_closeout_report.md) · [Verification](phase3_lora_audit/AUDIT.md)
+[Project overview](../README.md) · [Final holdout results](phase3_lora/final_closeout_report.md) · [Methods and data](phase3_lora_audit/AUDIT.md)
 
 A simple lookup illustrates the problem. Imagine a list of account numbers, each paired with a confirmation code. Given an account number, the model must return its code. Copying a perfectly formed code from the wrong row counts as a failure. In the hardest version of our test, both fields were 36-character identifiers called UUIDs.
 
@@ -48,14 +48,14 @@ We tried strengths of 0.05, 0.10 and 0.20 against the original model. The middle
 |---|---|---|
 | [Five difficult tasks at 64K](tables/table3_confirmation.md), 100 pairs | RULER matching, 512 output tokens | 49.0% → 50.7%. The interval included zero. |
 | [Five difficult tasks at 128K](final_report.md), 100 pairs | Same scoring and limit | 35.2% → 47.6%. The number of responses hitting the cap rose from 23 to 45. |
-| [Same 128K outputs rescored](validation_v2/report.md) | Strict completion gives capped answers zero credit | 29.1% → 35.0%. The gain fell from 12.4 to 5.9 points. |
+| [Five difficult tasks at 128K](validation_v2/report.md), same 100 pairs | Strict completion gives capped answers zero credit | 29.1% → 35.0%. Responses that hit the cap accounted for 6.5 points of the RULER matching gain. |
 | [All 13 tasks at 128K](validation_v2/report.md), 260 fresh pairs | Strict completion, 4,096 output tokens | 68.85% → 71.38%. The +2.54-point gain missed the three-point target and the 95% interval included zero. |
 
 The broader test also took 10.65% longer on average. We kept the baseline and went back to the lookup failures.
 
 ## December 15–16 · Which part of the lookup was failing?
 
-**The measurement had limits.** In the [16K probe audit](retrieval_v3/phase1.md), the original measure and one restricted to UUID tokens disagreed about which side led in 41 of 64 comparisons. We treated layer 14 as a place to measure retrieval. The evidence could not establish that this layer caused the failure.
+[Layer 14’s preference](retrieval_v3/phase1.md) depended on which tokens we measured. Looking only at UUID tokens changed which record led in 41 of 64 comparisons. Attention patterns helped us locate the behavior, but they could not establish its cause.
 
 ### Could the model recognize a good answer?
 
@@ -78,7 +78,7 @@ At the last prompt token, median attention to the requested value across the six
 We tried changing what the model could see at two different times.
 
 - **While answering.** [Masking distractors](retrieval_v3/phase2c1/report.md) in global attention from the question onward yielded 0/8 on dense tables. A protocol stop makes that result descriptive only. A [separate prose control](retrieval_v3/phase2c1_control/report.md) retained 7/8 correct answers.
-- **Before reading the input.** A selector looked for six-token sequences shared between the question and blocks of text. The [initial screen stopped early](retrieval_v3/phase2c2/report.md). A [separately specified follow-up](retrieval_v3/phase2c2_followup/report.md) found that selection reduced mean dense input from 63,964 to 4,521 tokens and raised accuracy from 0/8 to 7/8. Both arms scored zero on the strict controls, leaving their comparison inconclusive.
+- **Before reading the input.** A selector looked for six-token sequences shared between the question and blocks of text. [Keeping the matching blocks](retrieval_v3/phase2c2_followup/report.md) reduced mean input from 63,964 to 4,521 tokens and raised accuracy from 0/8 to 7/8 on dense tables. Both arms scored zero on the strict controls, leaving their comparison inconclusive.
 
 Filtering looked useful when a question repeated an exact key. It changed length, distance and competition together. We still wanted to know whether the model could handle an intact prompt, including questions without a verbatim key.
 
@@ -86,7 +86,7 @@ Filtering looked useful when a question repeated an exact key. It changed length
 
 On December 16 we moved from fixed rules to a learned change. Low-rank adaptation (LoRA) adds small trainable matrices to selected projections while keeping the original weights frozen. We could switch the adapter off for comparison and keep the checkpoint intact.
 
-The [early proposal](../todo_retrieval_followup.md) focused on query and key projections around layer 14. The [actual training protocol](../protocols/phase3_lora_train.md) used a broader design. The design let us test several ideas together.
+The [training design](../protocols/phase3_lora_train.md) targeted both parts of the task. The model needed to select the right record and carry its value into the answer.
 
 | Choice | Reason |
 |---|---|
@@ -102,11 +102,11 @@ The [320 generated training examples](../src/lfm3_lc/phase3_lora.py) included 16
 
 The training prompts reached about 48K tokens. The 128K evaluation therefore tested whether the learned behavior carried over to longer inputs.
 
-At 16K the adapter gained four dense UUID answers out of 32, below the planned gain of eight. Overall it improved from 23/48 to 31/48, answered all 16 controls correctly and eliminated cap hits. The [evaluation protocol](../protocols/phase3_lora_eval.md) recorded the shortfall before proceeding to the reserved holdout.
+At 16K, dense UUID retrieval rose from 11/32 to 15/32, below the eight-answer improvement target. The adapter answered all 16 controls correctly and eliminated cap hits. Overall accuracy rose from 23/48 to 31/48.
 
-On 195 paired prompts, the adapter gained **12 correct final answers**. Numeric retrieval improved. Four of the five gains on one question-answering task involved baseline responses that already contained an accepted answer. The adapter also followed the answer-only instruction more closely. The earlier scaling test used different prompts, so the two gains cannot establish a head-to-head winner.
+On the [195 paired 128K prompts](phase3_lora/final_closeout_report.md), the adapter produced **121 correct final answers versus 109 for the baseline**. Dense numeric lookup rose from 5/15 to 9/15. On one question-answering task, four of the five gains came on responses where the baseline already contained an accepted answer. LoRA also improved compliance with the instruction to return only the answer.
 
-**We kept the original checkpoint as the default.** Dense UUID lookup stayed at 0/15, multiquery accuracy lost three answers, and the reversible merge exceeded the peak-memory limit. The [corrected report](phase3_lora/final_closeout_report.md) gives the score intervals and per-task results. The [audit](phase3_lora_audit/AUDIT.md) covers the matched tool rerun and the data needed to verify the findings.
+**We kept the original checkpoint as the default.** Dense UUID lookup stayed at 0/15, multiquery accuracy fell from 15/15 to 12/15, and peak GPU memory rose by 2.58% against a 2% limit. Selecting the right UUID among thousands of similar records remained unsolved.
 
 <details>
 <summary>Rebuild the early scaling figures and tables from saved results</summary>

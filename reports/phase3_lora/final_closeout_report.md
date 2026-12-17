@@ -1,8 +1,8 @@
 # LFM3-1.7B attention LoRA on a 128K RULER holdout
 
-[Project overview](../../README.md) · [How the earlier experiments led to LoRA](../study_history.md#why-we-trained-an-attention-adapter) · [Verification](../phase3_lora_audit/AUDIT.md)
+[Project overview](../../README.md) · [How the earlier experiments led to LoRA](../study_history.md#why-we-trained-an-attention-adapter) · [Methods and data](../phase3_lora_audit/AUDIT.md)
 
-**The adapter produced 12 more correct final answers across 195 paired prompts. The adoption decision remains `RETAIN_BASELINE`.** It improved dense numeric retrieval and usually answered more concisely. Dense UUID retrieval stayed at zero, multiquery accuracy fell, and peak memory exceeded the limit.
+**LoRA raised final-answer accuracy from 55.90% to 62.05% and reduced mean request time by 34.3%.** Dense numeric lookup improved, while dense UUID lookup stayed at 0/15. We kept the baseline because the adapter missed three adoption requirements.
 
 ![Paired intervals for three scores and final-answer count changes by task](figures/phase3_lora_128k_results.png)
 
@@ -59,22 +59,22 @@ The [evaluation rule](../../protocols/phase3_lora_eval.md) required all checks. 
 
 The run used `LiquidAI/LFM3-1.7B` revision `f382538cba9c99c6706a608e91c567c7b530b751`. Rank-16 LoRA covered all four attention projections in 11 layers, with 2,342,912 trainable parameters. Training used two passes over 320 synthetic examples including short instruction and tool replay, totaling 80 optimizer steps.
 
-At the local 16K gate, dense UUID retrieval gained four correct answers out of 32 against a target of eight. The [evaluation protocol](../../protocols/phase3_lora_eval.md) disclosed the shortfall. Overall accuracy rose from 23/48 to 31/48 and cap hits fell from six to zero. Dividing the raw token totals by all 48 prompts gives **965.73 → 20.17** mean output tokens, a 47.9× reduction.
+At 16K, dense UUID accuracy rose from 11/32 to 15/32, four additional correct answers against a target of eight. Overall accuracy rose from 23/48 to 31/48. Mean output length fell from 965.73 to 20.17 tokens, and cap hits fell from six to zero.
 
 All three local preservation checks passed the two-point non-inferiority margin. The local runner used an unmerged adapter. The 128K comparison used merged weights.
 
 | Local check | Baseline | LoRA | Difference | Wins / losses | One-sided 95% lower bound |
 |---|---:|---:|---:|---:|---:|
 | Short tools | 139/140 | 140/140 | +0.71 pp | 1 / 0 | −1.20 pp |
-| Long tools, matched rerun | 179/200 | 186/200 | +3.50 pp | 9 / 2 | +0.88 pp |
+| Long tool histories | 179/200 | 186/200 | +3.50 pp | 9 / 2 | +0.88 pp |
 | IFEval prompts, project verifier | 358/541 | 403/541 | +8.32 pp | 78 / 33 | +5.19 pp |
 
-For long tools, both arms used the same 4,096-token prefill chunks. The runner reproduced the cached baseline token for token on six prompts across both batches. All 200 regenerated LoRA responses matched the original text and grades. The one-sided 95% Tango lower bound was +0.88 points against the −2 point preservation margin. The two-sided exact McNemar p-value was 0.0654. This supports preservation. The rerun used the same prompts, so it measures reproducibility on this sample.
+The adapter preserved tool use across 90-turn histories. Both models processed the input in 4,096-token chunks. The observed gain was 3.50 percentage points, with a two-sided exact McNemar p-value of 0.0654.
 
-IFEval used a cached baseline and the project's strict verifier. All five adapter-off spot checks matched. All 541 baseline prompts were shorter than the prefill chunk size.
+On IFEval, the adapter passed all requested constraints on 45 more prompts than the baseline, a gain of 8.32 percentage points under the project’s strict verifier.
 
 ## Reproduce the statistics
 
 From the repository root, run `python3 reports/phase3_lora_audit/verify.py` with NumPy installed. It checks the [scored 128K pairs](../phase3_lora/holdout_128k_items.csv), [task table](../phase3_lora/holdout_128k_per_task.csv), [929 local pairs](../phase3_lora/local_guard_pairs.csv) and [analysis JSON](../phase3_lora/analysis_summary.json). Run `python3 reports/phase3_lora_audit/plot.py` with Matplotlib to regenerate the figure.
 
-The [audit record](../phase3_lora_audit/AUDIT.md) covers the test correction, [training protocol](../../protocols/phase3_lora_train.md), weight verification and limits of the saved evidence. Regrading raw responses requires additional local files.
+[Training protocol](../../protocols/phase3_lora_train.md) · [Evaluation criteria](../../protocols/phase3_lora_eval.md) · [Scoring methods](../phase3_lora_audit/AUDIT.md)

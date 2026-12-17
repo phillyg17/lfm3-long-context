@@ -4,7 +4,7 @@ Can a small model find the right record in a long document? At 64K tokens, LFM3 
 
 We tested whether changing how the model uses attention could improve retrieval. **We kept the original model as the default.** Our low-rank adaptation (LoRA) improved overall final-answer accuracy from 55.90% to 62.05% at 128K, but it still missed every dense UUID lookup on that holdout.
 
-[Read the experiment history](reports/study_history.md) · [See the final results](reports/phase3_lora/final_closeout_report.md) · [Check the audit](reports/phase3_lora_audit/AUDIT.md)
+[Read the experiment history](reports/study_history.md) · [See the final results](reports/phase3_lora/final_closeout_report.md) · [Explore the task scores](reports/phase3_lora/holdout_128k_per_task.csv)
 
 ## How we got here
 
@@ -39,6 +39,6 @@ From the repository root, run the following with Python 3 and NumPy installed.
 python3 reports/phase3_lora_audit/verify.py
 ```
 
-This checks the scored data for 195 holdout pairs and 929 local pairs without downloading the model. The [audit](reports/phase3_lora_audit/AUDIT.md) explains which additional files are needed to regrade raw responses.
+This checks the scored data for 195 holdout pairs and 929 local pairs without downloading the model. See [methods and data](reports/phase3_lora_audit/AUDIT.md) for scoring definitions and evaluation settings.
 
-[Liquid AI technical report](https://arxiv.org/abs/2612.00514) · [Model revision](https://huggingface.co/LiquidAI/LFM3-1.7B/tree/f382538cba9c99c6706a608e91c567c7b530b751) · [RULER revision](https://github.com/NVIDIA/RULER/tree/db43f92ff634bbce1c33d1fb15858aec4bba509a) · [Research log](STATUS.md)
+[Liquid AI technical report](https://arxiv.org/abs/2612.00514) · [Model revision](https://huggingface.co/LiquidAI/LFM3-1.7B/tree/f382538cba9c99c6706a608e91c567c7b530b751) · [RULER revision](https://github.com/NVIDIA/RULER/tree/db43f92ff634bbce1c33d1fb15858aec4bba509a) · [Study outcomes](STATUS.md)
